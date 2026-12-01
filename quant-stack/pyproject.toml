@@ -100,6 +100,11 @@ ignore = [
 # scheduler can be constructed and partially exercised even when one client's
 # dependencies aren't available (e.g. running narrow tests).
 "ingestion/scheduler.py" = ["PLC0415"]
+# CAN SLIM engine: rule thresholds ARE the method (magic numbers are O'Neil's
+# published rules, documented in module docstrings); report code builds long
+# markdown lines; the CLI prints the report.
+"canslim/**" = ["PLR2004", "E501", "N806", "RUF001", "RUF002", "RUF003", "PLR0911", "PLR0912", "PLR0915", "PLR0124"]
+"canslim/run.py" = ["PLR2004", "E501", "N806", "RUF001", "RUF002", "PLR0911", "PLR0912", "PLR0915", "T201"]
 
 # ── Mypy ──────────────────────────────────────────────────────────────────
 [tool.mypy]
@@ -142,4 +147,4 @@ skips = ["B101"]  # assert in non-test contexts handled case by case
 
 # ── Hatch build (so editable installs work) ───────────────────────────────
 [tool.hatch.build.targets.wheel]
-packages = ["config", "ingestion", "memory", "storage"]
+packages = ["config", "ingestion", "memory", "storage", "canslim"]

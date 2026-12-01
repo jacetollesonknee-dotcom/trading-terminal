@@ -1,0 +1,1692 @@
+{
+ "generated_at": "2026-12-01T23:56:44.452975+00:00",
+ "session": "post",
+ "asof": "2026-12-01",
+ "regime": "Confirmed Uptrend",
+ "long_allowed": true,
+ "short_allowed": false,
+ "indexes": [
+  {
+   "symbol": "^IXIC",
+   "name": "Nasdaq Composite",
+   "asof": "2026-12-01",
+   "close": 24800.046875,
+   "change_pct": 1.3106465658519584,
+   "volume_vs_prior_pct": -29.672822640321716,
+   "volume_vs_50d": 0.9599017047155782,
+   "ema21": 24635.2006230589,
+   "sma50": 25845.6062890625,
+   "sma200": 25193.639541015626,
+   "ema21_rising": false,
+   "sma50_rising": false,
+   "sma200_rising": true,
+   "ideal_stack": false,
+   "state": "Confirmed Uptrend",
+   "distribution_dates": [],
+   "peak_close": 27599.7890625,
+   "peak_date": "2026-10-06",
+   "drawdown_pct": 10.144070960687257,
+   "rally_day": null,
+   "rally_low": null,
+   "rally_low_date": null,
+   "ftd_date": "2026-11-30",
+   "ftd_gain_pct": 1.4493086781740105,
+   "ftd_volume_vs_prior_pct": 115.43560981767689,
+   "ftd_volume_vs_50d": 1.3607393617984633,
+   "ftd_quality_notes": [
+    "modest gain (<1.7%) - lower-odds FTD",
+    "volume 1.36x 50-day avg (above avg)",
+    "prior session was light/holiday-shortened; volume DOES beat the last full session"
+   ],
+   "power_trend": false,
+   "events_today": []
+  },
+  {
+   "symbol": "^GSPC",
+   "name": "S&P 500",
+   "asof": "2026-12-01",
+   "close": 7404.2001953125,
+   "change_pct": 0.8096991312396051,
+   "volume_vs_prior_pct": -50.03569515540451,
+   "volume_vs_50d": 0.6307500122014692,
+   "ema21": 7382.560610932095,
+   "sma50": 7582.396005859375,
+   "sma200": 7359.670964355469,
+   "ema21_rising": false,
+   "sma50_rising": false,
+   "sma200_rising": true,
+   "ideal_stack": false,
+   "state": "Market in Correction",
+   "distribution_dates": [
+    "2026-11-05",
+    "2026-11-12",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-25"
+   ],
+   "peak_close": 7818.93017578125,
+   "peak_date": "2026-10-06",
+   "drawdown_pct": 5.304178079929089,
+   "rally_day": 6,
+   "rally_low": 6882.66015625,
+   "rally_low_date": "2026-11-20",
+   "ftd_date": null,
+   "ftd_gain_pct": null,
+   "ftd_volume_vs_prior_pct": null,
+   "ftd_volume_vs_50d": null,
+   "ftd_quality_notes": [],
+   "power_trend": false,
+   "events_today": []
+  }
+ ],
+ "alerts": [],
+ "buyable": [],
+ "watchlist": [],
+ "shorts": [],
+ "rejected": [
+  {
+   "symbol": "BRZE",
+   "side": "long",
+   "factors": {
+    "C": false,
+    "A": false,
+    "N": true,
+    "S": true,
+    "L": true,
+    "I": null,
+    "Base": true,
+    "BreakoutVol": null,
+    "MAs": true,
+    "Group": true
+   },
+   "score": 6,
+   "actionable": false,
+   "reason": "fails C (current-quarter EPS)",
+   "sizing": {
+    "tier": "STARTER",
+    "size_pct": 3.5,
+    "band": "3-4%",
+    "entry": 46.91,
+    "stop": 43.63,
+    "stop_max": 43.16,
+    "risk_pct_of_capital": 0.25,
+    "shares": 74
+   },
+   "rs_rating": 97,
+   "ud_grade": "A",
+   "group_rank": "Services-Prepackaged Software #20/55",
+   "tech": {
+    "symbol": "BRZE",
+    "asof": "2026-12-01",
+    "close": 46.61000061035156,
+    "change_pct": 0.12889661498263205,
+    "volume": 2334005.0,
+    "avg_vol50": 5358516.0,
+    "vol_ratio": 0.4355692882133785,
+    "ema21": 45.2867598865852,
+    "sma50": 38.43899997711182,
+    "sma200": 27.224399971961976,
+    "ma_alignment": true,
+    "above_all_mas": true,
+    "rsi14": 79.12777755822216,
+    "high52": 46.810001373291016,
+    "pct_off_high": 0.4272607499934189,
+    "ext_from_50_pct": 21.257058295234255,
+    "rs_raw": 0.7322897823148018,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "high-tight-flag",
+     "start_date": "2026-11-12",
+     "weeks": 2.4,
+     "depth_pct": 1.3458685102169299,
+     "pivot": 46.91,
+     "left_high": 46.810001373291016,
+     "low": 46.18000030517578,
+     "handle_depth_pct": null,
+     "volume_dryup": true,
+     "prior_uptrend_pct": 110.19308671353132,
+     "notes": [
+      "pole +110% in <=8 wks"
+     ]
+    },
+    "status": "SETTING_UP",
+    "breakout_date": null,
+    "breakout_vol_ratio": null,
+    "notes": [
+     "extended 21% above 50-day"
+    ]
+   },
+   "short": null,
+   "fund": {
+    "symbol": "BRZE",
+    "name": "Braze, Inc.",
+    "industry": "Services-Prepackaged Software",
+    "sic": "7372",
+    "q_labels": [
+     "2024Q3",
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2"
+    ],
+    "q_eps": [
+     -0.27,
+     -0.17,
+     -0.34,
+     -0.26,
+     -0.33,
+     -0.29,
+     -0.24,
+     -0.17
+    ],
+    "q_eps_yoy": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "q_rev_yoy": [
+     22.66610732840686,
+     22.48295241949647,
+     19.636938114115708,
+     23.78847964590822,
+     25.511009391523952,
+     27.911471321695757,
+     30.19887818633955,
+     26.16108955033285
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     -2.2,
+     -1.47,
+     -1.32,
+     -1.02,
+     -1.22
+    ],
+    "annual_growth": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "roe_pct": -18.834847283220814,
+    "error": null
+   },
+   "notes": [
+    "extended 21% above 50-day",
+    "ROE -19% < 17%"
+   ]
+  },
+  {
+   "symbol": "CSX",
+   "side": "long",
+   "factors": {
+    "C": false,
+    "A": false,
+    "N": true,
+    "S": true,
+    "L": true,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": null,
+    "MAs": true,
+    "Group": true
+   },
+   "score": 5,
+   "actionable": false,
+   "reason": "fails C (current-quarter EPS)",
+   "sizing": {
+    "tier": "STARTER",
+    "size_pct": 3.5,
+    "band": "3-4%",
+    "entry": 53.7,
+    "stop": 49.94,
+    "stop_max": 49.4,
+    "risk_pct_of_capital": 0.25,
+    "shares": 65
+   },
+   "rs_rating": 80,
+   "ud_grade": "B",
+   "group_rank": "Railroads, Line-Haul Operating #9/55",
+   "tech": {
+    "symbol": "CSX",
+    "asof": "2026-12-01",
+    "close": 52.040000915527344,
+    "change_pct": 1.5216594216439505,
+    "volume": 9697672.0,
+    "avg_vol50": 10988350.0,
+    "vol_ratio": 0.8825412368553969,
+    "ema21": 50.85203048338355,
+    "sma50": 49.54800010681152,
+    "sma200": 46.923799991607666,
+    "ma_alignment": true,
+    "above_all_mas": true,
+    "rsi14": 57.99923872247,
+    "high52": 53.599998474121094,
+    "pct_off_high": 2.9104432891858045,
+    "ext_from_50_pct": 5.029467997383885,
+    "rs_raw": 0.19132712948738978,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "flat-base",
+     "start_date": "2026-07-27",
+     "weeks": 17.8,
+     "depth_pct": 14.570891382328188,
+     "pivot": 53.7,
+     "left_high": 53.599998474121094,
+     "low": 45.790000915527344,
+     "handle_depth_pct": null,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 52.229479885894946,
+     "notes": []
+    },
+    "status": "SETTING_UP",
+    "breakout_date": null,
+    "breakout_vol_ratio": null,
+    "notes": []
+   },
+   "short": null,
+   "fund": {
+    "symbol": "CSX",
+    "name": "CSX CORP",
+    "industry": "Railroads, Line-Haul Operating",
+    "sic": "4011",
+    "q_labels": [
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     0.39,
+     0.34,
+     0.44,
+     0.37,
+     0.39,
+     0.43,
+     0.54,
+     0.57
+    ],
+    "q_eps_yoy": [
+     -13.33333333333333,
+     -24.444444444444446,
+     -10.204081632653061,
+     -19.56521739130436,
+     0.0,
+     26.470588235294112,
+     22.72727272727273,
+     54.054054054054035
+    ],
+    "q_rev_yoy": [
+     -3.831521739130439,
+     -7.008964955175223,
+     -3.4315049986490154,
+     -0.8842221608179046,
+     -0.87595365922577,
+     1.7236342389716608,
+     10.10072747621713,
+     11.987733482018402
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     1.68,
+     1.92,
+     1.82,
+     1.79,
+     1.54
+    ],
+    "annual_growth": [
+     null,
+     14.28571428571428,
+     -5.208333333333326,
+     -1.6483516483516536,
+     -13.966480446927376
+    ],
+    "roe_pct": 42.34862819299906,
+    "error": null
+   },
+   "notes": []
+  },
+  {
+   "symbol": "ANET",
+   "side": "long",
+   "factors": {
+    "C": true,
+    "A": false,
+    "N": true,
+    "S": false,
+    "L": true,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": null,
+    "MAs": false,
+    "Group": true
+   },
+   "score": 4,
+   "actionable": false,
+   "reason": "only 4 strong alignments",
+   "sizing": null,
+   "rs_rating": 86,
+   "ud_grade": "C",
+   "group_rank": "Computer Communications Equipment #15/55",
+   "tech": {
+    "symbol": "ANET",
+    "asof": "2026-12-01",
+    "close": 195.7100067138672,
+    "change_pct": 7.456213400857492,
+    "volume": 7943619.0,
+    "avg_vol50": 7135392.0,
+    "vol_ratio": 1.1132701609105708,
+    "ema21": 182.3063391173232,
+    "sma50": 189.63100067138672,
+    "sma200": 169.69410011291504,
+    "ma_alignment": false,
+    "above_all_mas": true,
+    "rsi14": 55.53250948327461,
+    "high52": 217.41000366210938,
+    "pct_off_high": 9.981140050007786,
+    "ext_from_50_pct": 3.205702665153809,
+    "rs_raw": 0.25054651466908007,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "double-bottom",
+     "start_date": "2026-10-09",
+     "weeks": 7.2,
+     "depth_pct": 28.931515613711277,
+     "pivot": 212.25,
+     "left_high": 217.41000366210938,
+     "low": 154.50999450683594,
+     "handle_depth_pct": null,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 73.69871934794081,
+     "notes": [
+      "2nd low undercuts 1st"
+     ]
+    },
+    "status": "IN_BASE",
+    "breakout_date": null,
+    "breakout_vol_ratio": null,
+    "notes": []
+   },
+   "short": null,
+   "fund": {
+    "symbol": "ANET",
+    "name": "Arista Networks, Inc.",
+    "industry": "Computer Communications Equipment",
+    "sic": "3576",
+    "q_labels": [
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     0.63,
+     0.64,
+     0.7,
+     0.67,
+     0.74,
+     0.8,
+     0.95,
+     1.22
+    ],
+    "q_eps_yoy": [
+     null,
+     28.000000000000004,
+     34.615384615384606,
+     15.517241379310365,
+     17.460317460317466,
+     25.0,
+     35.71428571428572,
+     82.08955223880596
+    ],
+    "q_rev_yoy": [
+     25.312486002639446,
+     27.580501463662976,
+     30.430667297681026,
+     27.46700535645259,
+     28.874844591794457,
+     35.125698324022345,
+     37.68595791001452,
+     58.454273707923576
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     2.63,
+     1.07,
+     1.65,
+     2.23,
+     2.75
+    ],
+    "annual_growth": [
+     null,
+     -59.31558935361216,
+     54.2056074766355,
+     35.151515151515156,
+     23.318385650224215
+    ],
+    "roe_pct": 7.543175901548639,
+    "error": null
+   },
+   "notes": [
+    "ROE 8% < 17%"
+   ]
+  },
+  {
+   "symbol": "UNP",
+   "side": "long",
+   "factors": {
+    "C": false,
+    "A": false,
+    "N": true,
+    "S": true,
+    "L": false,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": null,
+    "MAs": true,
+    "Group": true
+   },
+   "score": 4,
+   "actionable": false,
+   "reason": "fails C (current-quarter EPS)",
+   "sizing": null,
+   "rs_rating": 70,
+   "ud_grade": "A",
+   "group_rank": "Railroads, Line-Haul Operating #9/55",
+   "tech": {
+    "symbol": "UNP",
+    "asof": "2026-12-01",
+    "close": 302.6700134277344,
+    "change_pct": 1.2071209451653075,
+    "volume": 3412488.0,
+    "avg_vol50": 2763886.0,
+    "vol_ratio": 1.2346703156353047,
+    "ema21": 296.7014757614384,
+    "sma50": 290.13280029296874,
+    "sma200": 276.42080085754395,
+    "ma_alignment": true,
+    "above_all_mas": true,
+    "rsi14": 57.095336423037345,
+    "high52": 315.989990234375,
+    "pct_off_high": 4.215316060094487,
+    "ext_from_50_pct": 4.321198127928261,
+    "rs_raw": 0.13411380186031088,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "cup-no-handle",
+     "start_date": "2026-07-23",
+     "weeks": 18.2,
+     "depth_pct": 15.104902669020582,
+     "pivot": 316.09,
+     "left_high": 315.989990234375,
+     "low": 268.260009765625,
+     "handle_depth_pct": null,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 43.644875157535324,
+     "notes": [
+      "no valid handle yet - higher-risk entry"
+     ]
+    },
+    "status": "SETTING_UP",
+    "breakout_date": null,
+    "breakout_vol_ratio": null,
+    "notes": []
+   },
+   "short": null,
+   "fund": {
+    "symbol": "UNP",
+    "name": "UNION PACIFIC CORP",
+    "industry": "Railroads, Line-Haul Operating",
+    "sic": "4011",
+    "q_labels": [
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     2.91,
+     2.7,
+     3.15,
+     3.01,
+     3.12,
+     2.87,
+     3.36,
+     3.49
+    ],
+    "q_eps_yoy": [
+     7.777777777777772,
+     0.3717472118959231,
+     14.963503649635035,
+     9.45454545454545,
+     7.216494845360821,
+     6.296296296296289,
+     6.666666666666665,
+     15.946843853820614
+    ],
+    "q_rev_yoy": [
+     -0.6169832765059224,
+     -0.06632399270436462,
+     2.4471449975029147,
+     2.511902807420774,
+     -0.5881391929423274,
+     3.1524805043968707,
+     11.537211569710749,
+     15.26265214606022
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     9.95,
+     11.21,
+     10.45,
+     11.09,
+     11.98
+    ],
+    "annual_growth": [
+     null,
+     12.663316582914597,
+     -6.779661016949168,
+     6.124401913875599,
+     8.025247971145188
+    ],
+    "roe_pct": 34.59896448360432,
+    "error": null
+   },
+   "notes": []
+  },
+  {
+   "symbol": "PANW",
+   "side": "long",
+   "factors": {
+    "C": false,
+    "A": false,
+    "N": true,
+    "S": false,
+    "L": true,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": null,
+    "MAs": false,
+    "Group": true
+   },
+   "score": 3,
+   "actionable": false,
+   "reason": "fails C (current-quarter EPS)",
+   "sizing": null,
+   "rs_rating": 97,
+   "ud_grade": "C",
+   "group_rank": "Computer Peripheral Equipment, NEC #1/55",
+   "tech": {
+    "symbol": "PANW",
+    "asof": "2026-12-01",
+    "close": 397.57000732421875,
+    "change_pct": -1.5818358911837804,
+    "volume": 7739054.0,
+    "avg_vol50": 6632630.0,
+    "vol_ratio": 1.166815275388496,
+    "ema21": 357.19744941509305,
+    "sma50": 367.3370013427734,
+    "sma200": 287.60900016784666,
+    "ma_alignment": false,
+    "above_all_mas": true,
+    "rsi14": 62.764543564495874,
+    "high52": 432.3299865722656,
+    "pct_off_high": 8.04014996129273,
+    "ext_from_50_pct": 8.230318718487606,
+    "rs_raw": 0.6343762960296606,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "cup-no-handle",
+     "start_date": "2026-10-06",
+     "weeks": 7.8,
+     "depth_pct": 30.31249088965594,
+     "pivot": 432.43,
+     "left_high": 432.3299865722656,
+     "low": 301.2799987792969,
+     "handle_depth_pct": null,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 185.78132605817507,
+     "notes": [
+      "no valid handle yet - higher-risk entry"
+     ]
+    },
+    "status": "IN_BASE",
+    "breakout_date": null,
+    "breakout_vol_ratio": null,
+    "notes": []
+   },
+   "short": null,
+   "fund": {
+    "symbol": "PANW",
+    "name": "Palo Alto Networks Inc",
+    "industry": "Computer Peripheral Equipment, NEC",
+    "sic": "3577",
+    "q_labels": [
+     "2024Q3",
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q3"
+    ],
+    "q_eps": [
+     0.49,
+     0.38,
+     0.37,
+     0.15,
+     0.47,
+     0.61,
+     -0.22,
+     0.57
+    ],
+    "q_eps_yoy": [
+     -12.50000000000001,
+     -84.42622950819671,
+     -5.128205128205132,
+     -93.69747899159664,
+     -4.081632653061229,
+     60.52631578947367,
+     -159.45945945945948,
+     21.276595744680836
+    ],
+    "q_rev_yoy": [
+     13.89169905755816,
+     14.272695053415019,
+     15.326481257557445,
+     13.230470173733444,
+     15.661524076671341,
+     14.931324767390342,
+     31.14897335080822,
+     39.248181083265976
+    ],
+    "annual_years": [
+     2022,
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "annual_eps": [
+     -0.9,
+     0.64,
+     3.64,
+     1.6,
+     0.4
+    ],
+    "annual_growth": [
+     null,
+     null,
+     468.75,
+     -56.043956043956044,
+     -75.0
+    ],
+    "roe_pct": 3.7362637362637363,
+    "error": null
+   },
+   "notes": [
+    "ROE 4% < 17%"
+   ]
+  },
+  {
+   "symbol": "TXN",
+   "side": "long",
+   "factors": {
+    "C": true,
+    "A": false,
+    "N": true,
+    "S": false,
+    "L": true,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": null,
+    "MAs": false,
+    "Group": false
+   },
+   "score": 3,
+   "actionable": false,
+   "reason": "only 3 strong alignments",
+   "sizing": null,
+   "rs_rating": 89,
+   "ud_grade": "C",
+   "group_rank": "Semiconductors & Related Devices #33/55",
+   "tech": {
+    "symbol": "TXN",
+    "asof": "2026-12-01",
+    "close": 295.0,
+    "change_pct": 3.7125571185329553,
+    "volume": 7777892.0,
+    "avg_vol50": 7706980.0,
+    "vol_ratio": 1.0092010099935382,
+    "ema21": 287.46642834920567,
+    "sma50": 288.3401983642578,
+    "sma200": 268.0910498046875,
+    "ma_alignment": false,
+    "above_all_mas": true,
+    "rsi14": 52.64966489954579,
+    "high52": 334.0299987792969,
+    "pct_off_high": 11.684578906664346,
+    "ext_from_50_pct": 2.3097028002071918,
+    "rs_raw": 0.29900165891178976,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "double-bottom",
+     "start_date": "2026-06-22",
+     "weeks": 22.6,
+     "depth_pct": 26.710176195777347,
+     "pivot": 317.3,
+     "left_high": 334.0299987792969,
+     "low": 244.80999755859375,
+     "handle_depth_pct": null,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 92.59109437117496,
+     "notes": [
+      "2nd low undercuts 1st"
+     ]
+    },
+    "status": "IN_BASE",
+    "breakout_date": null,
+    "breakout_vol_ratio": null,
+    "notes": []
+   },
+   "short": null,
+   "fund": {
+    "symbol": "TXN",
+    "name": "TEXAS INSTRUMENTS INC",
+    "industry": "Semiconductors & Related Devices",
+    "sic": "3674",
+    "q_labels": [
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     1.31,
+     1.28,
+     1.41,
+     1.48,
+     1.28,
+     1.68,
+     2.14,
+     2.62
+    ],
+    "q_eps_yoy": [
+     -12.666666666666659,
+     6.666666666666665,
+     15.573770491803284,
+     0.6802721088435382,
+     -2.2900763358778664,
+     31.25,
+     51.77304964539009,
+     77.02702702702705
+    ],
+    "q_rev_yoy": [
+     -1.7169487368162817,
+     11.144496039333518,
+     16.378859236002086,
+     14.237533124548296,
+     10.381831794359876,
+     18.57950356352913,
+     22.819244604316545,
+     27.688738928722056
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     8.26,
+     9.41,
+     7.07,
+     5.2,
+     5.45
+    ],
+    "annual_growth": [
+     null,
+     13.922518159806296,
+     -24.86716259298618,
+     -26.449787835926454,
+     4.807692307692313
+    ],
+    "roe_pct": 37.07584050039093,
+    "error": null
+   },
+   "notes": []
+  },
+  {
+   "symbol": "DAL",
+   "side": "long",
+   "factors": {
+    "C": false,
+    "A": false,
+    "N": true,
+    "S": false,
+    "L": false,
+    "I": null,
+    "Base": true,
+    "BreakoutVol": null,
+    "MAs": false,
+    "Group": true
+   },
+   "score": 3,
+   "actionable": false,
+   "reason": "fails C (current-quarter EPS)",
+   "sizing": null,
+   "rs_rating": 75,
+   "ud_grade": "C",
+   "group_rank": "Air Transportation, Scheduled #19/55",
+   "tech": {
+    "symbol": "DAL",
+    "asof": "2026-12-01",
+    "close": 83.2300033569336,
+    "change_pct": -0.7157323881851863,
+    "volume": 6416226.0,
+    "avg_vol50": 6601042.0,
+    "vol_ratio": 0.9720019960485027,
+    "ema21": 84.15007642483691,
+    "sma50": 82.895,
+    "sma200": 78.38400001525879,
+    "ma_alignment": false,
+    "above_all_mas": false,
+    "rsi14": 48.3834860302873,
+    "high52": 95.68000030517578,
+    "pct_off_high": 13.01212051477043,
+    "ext_from_50_pct": 0.4041297508095676,
+    "rs_raw": 0.1612623491057344,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "double-bottom",
+     "start_date": "2026-07-02",
+     "weeks": 21.0,
+     "depth_pct": 22.51254269107913,
+     "pivot": 86.27,
+     "left_high": 95.68000030517578,
+     "low": 74.13999938964844,
+     "handle_depth_pct": null,
+     "volume_dryup": true,
+     "prior_uptrend_pct": 73.08249352025902,
+     "notes": [
+      "2nd low undercuts 1st"
+     ]
+    },
+    "status": "SETTING_UP",
+    "breakout_date": null,
+    "breakout_vol_ratio": null,
+    "notes": []
+   },
+   "short": null,
+   "fund": {
+    "symbol": "DAL",
+    "name": "DELTA AIR LINES, INC.",
+    "industry": "Air Transportation, Scheduled",
+    "sic": "4512",
+    "q_labels": [
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     1.29,
+     0.37,
+     3.27,
+     2.17,
+     1.85,
+     -0.44,
+     2.44,
+     1.15
+    ],
+    "q_eps_yoy": [
+     -59.43396226415094,
+     516.6666666666667,
+     62.68656716417913,
+     10.152284263959398,
+     43.41085271317831,
+     -218.91891891891896,
+     -25.382262996941897,
+     -47.00460829493088
+    ],
+    "q_rev_yoy": [
+     9.400267172888977,
+     2.123945301134711,
+     -0.06003121623243679,
+     6.353256362824511,
+     2.84704370179949,
+     12.920227920227912,
+     18.674915905814515,
+     21.069993402507038
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     0.44,
+     2.06,
+     7.17,
+     5.33,
+     7.66
+    ],
+    "annual_growth": [
+     null,
+     368.1818181818182,
+     248.05825242718447,
+     -25.662482566248258,
+     43.71482176360226
+    ],
+    "roe_pct": 14.609336827610713,
+    "error": null
+   },
+   "notes": [
+    "ROE 15% < 17%"
+   ]
+  },
+  {
+   "symbol": "ICE",
+   "side": "long",
+   "factors": {
+    "C": false,
+    "A": false,
+    "N": true,
+    "S": false,
+    "L": false,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": null,
+    "MAs": true,
+    "Group": true
+   },
+   "score": 3,
+   "actionable": false,
+   "reason": "fails C (current-quarter EPS)",
+   "sizing": null,
+   "rs_rating": 72,
+   "ud_grade": "C",
+   "group_rank": "Security & Commodity Brokers, Dealers, Exchanges & Services #11/55",
+   "tech": {
+    "symbol": "ICE",
+    "asof": "2026-12-01",
+    "close": 178.75999450683594,
+    "change_pct": 0.3367707860314484,
+    "volume": 2626124.0,
+    "avg_vol50": 3088052.0,
+    "vol_ratio": 0.8504144360263364,
+    "ema21": 173.32459879567625,
+    "sma50": 164.35579986572264,
+    "sma200": 155.19170028686523,
+    "ma_alignment": true,
+    "above_all_mas": true,
+    "rsi14": 63.81094813184479,
+    "high52": 181.3800048828125,
+    "pct_off_high": 1.4444868813788592,
+    "ext_from_50_pct": 8.76403184608112,
+    "rs_raw": 0.1433761898854716,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "cup-with-handle",
+     "start_date": "2025-08-15",
+     "weeks": 65.0,
+     "depth_pct": 33.39713414141108,
+     "pivot": 181.48,
+     "left_high": 182.86000061035156,
+     "low": 121.79000091552734,
+     "handle_depth_pct": 6.715187786238996,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 24.191791488924675,
+     "notes": [
+      "weak prior uptrend (+24% < 30%)",
+      "handle 2.4 wks, 6.7% deep",
+      "volume dried up in handle"
+     ]
+    },
+    "status": "SETTING_UP",
+    "breakout_date": null,
+    "breakout_vol_ratio": null,
+    "notes": []
+   },
+   "short": null,
+   "fund": {
+    "symbol": "ICE",
+    "name": "Intercontinental Exchange, Inc.",
+    "industry": "Security & Commodity Brokers, Dealers, Exchanges & Services",
+    "sic": "6200",
+    "q_labels": [
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     1.21,
+     1.38,
+     1.48,
+     1.42,
+     1.49,
+     2.48,
+     1.69,
+     1.67
+    ],
+    "q_eps_yoy": [
+     89.0625,
+     3.7593984962405846,
+     34.545454545454525,
+     24.56140350877194,
+     23.140495867768607,
+     79.71014492753625,
+     14.18918918918919,
+     17.6056338028169
+    ],
+    "q_rev_yoy": [
+     13.65341335333834,
+     15.280257051053203,
+     12.599240593717642,
+     -0.8572370590174794,
+     3.6963696369636923,
+     13.533601734283064,
+     10.698957694665845,
+     20.718323910874624
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     7.18,
+     2.58,
+     4.19,
+     4.78,
+     5.77
+    ],
+    "annual_growth": [
+     null,
+     -64.06685236768801,
+     62.4031007751938,
+     14.08114558472553,
+     20.711297071129685
+    ],
+    "roe_pct": 13.920197999933109,
+    "error": null
+   },
+   "notes": [
+    "ROE 14% < 17%"
+   ]
+  }
+ ],
+ "forming": [
+  {
+   "symbol": "MRNA",
+   "rs": 99,
+   "note": "base forming: 3.0 wks, 32% deep (needs >= 5 wks)"
+  },
+  {
+   "symbol": "U",
+   "rs": 97,
+   "note": "base forming: 3.0 wks, 18% deep (needs >= 5 wks); extended 19% above 50-day"
+  },
+  {
+   "symbol": "MAR",
+   "rs": 88,
+   "note": "base forming: 4.0 wks, 7% deep (needs >= 5 wks)"
+  },
+  {
+   "symbol": "ABNB",
+   "rs": 87,
+   "note": "base forming: 3.0 wks, 16% deep (needs >= 5 wks)"
+  },
+  {
+   "symbol": "LLY",
+   "rs": 86,
+   "note": "base forming: 2.0 wks, 9% deep (needs >= 5 wks)"
+  },
+  {
+   "symbol": "V",
+   "rs": 85,
+   "note": "base forming: 3.4 wks, 9% deep (needs >= 5 wks)"
+  },
+  {
+   "symbol": "TRV",
+   "rs": 85,
+   "note": "base forming: 3.4 wks, 8% deep (needs >= 5 wks)"
+  }
+ ],
+ "short_radar": [
+  {
+   "symbol": "ASML",
+   "side": "short",
+   "factors": {
+    "PriorLeader(100%+)": true,
+    "ToppingPattern": true,
+    "HeavyVolBreak50": false,
+    "Below50": true,
+    "RSLineLowerLows": true,
+    "LowRS(<50)": true,
+    "GroupWeak": true,
+    "EPSDecel": null,
+    "OffPeak>=20%": true,
+    "I(selling)": null
+   },
+   "score": 7,
+   "actionable": true,
+   "reason": "short candidate",
+   "sizing": {
+    "tier": "MEDIUM",
+    "size_pct": 6.0,
+    "band": "5-7%",
+    "entry": 1415.81,
+    "stop": 1529.07,
+    "stop_max": 1529.07,
+    "risk_pct_of_capital": 0.48,
+    "shares": 4
+   },
+   "rs_rating": 23,
+   "ud_grade": "?",
+   "group_rank": "Special Industry Machinery, NEC #52/55",
+   "tech": null,
+   "short": {
+    "symbol": "ASML",
+    "close": 1332.5,
+    "prior_run_pct": 191.0750860678956,
+    "peak": 1989.43994140625,
+    "peak_date": "2026-06-30",
+    "off_peak_pct": 33.021350769799426,
+    "pattern": "head-and-shoulders / late-stage base breakdown",
+    "broke_50_on_volume": null,
+    "rs_line_lower_lows": true,
+    "entry_low": 1332.5,
+    "entry_high": 1415.81,
+    "stop": 1529.08,
+    "target_20": 1132.65,
+    "target_30": 991.07,
+    "notes": [
+     "best entry: a weak rally back into the 21-day/50-day line that fails"
+    ]
+   },
+   "fund": {
+    "symbol": "ASML",
+    "name": "ASML HOLDING NV",
+    "industry": "Special Industry Machinery, NEC",
+    "sic": "3559",
+    "q_labels": [],
+    "q_eps": [],
+    "q_eps_yoy": [],
+    "q_rev_yoy": [],
+    "annual_years": [],
+    "annual_eps": [],
+    "annual_growth": [],
+    "roe_pct": null,
+    "error": "no quarterly EPS in XBRL (foreign filer?)"
+   },
+   "notes": [
+    "best entry: a weak rally back into the 21-day/50-day line that fails"
+   ]
+  },
+  {
+   "symbol": "QCOM",
+   "side": "short",
+   "factors": {
+    "PriorLeader(100%+)": true,
+    "ToppingPattern": true,
+    "HeavyVolBreak50": true,
+    "Below50": true,
+    "RSLineLowerLows": false,
+    "LowRS(<50)": true,
+    "GroupWeak": null,
+    "EPSDecel": true,
+    "OffPeak>=20%": true,
+    "I(selling)": null
+   },
+   "score": 7,
+   "actionable": true,
+   "reason": "short candidate",
+   "sizing": {
+    "tier": "MEDIUM",
+    "size_pct": 6.0,
+    "band": "5-7%",
+    "entry": 170.67,
+    "stop": 184.32,
+    "stop_max": 184.32,
+    "risk_pct_of_capital": 0.48,
+    "shares": 35
+   },
+   "rs_rating": 40,
+   "ud_grade": "?",
+   "group_rank": "Radio & Tv Broadcasting & Communications Equipment (unranked)",
+   "tech": null,
+   "short": {
+    "symbol": "QCOM",
+    "close": 170.6699981689453,
+    "prior_run_pct": 105.77097193885004,
+    "peak": 251.02000427246094,
+    "peak_date": "2026-05-29",
+    "off_peak_pct": 32.009403527976396,
+    "pattern": "climax top",
+    "broke_50_on_volume": "2026-11-30",
+    "rs_line_lower_lows": false,
+    "entry_low": 165.55,
+    "entry_high": 170.67,
+    "stop": 184.32,
+    "target_20": 136.54,
+    "target_30": 119.47,
+    "notes": [
+     "broke 50-day on 1.4x+ volume 2026-11-30",
+     "best entry: a weak rally back into the 21-day/50-day line that fails"
+    ]
+   },
+   "fund": {
+    "symbol": "QCOM",
+    "name": "QUALCOMM INC/DE",
+    "industry": "Radio & Tv Broadcasting & Communications Equipment",
+    "sic": "3663",
+    "q_labels": [
+     "2024Q3",
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2"
+    ],
+    "q_eps": [
+     2.2,
+     2.83,
+     2.52,
+     2.43,
+     -2.72,
+     2.78,
+     6.88,
+     1.87
+    ],
+    "q_eps_yoy": [
+     161.90476190476195,
+     15.040650406504064,
+     22.330097087378633,
+     29.255319148936177,
+     -223.63636363636363,
+     -1.7667844522968323,
+     173.015873015873,
+     -23.04526748971194
+    ],
+    "q_rev_yoy": [
+     4.314254197818368,
+     17.453447408153,
+     16.934710831824475,
+     10.348131587352283,
+     25.578662906826466,
+     4.996143628417182,
+     -3.46115311048365,
+     -4.032802701398941
+    ],
+    "annual_years": [
+     2022,
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "annual_eps": [
+     11.37,
+     6.42,
+     8.97,
+     5.01,
+     12.7
+    ],
+    "annual_growth": [
+     null,
+     -43.53562005277044,
+     39.71962616822431,
+     -44.147157190635454,
+     153.49301397205588
+    ],
+    "roe_pct": 192.19800366673456,
+    "error": null
+   },
+   "notes": [
+    "broke 50-day on 1.4x+ volume 2026-11-30",
+    "best entry: a weak rally back into the 21-day/50-day line that fails"
+   ]
+  },
+  {
+   "symbol": "AMD",
+   "side": "short",
+   "factors": {
+    "PriorLeader(100%+)": true,
+    "ToppingPattern": true,
+    "HeavyVolBreak50": true,
+    "Below50": true,
+    "RSLineLowerLows": false,
+    "LowRS(<50)": false,
+    "GroupWeak": true,
+    "EPSDecel": true,
+    "OffPeak>=20%": true,
+    "I(selling)": null
+   },
+   "score": 7,
+   "actionable": true,
+   "reason": "short candidate",
+   "sizing": {
+    "tier": "MEDIUM",
+    "size_pct": 6.0,
+    "band": "5-7%",
+    "entry": 477.47,
+    "stop": 515.67,
+    "stop_max": 515.67,
+    "risk_pct_of_capital": 0.48,
+    "shares": 12
+   },
+   "rs_rating": 94,
+   "ud_grade": "?",
+   "group_rank": "Semiconductors & Related Devices #33/55",
+   "tech": null,
+   "short": {
+    "symbol": "AMD",
+    "close": 463.70001220703125,
+    "prior_run_pct": 298.075263785592,
+    "peak": 649.4199829101562,
+    "peak_date": "2026-10-06",
+    "off_peak_pct": 28.597821993540094,
+    "pattern": "head-and-shoulders / late-stage base breakdown",
+    "broke_50_on_volume": "2026-11-13",
+    "rs_line_lower_lows": false,
+    "entry_low": 463.15,
+    "entry_high": 477.47,
+    "stop": 515.67,
+    "target_20": 381.98,
+    "target_30": 334.23,
+    "notes": [
+     "broke 50-day on 1.4x+ volume 2026-11-13",
+     "best entry: a weak rally back into the 21-day/50-day line that fails"
+    ]
+   },
+   "fund": {
+    "symbol": "AMD",
+    "name": "ADVANCED MICRO DEVICES INC",
+    "industry": "Semiconductors & Related Devices",
+    "sic": "3674",
+    "q_labels": [
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     0.3,
+     0.44,
+     0.54,
+     0.75,
+     0.92,
+     0.84,
+     1.38,
+     1.46
+    ],
+    "q_eps_yoy": [
+     -28.57142857142857,
+     528.5714285714286,
+     237.5,
+     59.5744680851064,
+     206.66666666666669,
+     90.90909090909089,
+     155.55555555555554,
+     94.66666666666666
+    ],
+    "q_rev_yoy": [
+     24.156939040207526,
+     35.903526402338755,
+     31.705227077977717,
+     35.5917289925209,
+     34.10812222512405,
+     37.84619521376713,
+     50.11060507482108,
+     44.67878001297858
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     2.57,
+     0.84,
+     0.53,
+     1.0,
+     2.65
+    ],
+    "annual_growth": [
+     null,
+     -67.31517509727627,
+     -36.9047619047619,
+     88.67924528301884,
+     165.0
+    ],
+    "roe_pct": 11.140680518796882,
+    "error": null
+   },
+   "notes": [
+    "broke 50-day on 1.4x+ volume 2026-11-13",
+    "best entry: a weak rally back into the 21-day/50-day line that fails"
+   ]
+  },
+  {
+   "symbol": "NTNX",
+   "side": "short",
+   "factors": {
+    "PriorLeader(100%+)": true,
+    "ToppingPattern": true,
+    "HeavyVolBreak50": false,
+    "Below50": true,
+    "RSLineLowerLows": true,
+    "LowRS(<50)": true,
+    "GroupWeak": false,
+    "EPSDecel": false,
+    "OffPeak>=20%": true,
+    "I(selling)": null
+   },
+   "score": 6,
+   "actionable": true,
+   "reason": "short candidate",
+   "sizing": {
+    "tier": "STARTER",
+    "size_pct": 3.5,
+    "band": "3-4%",
+    "entry": 56.15,
+    "stop": 60.64,
+    "stop_max": 60.64,
+    "risk_pct_of_capital": 0.28,
+    "shares": 62
+   },
+   "rs_rating": 18,
+   "ud_grade": "?",
+   "group_rank": "Services-Prepackaged Software #20/55",
+   "tech": null,
+   "short": {
+    "symbol": "NTNX",
+    "close": 47.0099983215332,
+    "prior_run_pct": 119.43546291258262,
+    "peak": 74.62999725341797,
+    "peak_date": "2026-10-09",
+    "off_peak_pct": 37.00924554250845,
+    "pattern": "head-and-shoulders / late-stage base breakdown",
+    "broke_50_on_volume": null,
+    "rs_line_lower_lows": true,
+    "entry_low": 47.01,
+    "entry_high": 56.15,
+    "stop": 60.65,
+    "target_20": 44.92,
+    "target_30": 39.31,
+    "notes": [
+     "best entry: a weak rally back into the 21-day/50-day line that fails"
+    ]
+   },
+   "fund": {
+    "symbol": "NTNX",
+    "name": "Nutanix, Inc.",
+    "industry": "Services-Prepackaged Software",
+    "sic": "7372",
+    "q_labels": [
+     "2024Q3",
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q3"
+    ],
+    "q_eps": [
+     0.1,
+     0.19,
+     0.22,
+     -0.14,
+     0.21,
+     0.36,
+     0.25,
+     0.49
+    ],
+    "q_eps_yoy": [
+     null,
+     58.33333333333335,
+     null,
+     null,
+     109.99999999999997,
+     89.4736842105263,
+     13.636363636363647,
+     133.33333333333334
+    ],
+    "q_rev_yoy": [
+     15.634747013035799,
+     15.832055099401487,
+     21.809191024387275,
+     33.54298635362238,
+     13.473084290539393,
+     10.401988022378994,
+     10.028905307339953,
+     15.184557753334449
+    ],
+    "annual_years": [
+     2022,
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "annual_eps": [
+     -3.62,
+     -1.09,
+     -0.51,
+     0.65,
+     5.17
+    ],
+    "annual_growth": [
+     null,
+     null,
+     null,
+     null,
+     695.3846153846154
+    ],
+    "roe_pct": 46.2204821879771,
+    "error": null
+   },
+   "notes": [
+    "best entry: a weak rally back into the 21-day/50-day line that fails"
+   ]
+  }
+ ],
+ "stance": "New uptrend (fresh follow-through) - start with 1-2 pilot buys in the best setups only; add exposure in steps (20% -> 40% -> 60%+) only as pilots work and the FTD holds.",
+ "premarket": {},
+ "positions": [],
+ "universe_size": 281,
+ "scanned": 277,
+ "portfolio": 100000.0
+}

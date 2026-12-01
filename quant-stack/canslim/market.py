@@ -1,0 +1,277 @@
+"""M — market direction.
+
+Deterministic encoding of IBD's market-pulse rules, run as a state machine
+over ~2 years of daily index bars so the *current* state is fully derived
+from history (no hidden state).
+
+Rules (documented so the operator can audit them):
+
+* **Distribution day**: close down >= 0.2% on volume above the prior session.
+  Expires after 25 sessions, or once the index closes 5% above that day's close.
+* **Uptrend -> Under Pressure**: >= 5 active distribution days.
+* **Uptrend/Under Pressure -> Correction**: close >= 10% below the uptrend's peak
+  close, OR >= 6 distribution days with the close below the 50-day SMA, OR a
+  prior follow-through day's rally low is undercut (failed FTD).
+* **Rally attempt**: in a correction, the lowest intraday low is the anchor.
+  Day 1 is the first up close after (or on) the low day. Any undercut of the
+  anchor low resets the attempt.
+* **Follow-through day**: day >= 4 of the attempt, index up >= 1.25% on volume
+  above the prior session -> Confirmed Uptrend (distribution count resets).
+* **Confirmed Downtrend** (overlay on Correction): close < 200-day SMA, 50-day
+  SMA falling, and (50 < 200 OR drawdown from peak >= 15%).
+* **Power Trend** flag: lows >= 21-EMA for 10 sessions, 21-EMA > 50-SMA for 5
+  sessions, 50-SMA rising.
+
+A follow-through on EITHER the Nasdaq or the S&P 500 confirms the uptrend
+(IBD convention). Distribution pressure uses the WORSE of the two counts.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date
+from enum import StrEnum
+
+import numpy as np
+
+from canslim.bars import Bars
+from canslim.indicators import ema, sma
+
+DD_THRESHOLD = -0.002
+DD_EXPIRY_SESSIONS = 25
+DD_EXPIRY_RALLY = 0.05
+FTD_MIN_GAIN = 0.0125
+FTD_MIN_DAY = 4
+UNDER_PRESSURE_DD = 5
+CORRECTION_DD = 6
+CORRECTION_DRAWDOWN = 0.10
+DOWNTREND_DRAWDOWN = 0.15
+
+
+class Regime(StrEnum):
+    POWER_UPTREND = "Confirmed Uptrend (Power Trend)"
+    UPTREND = "Confirmed Uptrend"
+    UNDER_PRESSURE = "Uptrend Under Pressure"
+    CORRECTION = "Market in Correction"
+    DOWNTREND = "Confirmed Downtrend"
+
+
+LONG_OK = {Regime.POWER_UPTREND, Regime.UPTREND}
+SHORT_OK = {Regime.DOWNTREND}
+
+
+@dataclass
+class IndexStatus:
+    symbol: str
+    name: str
+    asof: date
+    close: float
+    change_pct: float
+    volume_vs_prior_pct: float
+    volume_vs_50d: float
+    ema21: float
+    sma50: float
+    sma200: float
+    ema21_rising: bool
+    sma50_rising: bool
+    sma200_rising: bool
+    ideal_stack: bool
+    state: Regime
+    distribution_dates: list[date]
+    peak_close: float
+    peak_date: date
+    drawdown_pct: float
+    rally_day: int | None
+    rally_low: float | None
+    rally_low_date: date | None
+    ftd_date: date | None
+    ftd_gain_pct: float | None
+    ftd_volume_vs_prior_pct: float | None
+    ftd_volume_vs_50d: float | None
+    ftd_quality_notes: list[str]
+    power_trend: bool
+    events_today: list[str] = field(default_factory=list)
+
+    @property
+    def dd_count(self) -> int:
+        return len(self.distribution_dates)
+
+
+def analyze_index(bars: Bars, name: str) -> IndexStatus:
+    c, _h, lo, v = bars.close, bars.high, bars.low, bars.volume
+    n = len(c)
+    if n < 230:
+        msg = f"{bars.symbol}: need >= 230 daily bars, got {n}"
+        raise ValueError(msg)
+    e21, s50, s200 = ema(c, 21), sma(c, 50), sma(c, 200)
+    v50 = sma(v, 50)
+
+    start = 200
+    uptrend = bool(c[start] > s50[start] > s200[start])
+    state = "UP" if uptrend else "CORR"
+    dds: list[int] = []
+    peak_i = int(np.argmax(c[: start + 1]))
+    rally_low_i = int(start - 20 + np.argmin(lo[start - 20 : start + 1]))
+    day1: int | None = None
+    ftd_i: int | None = None
+    ftd_anchor_low: float | None = None
+    events: list[str] = []
+
+    for i in range(start + 1, n):
+        events = []
+        chg = c[i] / c[i - 1] - 1.0
+        # expire distribution days
+        dds = [j for j in dds if i - j < DD_EXPIRY_SESSIONS and c[i] < c[j] * (1 + DD_EXPIRY_RALLY)]
+        if chg <= DD_THRESHOLD and v[i] > v[i - 1]:
+            dds.append(i)
+            events.append("DISTRIBUTION_DAY")
+
+        if state in ("UP", "PRESS"):
+            if c[i] > c[peak_i]:
+                peak_i = i
+            dd_from_peak = 1 - c[i] / c[peak_i]
+            failed_ftd = ftd_anchor_low is not None and lo[i] < ftd_anchor_low
+            if failed_ftd or dd_from_peak >= CORRECTION_DRAWDOWN or (
+                len(dds) >= CORRECTION_DD and c[i] < s50[i]
+            ):
+                events.append("FTD_FAILED" if failed_ftd else "UPTREND_ENDED")
+                state = "CORR"
+                rally_low_i = i
+                day1 = None
+                ftd_i = None
+                ftd_anchor_low = None
+            else:
+                new = "PRESS" if len(dds) >= UNDER_PRESSURE_DD else "UP"
+                if new != state:
+                    events.append("UNDER_PRESSURE" if new == "PRESS" else "PRESSURE_EASED")
+                state = new
+        else:  # correction
+            if lo[i] < lo[rally_low_i]:
+                if day1 is not None:
+                    events.append("RALLY_ATTEMPT_FAILED")
+                rally_low_i = i
+                day1 = i if c[i] > c[i - 1] else None
+            elif day1 is None and c[i] > c[i - 1]:
+                day1 = i
+                events.append("RALLY_ATTEMPT_DAY1")
+            if day1 is not None:
+                day_num = i - day1 + 1
+                if day_num >= FTD_MIN_DAY and chg >= FTD_MIN_GAIN and v[i] > v[i - 1]:
+                    events.append("FOLLOW_THROUGH_DAY")
+                    state = "UP"
+                    dds = []
+                    peak_i = i
+                    ftd_i = i
+                    ftd_anchor_low = float(lo[rally_low_i])
+                    day1 = None
+
+    last = n - 1
+    if state in ("UP", "PRESS"):
+        regime = Regime.UNDER_PRESSURE if state == "PRESS" else Regime.UPTREND
+    else:
+        regime = Regime.CORRECTION
+    power = bool(
+        np.all(lo[-10:] >= e21[-10:])
+        and np.all(e21[-5:] > s50[-5:])
+        and s50[-1] > s50[-2]
+    )
+    if regime == Regime.UPTREND and power:
+        regime = Regime.POWER_UPTREND
+    hi_i = int(np.argmax(c[-260:])) + n - min(n, 260)
+    drawdown = 1 - c[last] / c[hi_i]
+    if regime == Regime.CORRECTION and (
+        c[last] < s200[last]
+        and s50[last] < s50[last - 10]
+        and (s50[last] < s200[last] or drawdown >= DOWNTREND_DRAWDOWN)
+    ):
+        regime = Regime.DOWNTREND
+
+    in_corr = state == "CORR"
+    rally_day = (last - day1 + 1) if (in_corr and day1 is not None) else None
+    ftd_gain = ftd_vol = ftd_v50 = None
+    notes: list[str] = []
+    if ftd_i is not None:
+        ftd_gain = float(c[ftd_i] / c[ftd_i - 1] - 1) * 100
+        ftd_vol = float(v[ftd_i] / v[ftd_i - 1] - 1) * 100
+        ftd_v50 = float(v[ftd_i] / v50[ftd_i - 1])
+        notes = ftd_quality(c, v, v50, ftd_i)
+
+    return IndexStatus(
+        symbol=bars.symbol,
+        name=name,
+        asof=bars.dates[last],
+        close=float(c[last]),
+        change_pct=float(c[last] / c[last - 1] - 1) * 100,
+        volume_vs_prior_pct=float(v[last] / v[last - 1] - 1) * 100 if v[last - 1] else 0.0,
+        volume_vs_50d=float(v[last] / v50[last - 1]) if v50[last - 1] else 0.0,
+        ema21=float(e21[last]),
+        sma50=float(s50[last]),
+        sma200=float(s200[last]),
+        ema21_rising=bool(e21[last] > e21[last - 5]),
+        sma50_rising=bool(s50[last] > s50[last - 10]),
+        sma200_rising=bool(s200[last] > s200[last - 20]),
+        ideal_stack=bool(c[last] > e21[last] > s50[last] > s200[last]),
+        state=regime,
+        distribution_dates=[bars.dates[j] for j in dds],
+        peak_close=float(c[hi_i]),
+        peak_date=bars.dates[hi_i],
+        drawdown_pct=float(drawdown) * 100,
+        rally_day=rally_day,
+        rally_low=float(lo[rally_low_i]) if in_corr else None,
+        rally_low_date=bars.dates[rally_low_i] if in_corr else None,
+        ftd_date=bars.dates[ftd_i] if ftd_i is not None else None,
+        ftd_gain_pct=ftd_gain,
+        ftd_volume_vs_prior_pct=ftd_vol,
+        ftd_volume_vs_50d=ftd_v50,
+        ftd_quality_notes=notes,
+        power_trend=power,
+        events_today=events,
+    )
+
+
+def ftd_quality(c: np.ndarray, v: np.ndarray, v50: np.ndarray, i: int) -> list[str]:
+    """Human-readable quality flags for a follow-through day at index ``i``."""
+    notes: list[str] = []
+    gain = c[i] / c[i - 1] - 1
+    notes.append(
+        "strong gain (>=1.7%)" if gain >= 0.017 else "modest gain (<1.7%) - lower-odds FTD"
+    )
+    ratio = v[i] / v50[i - 1]
+    notes.append(f"volume {ratio:.2f}x 50-day avg" + (" (above avg)" if ratio >= 1 else " (BELOW avg)"))
+    if v[i - 1] < 0.7 * v50[i - 2]:
+        last_full = next((j for j in range(i - 2, i - 6, -1) if v[j] >= 0.7 * v50[j - 1]), None)
+        beats = last_full is not None and v[i] > v[last_full]
+        notes.append(
+            "prior session was light/holiday-shortened; volume "
+            + ("DOES" if beats else "does NOT")
+            + " beat the last full session"
+        )
+    return notes
+
+
+_RANK = {
+    Regime.DOWNTREND: 0,
+    Regime.CORRECTION: 1,
+    Regime.UNDER_PRESSURE: 2,
+    Regime.UPTREND: 3,
+    Regime.POWER_UPTREND: 4,
+}
+
+
+def combine(statuses: list[IndexStatus]) -> Regime:
+    """Overall regime: FTD on either index confirms; pressure uses worst DD count."""
+    best = max(statuses, key=lambda s: _RANK[s.state])
+    # An FTD resets the distribution count market-wide: only count DDs after it.
+    after = best.ftd_date
+    worst_dd = max(
+        sum(1 for d in s.distribution_dates if after is None or d > after) for s in statuses
+    )
+    if best.state in (Regime.UPTREND, Regime.POWER_UPTREND, Regime.UNDER_PRESSURE):
+        if worst_dd >= UNDER_PRESSURE_DD:
+            return Regime.UNDER_PRESSURE
+        if best.state == Regime.UNDER_PRESSURE:
+            return Regime.UNDER_PRESSURE
+        return best.state
+    if all(s.state == Regime.DOWNTREND for s in statuses):
+        return Regime.DOWNTREND
+    return Regime.CORRECTION

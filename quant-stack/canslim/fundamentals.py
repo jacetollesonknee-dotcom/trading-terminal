@@ -1,0 +1,217 @@
+"""C, A (and ROE) from SEC EDGAR XBRL company facts — free, official, no key.
+
+Caveats (printed in every report):
+* EDGAR gives **GAAP diluted EPS**. IBD uses adjusted EPS that excludes
+  one-time items, so a GAAP quarter can look worse (or better) than IBD's.
+* Missing fiscal Q4s are derived as FY − (Q1+Q2+Q3).
+* Foreign filers (20-F/40-F) usually have no quarterly XBRL → reported as n/a.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+# SEC asks automated clients for a descriptive User-Agent. Generic on purpose.
+_UA = "quant-stack-canslim research bot (contact: operator@example.invalid)"
+_TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
+_FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
+_SUBM_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
+_Q = re.compile(r"^CY(\d{4})Q([1-4])$")
+_Y = re.compile(r"^CY(\d{4})$")
+
+EPS_TAGS = ("EarningsPerShareDiluted", "EarningsPerShareBasicAndDiluted", "EarningsPerShareBasic")
+REV_TAGS = (
+    "RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues",
+    "SalesRevenueNet", "RevenueFromContractWithCustomerIncludingAssessedTax",
+)
+
+
+@dataclass
+class Fundamentals:
+    symbol: str
+    name: str = ""
+    industry: str = ""          # SEC SIC description (group proxy)
+    sic: str = ""
+    q_labels: list[str] = field(default_factory=list)     # e.g. ["2025Q4","2026Q1",...]
+    q_eps: list[float] = field(default_factory=list)
+    q_eps_yoy: list[float | None] = field(default_factory=list)   # % per quarter
+    q_rev_yoy: list[float | None] = field(default_factory=list)
+    annual_years: list[int] = field(default_factory=list)
+    annual_eps: list[float] = field(default_factory=list)
+    annual_growth: list[float | None] = field(default_factory=list)
+    roe_pct: float | None = None
+    error: str | None = None
+
+    @property
+    def latest_eps_yoy(self) -> float | None:
+        return self.q_eps_yoy[-1] if self.q_eps_yoy else None
+
+    @property
+    def latest_rev_yoy(self) -> float | None:
+        return self.q_rev_yoy[-1] if self.q_rev_yoy else None
+
+    @property
+    def accelerating(self) -> bool:
+        g = [x for x in self.q_eps_yoy[-3:] if x is not None]
+        return len(g) == 3 and g[0] < g[1] < g[2]
+
+    @property
+    def three_year_growth(self) -> list[float | None]:
+        return self.annual_growth[-3:]
+
+
+def _growth(cur: float | None, prev: float | None) -> float | None:
+    if cur is None or prev is None or prev <= 0:
+        return None
+    return (cur / prev - 1) * 100
+
+
+class EdgarClient:
+    def __init__(self, cache_dir: Path, *, facts_ttl_h: float = 72, subm_ttl_h: float = 24 * 30):
+        self.cache = cache_dir
+        self.cache.mkdir(parents=True, exist_ok=True)
+        self.facts_ttl = facts_ttl_h * 3600
+        self.subm_ttl = subm_ttl_h * 3600
+        self.http = httpx.Client(headers={"User-Agent": _UA}, timeout=30.0, follow_redirects=True)
+        self._tickers: dict[str, int] | None = None
+
+    def close(self) -> None:
+        self.http.close()
+
+    def _cached_json(
+        self, key: str, url: str, ttl: float, slim: Callable[[Any], Any] | None = None,
+    ) -> Any:
+        """GET + disk cache. ``slim`` trims the payload before caching (facts are MBs)."""
+        f = self.cache / f"{key}.json"
+        if f.exists() and time.time() - f.stat().st_mtime < ttl:
+            return json.loads(f.read_text())
+        time.sleep(0.12)  # stay well under SEC's 10 req/s
+        r = self.http.get(url)
+        r.raise_for_status()
+        data = r.json()
+        if slim is not None:
+            data = slim(data)
+        f.write_text(json.dumps(data))
+        return data
+
+    def cik(self, symbol: str) -> int | None:
+        if self._tickers is None:
+            raw = self._cached_json("company_tickers", _TICKERS_URL, 7 * 86400)
+            self._tickers = {v["ticker"].upper(): int(v["cik_str"]) for v in raw.values()}
+        return self._tickers.get(symbol.upper().replace(".", "-"))
+
+    def profile(self, symbol: str) -> tuple[str, str, str]:
+        cik = self.cik(symbol)
+        if cik is None:
+            return "", "", ""
+        try:
+            d = self._cached_json(
+                f"subm_{cik}", _SUBM_URL.format(cik=cik), self.subm_ttl,
+                slim=lambda x: {k: x.get(k) for k in ("name", "sic", "sicDescription")},
+            )
+        except Exception:
+            return "", "", ""
+        return d.get("name", ""), d.get("sicDescription", ""), str(d.get("sic", ""))
+
+    def fundamentals(self, symbol: str) -> Fundamentals:
+        f = Fundamentals(symbol)
+        cik = self.cik(symbol)
+        if cik is None:
+            f.error = "no SEC CIK (ETF/foreign/unknown)"
+            return f
+        f.name, f.industry, f.sic = self.profile(symbol)
+        try:
+            raw = self._cached_json(
+                f"facts_{cik}", _FACTS_URL.format(cik=cik), self.facts_ttl, slim=_slim_facts,
+            )
+        except Exception as e:
+            f.error = f"EDGAR facts unavailable: {e}"
+            return f
+        gaap = raw.get("facts", {}).get("us-gaap", {})
+        eps_q, eps_y = _series(gaap, EPS_TAGS, "USD/shares")
+        rev_q, _ = _series(gaap, REV_TAGS, "USD")
+        if not eps_q:
+            f.error = "no quarterly EPS in XBRL (foreign filer?)"
+            return f
+        keys = sorted(eps_q)[-8:]
+        f.q_labels = [f"{y}Q{q}" for y, q in keys]
+        f.q_eps = [eps_q[k] for k in keys]
+        f.q_eps_yoy = [_growth(eps_q[k], eps_q.get((k[0] - 1, k[1]))) for k in keys]
+        f.q_rev_yoy = [_growth(rev_q.get(k), rev_q.get((k[0] - 1, k[1]))) for k in keys]
+        years = sorted(eps_y)[-5:]
+        f.annual_years = years
+        f.annual_eps = [eps_y[y] for y in years]
+        f.annual_growth = [None] + [
+            _growth(eps_y[years[i]], eps_y[years[i - 1]]) for i in range(1, len(years))
+        ]
+        f.roe_pct = _roe(gaap)
+        return f
+
+
+_KEEP = (*EPS_TAGS, *REV_TAGS, "NetIncomeLoss", "StockholdersEquity")
+
+
+def _slim_facts(raw: dict[str, Any]) -> dict[str, Any]:
+    g = raw.get("facts", {}).get("us-gaap", {})
+    keep = {}
+    for t in _KEEP:
+        if t in g:
+            keep[t] = {"units": {
+                u: [{k: it.get(k) for k in ("frame", "filed", "val")} for it in items if it.get("frame")]
+                for u, items in g[t].get("units", {}).items()
+            }}
+    return {"facts": {"us-gaap": keep}}
+
+
+def _frames(gaap: dict[str, Any], tag: str, unit: str) -> dict[str, float]:
+    out: dict[str, tuple[str, float]] = {}
+    for it in gaap.get(tag, {}).get("units", {}).get(unit, []):
+        fr = it.get("frame")
+        if not fr:
+            continue
+        filed = it.get("filed", "")
+        if fr not in out or filed > out[fr][0]:
+            out[fr] = (filed, float(it["val"]))
+    return {k: v for k, (_, v) in out.items()}
+
+
+def _series(
+    gaap: dict[str, Any], tags: tuple[str, ...], unit: str,
+) -> tuple[dict[tuple[int, int], float], dict[int, float]]:
+    q: dict[tuple[int, int], float] = {}
+    y: dict[int, float] = {}
+    for tag in tags:  # earlier tags take priority; later ones fill gaps
+        for fr, val in _frames(gaap, tag, unit).items():
+            if m := _Q.match(fr):
+                q.setdefault((int(m[1]), int(m[2])), val)
+            elif m := _Y.match(fr):
+                y.setdefault(int(m[1]), val)
+    # derive a missing quarter from the annual figure
+    for yr, tot in y.items():
+        have = [(yr, k) for k in range(1, 5) if (yr, k) in q]
+        if len(have) == 3:
+            miss = next(k for k in range(1, 5) if (yr, k) not in q)
+            q[(yr, miss)] = round(tot - sum(q[h] for h in have), 4)
+    return q, y
+
+
+def _roe(gaap: dict[str, Any]) -> float | None:
+    ni_q, ni_y = _series(gaap, ("NetIncomeLoss",), "USD")
+    eq = _frames(gaap, "StockholdersEquity", "USD")
+    inst = sorted((k, v) for k, v in eq.items() if k.endswith("I"))
+    if not inst:
+        return None
+    equity = inst[-1][1]
+    keys = sorted(ni_q)[-4:]
+    ttm = sum(ni_q[k] for k in keys) if len(keys) == 4 else (ni_y[max(ni_y)] if ni_y else None)
+    if ttm is None or equity <= 0:
+        return None
+    return ttm / equity * 100

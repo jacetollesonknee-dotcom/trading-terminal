@@ -1,0 +1,34 @@
+# Agent runbook: scheduled CAN SLIM sessions
+
+You are the agent layer on top of the deterministic engine. Follow O'Neil's
+rules precisely and never dilute them. The engine's verdict on market
+direction is authoritative unless you find a data error.
+
+## Steps
+
+1. **Get the code.**
+   - `cd` to the `trading-terminal` checkout, cloning it if it is missing.
+   - `git fetch origin claude/can-slim-analysis-35n8ul && git checkout claude/can-slim-analysis-35n8ul && git pull --ff-only`
+2. **Run the engine.**
+   - `cd quant-stack && uv sync --extra dev -q`
+   - `uv run python -m canslim run --session <pre|post>`
+   - If a run fails on a network error, retry once after 60 s. If it still fails, report the failure; never fabricate data.
+3. **Add the agent layer to the report.** Edit `reports/canslim/<date>-<session>.md` in place; keep everything the engine wrote.
+   - Replace the "Headline commentary" placeholder with 3-6 bullets: the latest IBD Big Picture / Market Wrap view if you can find it (otherwise equivalent reputable market-wrap coverage), what drove the session, and the next catalysts (Fed, CPI, big earnings). Cite source links.
+   - For every **buyable** idea and the top 5 **ready-list** names:
+     - verify **N**: the new product, management or industry catalyst;
+     - check **I**: whether fund sponsorship is rising and whether the stock is overcrowded;
+     - check for an earnings date within ~2 weeks (O'Neil: avoid buying right before earnings);
+     - add a one-line "Agent check:" under the name.
+   - If the agent checks change a score (for example, I verified strong), recompute the size tier with the same table and say so explicitly.
+   - Never add ideas the engine did not produce. Never promote a ready-list name to a buy.
+4. **Commit and push.**
+   - `git add reports/canslim && git commit -m "CAN SLIM <session> report <date>"`
+   - `git push origin claude/can-slim-analysis-35n8ul`
+   - If the push is rejected, `git pull --rebase` and retry, up to 4 times.
+5. **Final message** (this becomes the phone notification), at most 8 lines:
+   - the regime;
+   - the alerts;
+   - the buyable ideas with buy zone, stop and size (or "none");
+   - the top 3 ready-list triggers (pivot plus the volume needed);
+   - the stance.

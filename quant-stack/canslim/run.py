@@ -1,0 +1,270 @@
+"""Orchestrator: ``python -m canslim run --session pre|post``.
+
+Writes ``reports/canslim/<date>-<session>.md`` + ``.json`` and updates
+``reports/canslim/state.json`` (used to emit *changes* as alerts).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import sys
+from dataclasses import asdict, is_dataclass
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Any
+
+from canslim.data import fetch_extended_quote, fetch_many
+from canslim.fundamentals import EdgarClient, Fundamentals
+from canslim.indicators import ibd_style_rs_raw, percentile_ranks, ud_grade, up_down_volume_ratio
+from canslim.market import LONG_OK, SHORT_OK, IndexStatus, Regime, analyze_index, combine
+from canslim.report import render_markdown
+from canslim.scoring import Scored, score_long, score_short
+from canslim.technicals import StockTech, analyze_short, analyze_stock
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_OUT = ROOT / "reports" / "canslim"
+CACHE = ROOT / "data" / "canslim" / "cache"
+INDEXES = {"^IXIC": "Nasdaq Composite", "^GSPC": "S&P 500"}
+LONG_STATUSES = {"BREAKOUT", "IN_BUY_ZONE", "SETTING_UP", "ABOVE_PIVOT_NO_TRIGGER", "IN_BASE"}
+
+
+def load_universe(path: Path) -> list[str]:
+    out: list[str] = []
+    for raw in path.read_text().splitlines():
+        body = raw.split("#", 1)[0]
+        out.extend(tok.strip().upper() for tok in body.split() if tok.strip())
+    return list(dict.fromkeys(out))
+
+
+def _jsonable(o: Any) -> Any:
+    if is_dataclass(o) and not isinstance(o, type):
+        return {k: _jsonable(v) for k, v in asdict(o).items()}
+    if isinstance(o, dict):
+        return {str(k): _jsonable(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_jsonable(v) for v in o]
+    if isinstance(o, (date, datetime)):
+        return o.isoformat()
+    if hasattr(o, "item") and not isinstance(o, (str, bytes)):  # numpy scalar
+        o = o.item()
+    if isinstance(o, float) and (o != o or o in (float("inf"), float("-inf"))):
+        return None
+    return o
+
+
+def stance(regime: Regime, idx: list[IndexStatus], n_long: int, n_short: int) -> str:
+    fresh_ftd = any(s.ftd_date and (idx[0].asof - s.ftd_date).days <= 10 for s in idx)
+    if regime in LONG_OK:
+        if fresh_ftd:
+            return ("New uptrend (fresh follow-through) - start with 1-2 pilot buys in the best "
+                    "setups only; add exposure in steps (20% -> 40% -> 60%+) only as pilots work "
+                    "and the FTD holds.")
+        if regime == Regime.POWER_UPTREND and n_long >= 3:
+            return "Aggressive long - Power Trend with multiple quality setups."
+        return "Long - selective; buy only proper breakouts." if n_long else (
+            "Uptrend but no qualifying setups today - patience; cash is a position.")
+    if regime == Regime.UNDER_PRESSURE:
+        return ("Selective only / defensive - no new buys; tighten stops, take profits in "
+                "extended winners, cut laggards.")
+    if regime in SHORT_OK:
+        return "Short-biased - " + (f"{n_short} short setup(s)" if n_short else "cash until short setups form") + "."
+    return "Mostly cash - wait for a follow-through day."
+
+
+def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
+        max_fund: int = 60) -> dict[str, Any]:
+    started = datetime.now(UTC)
+    universe = load_universe(universe_file)
+    idx_bars = fetch_many(list(INDEXES))
+    missing = [s for s in INDEXES if s not in idx_bars]
+    if missing:
+        msg = f"index data unavailable: {missing}"
+        raise RuntimeError(msg)
+    idx = [analyze_index(idx_bars[s], n) for s, n in INDEXES.items()]
+    regime = combine(idx)
+    bench = idx_bars["^GSPC"]
+    asof = idx[0].asof
+
+    bars = fetch_many(universe)
+    bars = {s: b for s, b in bars.items() if len(b) >= 120 and b.dates[-1] == asof}
+    rs_raw = {s: ibd_style_rs_raw(b.close) for s, b in bars.items()}
+    rs = percentile_ranks(rs_raw)
+    techs: dict[str, StockTech] = {}
+    for s, b in bars.items():
+        try:
+            techs[s] = analyze_stock(b, bench, rs_raw[s], session=session)
+        except Exception as e:
+            print(f"[warn] {s}: technicals failed: {e}", file=sys.stderr)
+    ud = {s: up_down_volume_ratio(b.close, b.volume) for s, b in bars.items()}
+
+    edgar = EdgarClient(CACHE)
+    try:
+        # group (industry) proxy from SEC SIC codes: median RS of members
+        groups: dict[str, list[int]] = {}
+        sym_group: dict[str, str] = {}
+        for s in bars:
+            _, ind, _ = edgar.profile(s)
+            if ind:
+                sym_group[s] = ind
+                groups.setdefault(ind, []).append(rs[s])
+        ranked = sorted(
+            ((statistics.median(v), g) for g, v in groups.items() if len(v) >= 2), reverse=True,
+        )
+        g_rank = {g: i + 1 for i, (_, g) in enumerate(ranked)}
+        n_groups = len(ranked)
+
+        def group_info(s: str) -> tuple[bool | None, bool | None, str]:
+            g = sym_group.get(s)
+            if g is None or g not in g_rank:
+                return None, None, (g or "n/a") + " (unranked)"
+            r = g_rank[g]
+            return r <= max(1, round(0.4 * n_groups)), r > n_groups / 2, f"{g} #{r}/{n_groups}"
+
+        long_c = [
+            s for s, t in techs.items()
+            if t.status in LONG_STATUSES and rs[s] >= 70 and t.base is not None
+            and (t.status != "IN_BASE" or t.close >= t.base.pivot * 0.90)
+        ]
+        long_c.sort(key=lambda s: -rs[s])
+        shorts_raw = {}
+        for s, b in bars.items():
+            try:
+                ss = analyze_short(b, bench)
+            except Exception:
+                ss = None
+            if ss is not None:
+                shorts_raw[s] = ss
+        need_f = (long_c + sorted(shorts_raw, key=lambda s: rs[s]))[:max_fund]
+        funds: dict[str, Fundamentals] = {}
+        for s in need_f:
+            try:
+                funds[s] = edgar.fundamentals(s)
+            except Exception as e:
+                funds[s] = Fundamentals(s, error=str(e))
+    finally:
+        edgar.close()
+
+    longs: list[Scored] = []
+    for s in long_c:
+        gs, _, gl = group_info(s)
+        longs.append(score_long(techs[s], funds.get(s), rs[s], ud[s], ud_grade(ud[s]), gs, gl, portfolio))
+    longs.sort(key=lambda x: (not x.actionable, -x.score, -x.rs_rating))
+    shorts: list[Scored] = []
+    for s, ss in shorts_raw.items():
+        _, gw, gl = group_info(s)
+        shorts.append(score_short(ss, funds.get(s), rs[s], gw, gl, portfolio))
+    shorts.sort(key=lambda x: (-x.score, x.rs_rating))
+
+    long_ok = regime in LONG_OK
+    short_ok = regime in SHORT_OK
+    buyable = [x for x in longs if x.actionable and x.sizing] if long_ok else []
+    watch = [x for x in longs if not x.actionable and x.reason.startswith("watchlist") and x.sizing]
+    short_ideas = [x for x in shorts if x.actionable and x.sizing] if short_ok else []
+    rejected = [x for x in longs if x not in buyable and x not in watch]
+    forming = sorted(
+        (t for s, t in techs.items() if t.status == "BASE_FORMING" and rs[s] >= 85 and t.ma_alignment),
+        key=lambda t: -rs[t.symbol],
+    )
+
+    # ── pre-market extras ──────────────────────────────────────────────────
+    premarket: dict[str, Any] = {}
+    if session == "pre":
+        for fut in ("ES=F", "NQ=F"):
+            q = fetch_extended_quote(fut)
+            if q:
+                premarket[fut] = q
+        gaps = []
+        for x in (buyable + watch)[:40]:
+            q = fetch_extended_quote(x.symbol)
+            if q and x.tech and x.tech.base and abs(q.change_pct) >= 1.0:
+                piv = x.tech.base.pivot
+                tag = "above pivot" if q.last >= piv else ("below stop" if x.sizing and q.last <= x.sizing.stop else "")
+                gaps.append({"symbol": x.symbol, "last": q.last, "change_pct": q.change_pct, "pivot": piv, "tag": tag})
+        premarket["gaps"] = gaps
+
+    # ── alerts vs previous state ───────────────────────────────────────────
+    out_dir.mkdir(parents=True, exist_ok=True)
+    state_f = out_dir / "state.json"
+    prev = json.loads(state_f.read_text()) if state_f.exists() else {}
+    alerts: list[str] = []
+    if prev.get("regime") and prev["regime"] != regime.value:
+        alerts.append(f"REGIME CHANGE: {prev['regime']} -> {regime.value}")
+    if prev.get("last_bar") != asof.isoformat():
+        for s in idx:
+            for ev in s.events_today:
+                alerts.append(f"{s.name}: {ev.replace('_', ' ')} ({s.change_pct:+.2f}%, vol {s.volume_vs_prior_pct:+.0f}% vs prior)")
+    prev_watch = set(prev.get("watch", []))
+    for x in buyable:
+        if x.tech and x.tech.status == "BREAKOUT":
+            alerts.append(f"BREAKOUT: {x.symbol} cleared {x.tech.base.pivot if x.tech.base else '?'} on {x.tech.vol_ratio:.1f}x volume - score {x.score}/10")
+    for x in watch:
+        if x.symbol not in prev_watch and x.tech and x.tech.status == "SETTING_UP":
+            alerts.append(f"NEW SETUP: {x.symbol} within 5% of pivot {x.tech.base.pivot if x.tech.base else '?'}")
+    for x in short_ideas:
+        if x.symbol not in set(prev.get("shorts", [])):
+            alerts.append(f"NEW SHORT SETUP: {x.symbol} ({x.short.pattern if x.short else ''})")
+    for g in premarket.get("gaps", []):
+        if g["tag"]:
+            alerts.append(f"PRE-MARKET: {g['symbol']} {g['change_pct']:+.1f}% to {g['last']:.2f} ({g['tag']} {g['pivot']})")
+
+    # optional open positions → sell-rule alerts
+    pos_f = out_dir / "positions.json"
+    positions_report = []
+    if pos_f.exists():
+        for p in json.loads(pos_f.read_text()):
+            sym, entry = p["symbol"].upper(), float(p["entry"])
+            t = techs.get(sym)
+            if t is None:
+                continue
+            gain = (t.close / entry - 1) * 100
+            action = "hold"
+            if gain <= -7:
+                action = "SELL - 7-8% loss rule"
+            elif gain >= 20:
+                action = "consider profits (20-25% rule; hold 8 wks if +20% came within 3 wks of breakout)"
+            elif t.close < t.sma50 and t.volume > 1.4 * t.avg_vol50:
+                action = "SELL signal - heavy-volume break of 50-day"
+            positions_report.append({"symbol": sym, "entry": entry, "close": t.close, "gain_pct": gain, "action": action})
+            if action != "hold":
+                alerts.append(f"POSITION {sym}: {action} ({gain:+.1f}%)")
+
+    result = {
+        "generated_at": started.isoformat(), "session": session, "asof": asof,
+        "regime": regime, "long_allowed": long_ok, "short_allowed": short_ok,
+        "indexes": idx, "alerts": alerts, "buyable": buyable, "watchlist": watch,
+        "shorts": short_ideas, "rejected": rejected,
+        "forming": [{"symbol": t.symbol, "rs": rs[t.symbol], "note": "; ".join(t.notes)} for t in forming[:15]],
+        "short_radar": shorts if not short_ok else [],
+        "stance": stance(regime, idx, len(buyable), len(short_ideas)),
+        "premarket": premarket, "positions": positions_report,
+        "universe_size": len(universe), "scanned": len(techs), "portfolio": portfolio,
+    }
+    stem = f"{asof.isoformat()}-{session}"
+    (out_dir / f"{stem}.json").write_text(json.dumps(_jsonable(result), indent=1))
+    md = render_markdown(result)
+    (out_dir / f"{stem}.md").write_text(md)
+    (out_dir / "LATEST.md").write_text(md)
+    state_f.write_text(json.dumps({
+        "regime": regime.value, "last_bar": asof.isoformat(), "session": session,
+        "watch": [x.symbol for x in watch], "buyable": [x.symbol for x in buyable],
+        "shorts": [x.symbol for x in short_ideas], "updated": started.isoformat(),
+    }, indent=1))
+    result["markdown_path"] = str(out_dir / f"{stem}.md")
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m canslim")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="run the daily CAN SLIM scan")
+    r.add_argument("--session", choices=["pre", "post"], required=True)
+    r.add_argument("--universe", type=Path, default=Path(__file__).with_name("universe.txt"))
+    r.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    r.add_argument("--portfolio", type=float, default=100_000.0, help="account value for share counts")
+    r.add_argument("--max-fundamentals", type=int, default=60)
+    a = ap.parse_args(argv)
+    res = run(a.session, a.universe, a.out, a.portfolio, a.max_fundamentals)
+    print(Path(res["markdown_path"]).read_text())
+    return 0

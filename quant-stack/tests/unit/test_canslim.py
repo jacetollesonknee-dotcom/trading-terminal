@@ -1,0 +1,119 @@
+"""Unit tests for the CAN SLIM engine (synthetic data, no network)."""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+
+import numpy as np
+import pytest
+
+from canslim.bars import Bars
+from canslim.indicators import ema, percentile_ranks, rsi, sma, ud_grade
+from canslim.market import Regime, analyze_index, combine
+from canslim.scoring import size_for
+from canslim.technicals import find_base
+
+
+def make_bars(close: list[float], vol: list[float] | None = None, spread: float = 0.01) -> Bars:
+    c = np.array(close, dtype=float)
+    v = np.array(vol if vol is not None else [1e6] * len(c), dtype=float)
+    d0 = date(2024, 1, 1)
+    dates = [d0 + timedelta(days=i) for i in range(len(c))]
+    return Bars("TEST", dates, c, c * (1 + spread), c * (1 - spread), c, v)
+
+
+def test_sma_ema_rsi_basics() -> None:
+    x = np.arange(1, 31, dtype=float)
+    assert sma(x, 5)[-1] == pytest.approx(28.0)
+    assert np.isnan(sma(x, 5)[3])
+    assert ema(x, 10)[-1] < x[-1]
+    assert rsi(x, 14)[-1] == pytest.approx(100.0)
+
+
+def test_percentile_ranks_and_grades() -> None:
+    r = percentile_ranks({"a": 0.1, "b": 0.5, "c": -0.2, "d": float("nan")})
+    assert r["b"] == 99 and r["c"] == 1 and r["d"] == 0
+    assert ud_grade(1.6) == "A" and ud_grade(1.25) == "B" and ud_grade(0.5) == "E"
+
+
+def _uptrend_then_correction_then_ftd(ftd_gain: float, ftd_vol_up: bool) -> Bars:
+    close = list(np.linspace(100, 160, 240))            # steady uptrend
+    vol = [1e6] * 240
+    # correction: 8 distribution days, ~15% decline
+    for _ in range(12):
+        close.append(close[-1] * 0.985)
+        vol.append(vol[-1] * 1.05)
+    low_close = close[-1]
+    # rally attempt: day1..day3 small gains on lower volume
+    for _ in range(3):
+        close.append(close[-1] * 1.004)
+        vol.append(8e5)
+    # day 4: candidate FTD
+    close.append(close[-1] * (1 + ftd_gain))
+    vol.append(9e5 if ftd_vol_up else 7e5)
+    assert close[-1] > low_close
+    return make_bars(close, vol)
+
+
+def test_follow_through_day_confirms_uptrend() -> None:
+    s = analyze_index(_uptrend_then_correction_then_ftd(0.02, True), "X")
+    assert s.state in (Regime.UPTREND, Regime.POWER_UPTREND, Regime.UNDER_PRESSURE)
+    assert s.ftd_date is not None
+    assert "FOLLOW_THROUGH_DAY" in s.events_today
+
+
+def test_no_ftd_on_lower_volume_or_small_gain() -> None:
+    a = analyze_index(_uptrend_then_correction_then_ftd(0.02, False), "X")
+    b = analyze_index(_uptrend_then_correction_then_ftd(0.008, True), "X")
+    for s in (a, b):
+        assert s.state in (Regime.CORRECTION, Regime.DOWNTREND)
+        assert s.rally_day == 4
+        assert s.ftd_date is None
+
+
+def test_combine_ftd_on_either_index_confirms() -> None:
+    up = analyze_index(_uptrend_then_correction_then_ftd(0.02, True), "A")
+    dn = analyze_index(_uptrend_then_correction_then_ftd(0.008, True), "B")
+    assert combine([up, dn]) in (Regime.UPTREND, Regime.POWER_UPTREND)
+
+
+def test_flat_base_detected_with_pivot() -> None:
+    close = list(np.linspace(50, 100, 150))            # +100% prior uptrend
+    close += [100 - 6 * abs(np.sin(i / 5)) for i in range(40)]  # ~6% deep, 8 wks
+    b = make_bars(close, spread=0.005)
+    base = find_base(b)
+    assert base is not None
+    assert base.kind == "flat-base"
+    assert base.pivot == pytest.approx(b.high[149] + 0.10, abs=0.02)
+    assert base.depth_pct <= 15
+
+
+def test_cup_with_handle_detected() -> None:
+    up = list(np.linspace(40, 100, 150))
+    cup = [100 - 25 * np.sin(np.pi * i / 50) for i in range(51)]  # 25% deep, ~10 wks
+    rise = list(np.linspace(cup[-1], 97, 10))
+    handle = list(np.linspace(97, 91, 8))                         # ~6% handle
+    b = make_bars(up + cup + rise + handle, spread=0.004)
+    base = find_base(b)
+    assert base is not None
+    assert base.kind == "cup-with-handle"
+    assert base.handle_depth_pct is not None and 3 < base.handle_depth_pct < 15
+    assert base.pivot < base.left_high + 0.2
+
+
+def test_too_deep_is_rejected() -> None:
+    close = [*np.linspace(50, 100, 150), *np.linspace(100, 50, 30), *np.linspace(50, 60, 20)]
+    assert find_base(make_bars(close)) is None
+
+
+def test_sizing_tiers_and_risk_cap() -> None:
+    full = size_for(9, 100.0, 100_000)
+    med = size_for(7, 100.0, 100_000)
+    small = size_for(5, 100.0, 100_000)
+    assert full and med and small
+    assert (full.tier, med.tier, small.tier) == ("FULL", "MEDIUM", "STARTER")
+    assert full.stop == pytest.approx(93.0) and full.stop_max == pytest.approx(92.0)
+    assert full.risk_pct_of_capital <= 1.0
+    assert size_for(4, 100.0, 100_000) is None
+    short = size_for(9, 100.0, 100_000, short=True)
+    assert short and short.stop == pytest.approx(107.0)
