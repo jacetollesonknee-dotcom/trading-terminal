@@ -101,21 +101,29 @@ def find_base(b: Bars, e: int | None = None) -> Base | None:
     if depth > 0.35 or length < 35:
         return None
 
-    # cup with handle
+    # cup with handle. The handle starts at the FIRST bar after the cup low whose
+    # high is within 0.5% of the right-side peak (a retest of the same high inside
+    # the handle does not restart it). Upper-half test uses closing prices, as
+    # IBD's charts do: handle-low close must sit above the midpoint between the
+    # left-high close and the cup-low close.
     if bl < e - 5:
-        r = int(np.argmax(h[bl : e + 1])) + bl
+        rpk = float(np.max(h[bl : e + 1]))
+        r = next(i for i in range(bl, e + 1) if h[i] >= 0.995 * rpk)
         if 5 <= e - r <= 40 and r - bl >= 5:
             hlow = float(np.min(lo[r : e + 1]))
-            hdepth = 1 - hlow / h[r]
-            mid = (left_high + base_low) / 2
-            if h[r] >= 0.85 * left_high and hdepth <= 0.15 and hlow > mid:
+            hdepth = 1 - hlow / rpk
+            mid_close = (float(np.max(c[p : p + 3])) + float(np.min(c[p : e + 1]))) / 2
+            hlow_close = float(np.min(c[r : e + 1]))
+            if rpk >= 0.85 * left_high and hdepth <= 0.15 and hlow_close > mid_close:
                 hv = float(np.mean(v[r : e + 1]))
                 ex = [f"handle {(e - r) / 5:.1f} wks, {hdepth * 100:.1f}% deep"]
                 if hv < avg50:
                     ex.append("volume dried up in handle")
                 if hdepth < 0.05:
                     ex.append("shallow handle (<5%)")
-                return mk("cup-with-handle", float(h[r]), hdepth * 100, ex)
+                if rpk < 0.95 * left_high:
+                    ex.append(f"handle {(1 - rpk / left_high) * 100:.0f}% below left-side high (overhead supply)")
+                return mk("cup-with-handle", rpk, hdepth * 100, ex)
 
     # double bottom: later low (bl) undercuts/matches an earlier low
     if bl - p >= 20:
@@ -219,7 +227,22 @@ def analyze_stock(b: Bars, bench: Bars, rs_raw: float, *, session: str) -> Stock
             base, bo_date, bo_vol = bk, b.dates[i], vr
             break
     if base is None:
-        base = find_base(b, t)
+        # A recent volume breakout that pulled back and is now back in the buy zone.
+        for k in range(5, 26):
+            i = t - k
+            bk = find_base(b, i - 1)
+            if bk is None or not (c[i] >= bk.pivot > c[i - 1]):
+                continue
+            vr = float(v[i] / v50[i - 1]) if np.isfinite(v50[i - 1]) else 0.0
+            if vr >= BREAKOUT_VOL and bk.pivot <= c[t] <= bk.pivot * (1 + BUY_ZONE) and c[t] > s50[t]:
+                status, base, bo_date, bo_vol = "BACK_IN_BUY_ZONE", bk, b.dates[i], vr
+                notes.append(f"broke out {b.dates[i]} on {vr:.1f}x vol, pulled back, now back in buy zone")
+            break
+    if base is None:
+        # Keep yesterday's pivot if today merely probed it (pivot must not drift up
+        # with every intraday poke above the handle high).
+        prev = find_base(b, t - 1)
+        base = prev if prev is not None and c[t] < prev.pivot else find_base(b, t)
         _ = session
         if base is None:
             w0 = max(0, t - MAX_LOOKBACK)

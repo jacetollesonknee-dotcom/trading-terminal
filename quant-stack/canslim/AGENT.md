@@ -13,6 +13,19 @@ direction is authoritative unless you find a data error.
    - `cd quant-stack && uv sync --extra dev -q`
    - `uv run python -m canslim run --session <pre|post>`
    - If a run fails on a network error, retry once after 60 s. If it still fails, report the failure; never fabricate data.
+2b. **Listen to IBD's own daily show.** This is *Stock Market Today*, the same show IBD posts on YouTube.
+   - `pip install -q faster-whisper` (ffmpeg is preinstalled), then `uv run python -m canslim ibd --episodes 1 --transcribe`.
+     The transcript lands in `data/canslim/ibd/` (gitignored; IBD's copyrighted content is never committed).
+   - Read it, and in the report's **IBD cross-check** section add a short paraphrase (no long quotes) of:
+     - IBD's market-status call;
+     - each stock they featured: buy point, "actionable", "watch" or "not actionable";
+     - any Leaderboard or SwingTrader adds.
+   - Where IBD and the engine disagree, explain why in one line. Typical reasons:
+     - IBD takes an early or trendline entry;
+     - IBD uses adjusted EPS while the engine uses GAAP;
+     - IBD uses a different base read.
+   - The strict rules still decide. Never upgrade a name because IBD likes it.
+   - For any IBD name that fails **C/A on GAAP only**, look up adjusted EPS in the company's latest earnings release (SEC 8-K Exhibit 99.1) and state whether the stock passes on IBD's adjusted basis.
 3. **Add the agent layer to the report.** Edit `reports/canslim/<date>-<session>.md` in place; keep everything the engine wrote.
    - Replace the "Headline commentary" placeholder with 3-6 bullets: the latest IBD Big Picture / Market Wrap view if you can find it (otherwise equivalent reputable market-wrap coverage), what drove the session, and the next catalysts (Fed, CPI, big earnings). Cite source links.
    - For every **buyable** idea and the top 5 **ready-list** names:

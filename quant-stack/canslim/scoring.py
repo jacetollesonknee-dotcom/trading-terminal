@@ -96,7 +96,7 @@ def score_long(
         b is not None and b.kind != "cup-no-handle" and b.prior_uptrend_pct >= 30
         and (b.volume_dryup or any("dried up" in x for x in b.notes))
     )
-    if t.status in ("BREAKOUT", "IN_BUY_ZONE"):
+    if t.status in ("BREAKOUT", "IN_BUY_ZONE", "BACK_IN_BUY_ZONE"):
         bo_ok: bool | None = bool((t.breakout_vol_ratio or 0) >= 1.4)
     elif t.status in ("SETTING_UP", "IN_BASE", "ABOVE_PIVOT_NO_TRIGGER"):
         bo_ok = None
@@ -107,7 +107,7 @@ def score_long(
         "Base": base_ok, "BreakoutVol": bo_ok, "MAs": t.ma_alignment, "Group": group_strong,
     }
     score = sum(1 for v in factors.values() if v)
-    if t.status in ("BREAKOUT", "IN_BUY_ZONE"):
+    if t.status in ("BREAKOUT", "IN_BUY_ZONE", "BACK_IN_BUY_ZONE"):
         entry = t.close
     elif b is not None:
         entry = b.pivot
@@ -116,7 +116,9 @@ def score_long(
     reason = ""
     actionable = False
     if c_ok is False:
-        reason = "fails C (current-quarter EPS)"
+        reason = f"fails C (current-quarter EPS, {f.eps_basis if f else 'n/a'})"
+    elif a_ok is False:
+        reason = f"fails A (3-yr annual EPS growth, {f.eps_basis if f else 'n/a'})"
     elif not l_ok:
         reason = f"fails L (RS proxy {rs} / RS line)"
     elif t.status in ("EXTENDED", "FAILED_BREAKOUT", "NO_BASE", "WEAK_VOLUME_BREAKOUT"):
@@ -126,7 +128,7 @@ def score_long(
     elif score < 5:
         reason = f"only {score} strong alignments"
     else:
-        actionable = t.status in ("BREAKOUT", "IN_BUY_ZONE")
+        actionable = t.status in ("BREAKOUT", "IN_BUY_ZONE", "BACK_IN_BUY_ZONE")
         reason = "buyable now (in buy zone)" if actionable else "watchlist - needs volume breakout"
     sz = size_for(score, entry, portfolio) if score >= 5 else None
     notes = list(t.notes)

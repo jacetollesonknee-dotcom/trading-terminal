@@ -30,6 +30,9 @@ def _long_block(i: int, s: Scored, live: bool) -> list[str]:
         ann = ", ".join(
             f"{y}: {_f(g, 0, True)}" for y, g in zip(f.annual_years[-3:], f.three_year_growth, strict=False)
         )
+        if f.adj_q_eps_yoy:
+            qa = ", ".join(f"{lab}: {_f(g, 0, True)}" for lab, g in zip(f.adj_q_labels[-4:], f.adj_q_eps_yoy[-4:], strict=False))
+            L.append(f"- **Adjusted EPS YoY (IBD basis, Alpha Vantage):** {qa}")
         L.append(f"- **Fundamentals (GAAP, SEC EDGAR):** Qtr EPS YoY {q} | Sales YoY latest {_f(f.latest_rev_yoy, 0, True)}"
                  f"{' | accelerating' if f.accelerating else ''} | Annual EPS {ann} | ROE {_f(f.roe_pct, 0)}%")
     else:
@@ -132,6 +135,24 @@ def render_markdown(r: dict[str, Any]) -> str:
     if r.get("forming"):
         L += ["", "**Leaders building new bases (too young to buy - revisit):** "
               + "; ".join(f"{x['symbol']} (RS {x['rs']}, {x['note'].replace('base forming: ', '')})" for x in r["forming"])]
+    if r.get("ibd_check"):
+        L += ["", "### IBD cross-check - stocks featured on IBD's *Stock Market Today* (last 5 shows) vs. the strict rules",
+              "| Ticker | IBD show | Status | Pivot | Score | Strict-rule verdict |", "|---|---|---|---|---|---|"]
+        for x in r["ibd_check"]:
+            sc = x.get("scored")
+            if sc is None or sc.tech is None:
+                L.append(f"| {x['ticker']} | {x['date']:%m/%d} | - | - | - | {x.get('verdict', 'n/a')} |")
+                continue
+            t = sc.tech
+            piv = f"{t.base.pivot:,.2f}" if t.base else "-"
+            verdict = ("**BUYABLE**" if sc.actionable and r["long_allowed"] else sc.reason)
+            fails = [k for k, v in sc.factors.items() if v is False]
+            if fails:
+                verdict += f" (fails: {', '.join(fails)})"
+            L.append(f"| {x['ticker']} | {x['date']:%m/%d} | `{t.status}` | {piv} | {sc.score}/10 | {verdict} |")
+        L.append("")
+        L.append("<sub>IBD often takes earlier/discretionary entries (trendline breaks, 'in spirit' signals) that the strict "
+                 "O'Neil rules here do not; disagreement is information, not an error.</sub>")
     L += ["", "## 3. Short Ideas"]
     if not r["short_allowed"]:
         L.append(f"**Not allowed** - market is *{regime.value}*. Shorts only in a Confirmed Downtrend.")

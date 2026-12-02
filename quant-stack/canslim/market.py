@@ -17,6 +17,10 @@ Rules (documented so the operator can audit them):
   anchor low resets the attempt.
 * **Follow-through day**: day >= 4 of the attempt, index up >= 1.25% on volume
   above the prior session -> Confirmed Uptrend (distribution count resets).
+  **FTD "in spirit"** (IBD, e.g. Fri 2026-11-27): on a holiday-shortened session
+  (volume < 65% of the 50-day average) a gain >= 1.5% on day 4+ also counts,
+  flagged as such. The FTD's low (or prior close if it gapped up) is IBD's
+  "line in the sand": a close below it -> Under Pressure (no new buys).
 * **Confirmed Downtrend** (overlay on Correction): close < 200-day SMA, 50-day
   SMA falling, and (50 < 200 OR drawdown from peak >= 15%).
 * **Power Trend** flag: lows >= 21-EMA for 10 sessions, 21-EMA > 50-SMA for 5
@@ -42,6 +46,8 @@ DD_EXPIRY_SESSIONS = 25
 DD_EXPIRY_RALLY = 0.05
 FTD_MIN_GAIN = 0.0125
 FTD_MIN_DAY = 4
+HALF_DAY_VOL = 0.65      # session volume < 65% of 50-day avg ⇒ treat as holiday-shortened
+SPIRIT_MIN_GAIN = 0.015  # gain required for an FTD "in spirit" on a half-day
 UNDER_PRESSURE_DD = 5
 CORRECTION_DD = 6
 CORRECTION_DRAWDOWN = 0.10
@@ -98,7 +104,7 @@ class IndexStatus:
 
 
 def analyze_index(bars: Bars, name: str) -> IndexStatus:
-    c, _h, lo, v = bars.close, bars.high, bars.low, bars.volume
+    c, h, lo, v = bars.close, bars.high, bars.low, bars.volume
     n = len(c)
     if n < 230:
         msg = f"{bars.symbol}: need >= 230 daily bars, got {n}"
@@ -115,6 +121,7 @@ def analyze_index(bars: Bars, name: str) -> IndexStatus:
     day1: int | None = None
     ftd_i: int | None = None
     ftd_anchor_low: float | None = None
+    ftd_line: float | None = None
     events: list[str] = []
 
     for i in range(start + 1, n):
@@ -140,8 +147,12 @@ def analyze_index(bars: Bars, name: str) -> IndexStatus:
                 day1 = None
                 ftd_i = None
                 ftd_anchor_low = None
+                ftd_line = None
             else:
-                new = "PRESS" if len(dds) >= UNDER_PRESSURE_DD else "UP"
+                below_line = ftd_line is not None and c[i] < ftd_line
+                if below_line and c[i - 1] >= ftd_line:  # type: ignore[operator]
+                    events.append("FTD_LINE_IN_SAND_BROKEN")
+                new = "PRESS" if (len(dds) >= UNDER_PRESSURE_DD or below_line) else "UP"
                 if new != state:
                     events.append("UNDER_PRESSURE" if new == "PRESS" else "PRESSURE_EASED")
                 state = new
@@ -156,13 +167,20 @@ def analyze_index(bars: Bars, name: str) -> IndexStatus:
                 events.append("RALLY_ATTEMPT_DAY1")
             if day1 is not None:
                 day_num = i - day1 + 1
-                if day_num >= FTD_MIN_DAY and chg >= FTD_MIN_GAIN and v[i] > v[i - 1]:
-                    events.append("FOLLOW_THROUGH_DAY")
+                half_day = bool(np.isfinite(v50[i - 1]) and v[i] < HALF_DAY_VOL * v50[i - 1])
+                classic = chg >= FTD_MIN_GAIN and v[i] > v[i - 1]
+                # IBD "follow-through in spirit": a holiday-shortened session can't
+                # match a full session's volume; IBD has accepted a strong gain there.
+                spirit = half_day and chg >= SPIRIT_MIN_GAIN
+                if day_num >= FTD_MIN_DAY and (classic or spirit):
+                    events.append("FOLLOW_THROUGH_DAY" if classic else "FOLLOW_THROUGH_DAY_IN_SPIRIT")
                     state = "UP"
                     dds = []
                     peak_i = i
                     ftd_i = i
                     ftd_anchor_low = float(lo[rally_low_i])
+                    # IBD "line in the sand": the FTD's low, or the prior close if it gapped up.
+                    ftd_line = float(c[i - 1]) if lo[i] > c[i - 1] else float(lo[i])
                     day1 = None
 
     last = n - 1
@@ -194,7 +212,10 @@ def analyze_index(bars: Bars, name: str) -> IndexStatus:
         ftd_gain = float(c[ftd_i] / c[ftd_i - 1] - 1) * 100
         ftd_vol = float(v[ftd_i] / v[ftd_i - 1] - 1) * 100
         ftd_v50 = float(v[ftd_i] / v50[ftd_i - 1])
-        notes = ftd_quality(c, v, v50, ftd_i)
+        notes = ftd_quality(c, v, v50, ftd_i, lo, h, e21)
+        if ftd_line is not None:
+            notes.append(f"line in the sand {ftd_line:,.2f} (FTD low / prior close if gap)"
+                         + (" - BROKEN" if c[last] < ftd_line else " - holding"))
 
     return IndexStatus(
         symbol=bars.symbol,
@@ -229,10 +250,27 @@ def analyze_index(bars: Bars, name: str) -> IndexStatus:
     )
 
 
-def ftd_quality(c: np.ndarray, v: np.ndarray, v50: np.ndarray, i: int) -> list[str]:
+def ftd_quality(
+    c: np.ndarray, v: np.ndarray, v50: np.ndarray, i: int,
+    lo: np.ndarray | None = None, h: np.ndarray | None = None, e21: np.ndarray | None = None,
+) -> list[str]:
     """Human-readable quality flags for a follow-through day at index ``i``."""
     notes: list[str] = []
+    if lo is not None and h is not None:
+        # IBD (Webster/Nielsen) closing-range test: where the FTD closed within the
+        # range from the rally low to the highest high before the FTD. < 50% = weak.
+        j0 = max(0, i - 20)
+        rl = int(np.argmin(lo[j0:i])) + j0
+        top = float(np.max(h[rl:i])) if i > rl else float(h[i])
+        rng = top - lo[rl]
+        if rng > 0:
+            cr = (c[i] - lo[rl]) / rng * 100
+            notes.append(f"closing range {cr:.0f}% of rally range" + (" (weak <50%)" if cr < 50 else ""))
+    if e21 is not None and np.isfinite(e21[i]):
+        notes.append("closed above 21-day EMA" if c[i] > e21[i] else "closed BELOW 21-day EMA")
     gain = c[i] / c[i - 1] - 1
+    if v[i] <= v[i - 1]:
+        notes.append("FTD 'in spirit' - holiday-shortened session, volume below prior day")
     notes.append(
         "strong gain (>=1.7%)" if gain >= 0.017 else "modest gain (<1.7%) - lower-odds FTD"
     )

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T23:56:44.452975+00:00",
+ "generated_at": "2026-12-02T00:14:43.462714+00:00",
  "session": "post",
  "asof": "2026-12-01",
  "regime": "Confirmed Uptrend",
@@ -29,14 +29,17 @@
    "rally_day": null,
    "rally_low": null,
    "rally_low_date": null,
-   "ftd_date": "2026-11-30",
-   "ftd_gain_pct": 1.4493086781740105,
-   "ftd_volume_vs_prior_pct": 115.43560981767689,
-   "ftd_volume_vs_50d": 1.3607393617984633,
+   "ftd_date": "2026-11-27",
+   "ftd_gain_pct": 2.305197198062592,
+   "ftd_volume_vs_prior_pct": -51.19892701180886,
+   "ftd_volume_vs_50d": 0.6254388426136407,
    "ftd_quality_notes": [
-    "modest gain (<1.7%) - lower-odds FTD",
-    "volume 1.36x 50-day avg (above avg)",
-    "prior session was light/holiday-shortened; volume DOES beat the last full session"
+    "closing range 88% of rally range",
+    "closed BELOW 21-day EMA",
+    "FTD 'in spirit' - holiday-shortened session, volume below prior day",
+    "strong gain (>=1.7%)",
+    "volume 0.63x 50-day avg (BELOW avg)",
+    "line in the sand 23,585.80 (FTD low / prior close if gap) - holding"
    ],
    "power_trend": false,
    "events_today": []
@@ -56,27 +59,26 @@
    "sma50_rising": false,
    "sma200_rising": true,
    "ideal_stack": false,
-   "state": "Market in Correction",
-   "distribution_dates": [
-    "2026-11-05",
-    "2026-11-12",
-    "2026-11-16",
-    "2026-11-17",
-    "2026-11-18",
-    "2026-11-19",
-    "2026-11-25"
-   ],
+   "state": "Confirmed Uptrend",
+   "distribution_dates": [],
    "peak_close": 7818.93017578125,
    "peak_date": "2026-10-06",
    "drawdown_pct": 5.304178079929089,
-   "rally_day": 6,
-   "rally_low": 6882.66015625,
-   "rally_low_date": "2026-11-20",
-   "ftd_date": null,
-   "ftd_gain_pct": null,
-   "ftd_volume_vs_prior_pct": null,
-   "ftd_volume_vs_50d": null,
-   "ftd_quality_notes": [],
+   "rally_day": null,
+   "rally_low": null,
+   "rally_low_date": null,
+   "ftd_date": "2026-11-27",
+   "ftd_gain_pct": 1.5970202713969872,
+   "ftd_volume_vs_prior_pct": -46.810322183274,
+   "ftd_volume_vs_50d": 0.5385180681189087,
+   "ftd_quality_notes": [
+    "closing range 100% of rally range",
+    "closed BELOW 21-day EMA",
+    "FTD 'in spirit' - holiday-shortened session, volume below prior day",
+    "modest gain (<1.7%) - lower-odds FTD",
+    "volume 0.54x 50-day avg (BELOW avg)",
+    "line in the sand 7,182.78 (FTD low / prior close if gap) - holding"
+   ],
    "power_trend": false,
    "events_today": []
   }
@@ -103,7 +105,7 @@
    },
    "score": 6,
    "actionable": false,
-   "reason": "fails C (current-quarter EPS)",
+   "reason": "fails C (current-quarter EPS, GAAP)",
    "sizing": {
     "tier": "STARTER",
     "size_pct": 3.5,
@@ -114,9 +116,9 @@
     "risk_pct_of_capital": 0.25,
     "shares": 74
    },
-   "rs_rating": 97,
+   "rs_rating": 96,
    "ud_grade": "A",
-   "group_rank": "Services-Prepackaged Software #20/55",
+   "group_rank": "Services-Prepackaged Software #18/57",
    "tech": {
     "symbol": "BRZE",
     "asof": "2026-12-01",
@@ -141,7 +143,7 @@
     "base": {
      "kind": "high-tight-flag",
      "start_date": "2026-11-12",
-     "weeks": 2.4,
+     "weeks": 2.2,
      "depth_pct": 1.3458685102169299,
      "pivot": 46.91,
      "left_high": 46.810001373291016,
@@ -228,7 +230,10 @@
      null
     ],
     "roe_pct": -18.834847283220814,
-    "error": null
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": [
     "extended 21% above 50-day",
@@ -236,81 +241,85 @@
    ]
   },
   {
-   "symbol": "CSX",
+   "symbol": "FIGS",
    "side": "long",
    "factors": {
-    "C": false,
+    "C": true,
     "A": false,
     "N": true,
     "S": true,
     "L": true,
     "I": null,
-    "Base": false,
+    "Base": true,
     "BreakoutVol": null,
     "MAs": true,
-    "Group": true
+    "Group": false
    },
-   "score": 5,
+   "score": 6,
    "actionable": false,
-   "reason": "fails C (current-quarter EPS)",
+   "reason": "fails A (3-yr annual EPS growth, GAAP)",
    "sizing": {
     "tier": "STARTER",
     "size_pct": 3.5,
     "band": "3-4%",
-    "entry": 53.7,
-    "stop": 49.94,
-    "stop_max": 49.4,
+    "entry": 23.86,
+    "stop": 22.19,
+    "stop_max": 21.95,
     "risk_pct_of_capital": 0.25,
-    "shares": 65
+    "shares": 146
    },
-   "rs_rating": 80,
-   "ud_grade": "B",
-   "group_rank": "Railroads, Line-Haul Operating #9/55",
+   "rs_rating": 96,
+   "ud_grade": "A",
+   "group_rank": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl #28/57",
    "tech": {
-    "symbol": "CSX",
+    "symbol": "FIGS",
     "asof": "2026-12-01",
-    "close": 52.040000915527344,
-    "change_pct": 1.5216594216439505,
-    "volume": 9697672.0,
-    "avg_vol50": 10988350.0,
-    "vol_ratio": 0.8825412368553969,
-    "ema21": 50.85203048338355,
-    "sma50": 49.54800010681152,
-    "sma200": 46.923799991607666,
+    "close": 22.860000610351562,
+    "change_pct": 0.616202910335395,
+    "volume": 4261238.0,
+    "avg_vol50": 3851770.0,
+    "vol_ratio": 1.106306451319783,
+    "ema21": 21.18671282637822,
+    "sma50": 18.815599937438964,
+    "sma200": 14.536750001907349,
     "ma_alignment": true,
     "above_all_mas": true,
-    "rsi14": 57.99923872247,
-    "high52": 53.599998474121094,
-    "pct_off_high": 2.9104432891858045,
-    "ext_from_50_pct": 5.029467997383885,
-    "rs_raw": 0.19132712948738978,
-    "rs_line_new_high": false,
+    "rsi14": 62.4978852491668,
+    "high52": 24.260000228881836,
+    "pct_off_high": 5.770814531417667,
+    "ext_from_50_pct": 21.49493338697703,
+    "rs_raw": 0.735955310194387,
+    "rs_line_new_high": true,
     "rs_line_rising": true,
-    "rs_line_leading": false,
+    "rs_line_leading": true,
     "base": {
-     "kind": "flat-base",
-     "start_date": "2026-07-27",
-     "weeks": 17.8,
-     "depth_pct": 14.570891382328188,
-     "pivot": 53.7,
-     "left_high": 53.599998474121094,
-     "low": 45.790000915527344,
+     "kind": "high-tight-flag",
+     "start_date": "2026-11-11",
+     "weeks": 2.4,
+     "depth_pct": 18.367346447395537,
+     "pivot": 23.86,
+     "left_high": 23.764999389648438,
+     "low": 19.399999618530273,
      "handle_depth_pct": null,
-     "volume_dryup": false,
-     "prior_uptrend_pct": 52.229479885894946,
-     "notes": []
+     "volume_dryup": true,
+     "prior_uptrend_pct": 101.22776075582682,
+     "notes": [
+      "pole +101% in <=8 wks"
+     ]
     },
     "status": "SETTING_UP",
     "breakout_date": null,
     "breakout_vol_ratio": null,
-    "notes": []
+    "notes": [
+     "extended 21% above 50-day"
+    ]
    },
    "short": null,
    "fund": {
-    "symbol": "CSX",
-    "name": "CSX CORP",
-    "industry": "Railroads, Line-Haul Operating",
-    "sic": "4011",
+    "symbol": "FIGS",
+    "name": "FIGS, Inc.",
+    "industry": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl",
+    "sic": "2300",
     "q_labels": [
      "2024Q4",
      "2025Q1",
@@ -322,34 +331,34 @@
      "2026Q3"
     ],
     "q_eps": [
-     0.39,
-     0.34,
-     0.44,
-     0.37,
-     0.39,
-     0.43,
-     0.54,
-     0.57
+     0.01,
+     0.0,
+     0.04,
+     0.05,
+     0.1,
+     0.03,
+     0.15,
+     0.1
     ],
     "q_eps_yoy": [
-     -13.33333333333333,
-     -24.444444444444446,
-     -10.204081632653061,
-     -19.56521739130436,
-     0.0,
-     26.470588235294112,
-     22.72727272727273,
-     54.054054054054035
+     -83.33333333333333,
+     -100.0,
+     300.0,
+     null,
+     900.0,
+     null,
+     275.0,
+     100.0
     ],
     "q_rev_yoy": [
-     -3.831521739130439,
-     -7.008964955175223,
-     -3.4315049986490154,
-     -0.8842221608179046,
-     -0.87595365922577,
-     1.7236342389716608,
-     10.10072747621713,
-     11.987733482018402
+     4.770283884679616,
+     4.701030236476567,
+     5.834633385335408,
+     8.167806631528652,
+     32.974162061766044,
+     28.02299421141543,
+     28.812237945492658,
+     25.733708731974602
     ],
     "annual_years": [
      2021,
@@ -359,23 +368,609 @@
      2025
     ],
     "annual_eps": [
-     1.68,
-     1.92,
-     1.82,
-     1.79,
-     1.54
+     -0.06,
+     0.11,
+     0.12,
+     0.02,
+     0.19
     ],
     "annual_growth": [
      null,
-     14.28571428571428,
-     -5.208333333333326,
-     -1.6483516483516536,
-     -13.966480446927376
+     null,
+     9.090909090909083,
+     -83.33333333333333,
+     850.0
     ],
-    "roe_pct": 42.34862819299906,
-    "error": null
+    "roe_pct": 16.054497384958083,
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
-   "notes": []
+   "notes": [
+    "extended 21% above 50-day",
+    "ROE 16% < 17%"
+   ]
+  },
+  {
+   "symbol": "MAR",
+   "side": "long",
+   "factors": {
+    "C": false,
+    "A": false,
+    "N": true,
+    "S": true,
+    "L": true,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": true,
+    "MAs": true,
+    "Group": true
+   },
+   "score": 6,
+   "actionable": false,
+   "reason": "fails C (current-quarter EPS, GAAP)",
+   "sizing": {
+    "tier": "STARTER",
+    "size_pct": 3.5,
+    "band": "3-4%",
+    "entry": 427.64,
+    "stop": 397.71,
+    "stop_max": 393.43,
+    "risk_pct_of_capital": 0.25,
+    "shares": 8
+   },
+   "rs_rating": 85,
+   "ud_grade": "A",
+   "group_rank": "Hotels & Motels #5/57",
+   "tech": {
+    "symbol": "MAR",
+    "asof": "2026-12-01",
+    "close": 427.6400146484375,
+    "change_pct": 1.5892629165944694,
+    "volume": 1466139.0,
+    "avg_vol50": 1495436.0,
+    "vol_ratio": 0.980409057960354,
+    "ema21": 415.1768017944735,
+    "sma50": 393.2740008544922,
+    "sma200": 365.73050033569336,
+    "ma_alignment": true,
+    "above_all_mas": true,
+    "rsi14": 63.80344249938875,
+    "high52": 433.29998779296875,
+    "pct_off_high": 1.3062481661632486,
+    "ext_from_50_pct": 8.738440303522733,
+    "rs_raw": 0.27536183066851705,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "cup-with-handle",
+     "start_date": "2026-06-15",
+     "weeks": 19.2,
+     "depth_pct": 21.915909512984822,
+     "pivot": 407.44,
+     "left_high": 410.9800109863281,
+     "low": 320.9100036621094,
+     "handle_depth_pct": 6.456519867779631,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 45.722090829047346,
+     "notes": [
+      "handle 1.4 wks, 6.5% deep"
+     ]
+    },
+    "status": "BACK_IN_BUY_ZONE",
+    "breakout_date": "2026-11-02",
+    "breakout_vol_ratio": 1.7485384382631999,
+    "notes": [
+     "broke out 2026-11-02 on 1.7x vol, pulled back, now back in buy zone"
+    ]
+   },
+   "short": null,
+   "fund": {
+    "symbol": "MAR",
+    "name": "MARRIOTT INTERNATIONAL INC /MD/",
+    "industry": "Hotels & Motels",
+    "sic": "7011",
+    "q_labels": [
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     1.64,
+     2.39,
+     2.78,
+     2.67,
+     1.67,
+     2.43,
+     2.9,
+     3.04
+    ],
+    "q_eps_yoy": [
+     -42.65734265734265,
+     23.834196891191727,
+     3.3457249070631967,
+     28.985507246376805,
+     1.8292682926829285,
+     1.673640167364021,
+     4.316546762589923,
+     13.857677902621734
+    ],
+    "q_rev_yoy": [
+     5.479901558654632,
+     4.785009201940782,
+     4.736760366516535,
+     3.7410071942445944,
+     4.059729351376573,
+     6.243014529778068,
+     4.8487544483985845,
+     7.951918631530286
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     3.34,
+     7.24,
+     10.18,
+     8.33,
+     9.51
+    ],
+    "annual_growth": [
+     null,
+     116.76646706586826,
+     40.60773480662982,
+     -18.172888015717092,
+     14.165666266506594
+    ],
+    "roe_pct": null,
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
+   },
+   "notes": [
+    "broke out 2026-11-02 on 1.7x vol, pulled back, now back in buy zone"
+   ]
+  },
+  {
+   "symbol": "NUE",
+   "side": "long",
+   "factors": {
+    "C": true,
+    "A": false,
+    "N": true,
+    "S": false,
+    "L": true,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": true,
+    "MAs": false,
+    "Group": true
+   },
+   "score": 5,
+   "actionable": false,
+   "reason": "fails A (3-yr annual EPS growth, GAAP)",
+   "sizing": {
+    "tier": "STARTER",
+    "size_pct": 3.5,
+    "band": "3-4%",
+    "entry": 268.83,
+    "stop": 250.01,
+    "stop_max": 247.32,
+    "risk_pct_of_capital": 0.25,
+    "shares": 13
+   },
+   "rs_rating": 85,
+   "ud_grade": "C",
+   "group_rank": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens) #15/57",
+   "tech": {
+    "symbol": "NUE",
+    "asof": "2026-12-01",
+    "close": 268.8299865722656,
+    "change_pct": 3.8474877903749816,
+    "volume": 1485858.0,
+    "avg_vol50": 1424980.0,
+    "vol_ratio": 1.0427220031158333,
+    "ema21": 255.2039139883708,
+    "sma50": 254.20660034179687,
+    "sma200": 231.61634994506835,
+    "ma_alignment": false,
+    "above_all_mas": true,
+    "rsi14": 61.34371350021434,
+    "high52": 287.70001220703125,
+    "pct_off_high": 6.558924168966184,
+    "ext_from_50_pct": 5.75255961521326,
+    "rs_raw": 0.27506402616721604,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "cup-with-handle",
+     "start_date": "2026-08-05",
+     "weeks": 11.4,
+     "depth_pct": 18.17499948794179,
+     "pivot": 266.1,
+     "left_high": 280.1099853515625,
+     "low": 229.1999969482422,
+     "handle_depth_pct": 5.736840040163882,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 80.55304012735,
+     "notes": [
+      "handle 1.0 wks, 5.7% deep",
+      "handle 5% below left-side high (overhead supply)"
+     ]
+    },
+    "status": "BACK_IN_BUY_ZONE",
+    "breakout_date": "2026-10-27",
+    "breakout_vol_ratio": 1.8220926457962325,
+    "notes": [
+     "broke out 2026-10-27 on 1.8x vol, pulled back, now back in buy zone"
+    ]
+   },
+   "short": null,
+   "fund": {
+    "symbol": "NUE",
+    "name": "NUCOR CORP",
+    "industry": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+    "sic": "3312",
+    "q_labels": [
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     1.22,
+     0.67,
+     2.6,
+     2.63,
+     1.62,
+     3.23,
+     5.04,
+     5.8
+    ],
+    "q_eps_yoy": [
+     -61.39240506329114,
+     -80.63583815028902,
+     -2.985074626865669,
+     150.47619047619048,
+     32.78688524590165,
+     382.08955223880594,
+     93.84615384615384,
+     120.532319391635
+    ],
+    "q_rev_yoy": [
+     -8.15160955347871,
+     -3.7728892712301842,
+     4.6923362634641475,
+     14.468027941966689,
+     8.634821933295655,
+     21.27713920817369,
+     22.95411542100283,
+     32.01502171106678
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     23.16,
+     28.79,
+     18.0,
+     8.46,
+     7.52
+    ],
+    "annual_growth": [
+     null,
+     24.30915371329878,
+     -37.47829107328934,
+     -53.0,
+     -11.111111111111127
+    ],
+    "roe_pct": 15.764324229538381,
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
+   },
+   "notes": [
+    "broke out 2026-10-27 on 1.8x vol, pulled back, now back in buy zone",
+    "ROE 16% < 17%"
+   ]
+  },
+  {
+   "symbol": "VCTR",
+   "side": "long",
+   "factors": {
+    "C": false,
+    "A": false,
+    "N": true,
+    "S": false,
+    "L": true,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": true,
+    "MAs": true,
+    "Group": false
+   },
+   "score": 4,
+   "actionable": false,
+   "reason": "fails C (current-quarter EPS, GAAP)",
+   "sizing": null,
+   "rs_rating": 93,
+   "ud_grade": "C",
+   "group_rank": "Investment Advice #43/57",
+   "tech": {
+    "symbol": "VCTR",
+    "asof": "2026-12-01",
+    "close": 125.69999694824219,
+    "change_pct": 3.3632072340788133,
+    "volume": 884463.0,
+    "avg_vol50": 597478.0,
+    "vol_ratio": 1.480327309122679,
+    "ema21": 117.88616531593775,
+    "sma50": 113.79599960327148,
+    "sma200": 94.30732511520385,
+    "ma_alignment": true,
+    "above_all_mas": true,
+    "rsi14": 62.000045504732384,
+    "high52": 129.30999755859375,
+    "pct_off_high": 2.7917413026906757,
+    "ext_from_50_pct": 10.460822336876308,
+    "rs_raw": 0.5042904224754393,
+    "rs_line_new_high": true,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "cup-no-handle",
+     "start_date": "2026-08-28",
+     "weeks": 9.8,
+     "depth_pct": 17.92796517908606,
+     "pivot": 123.65,
+     "left_high": 123.55000305175781,
+     "low": 101.4000015258789,
+     "handle_depth_pct": null,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 102.87356314639231,
+     "notes": [
+      "no valid handle yet - higher-risk entry"
+     ]
+    },
+    "status": "BACK_IN_BUY_ZONE",
+    "breakout_date": "2026-11-09",
+    "breakout_vol_ratio": 2.0103178565485105,
+    "notes": [
+     "broke out 2026-11-09 on 2.0x vol, pulled back, now back in buy zone"
+    ]
+   },
+   "short": null,
+   "fund": {
+    "symbol": "VCTR",
+    "name": "Victory Capital Holdings, Inc.",
+    "industry": "Investment Advice",
+    "sic": "6282",
+    "q_labels": [
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     1.18,
+     0.96,
+     0.68,
+     1.11,
+     1.33,
+     1.33,
+     1.68,
+     1.11
+    ],
+    "q_eps_yoy": [
+     45.67901234567899,
+     14.28571428571428,
+     -39.28571428571429,
+     -10.483870967741925,
+     12.711864406779672,
+     38.54166666666667,
+     147.05882352941174,
+     0.0
+    ],
+    "q_rev_yoy": [
+     12.914370681360964,
+     1.734944894073398,
+     59.91731209674849,
+     60.08429804811459,
+     61.002018324145446,
+     76.67826340379413,
+     23.95960274705875,
+     9.794709229086784
+    ],
+    "annual_years": [
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     3.75,
+     3.81,
+     3.12,
+     4.38,
+     4.08
+    ],
+    "annual_growth": [
+     null,
+     1.6000000000000014,
+     -18.11023622047244,
+     40.38461538461537,
+     -6.849315068493144
+    ],
+    "roe_pct": 18.80821365373193,
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
+   },
+   "notes": [
+    "broke out 2026-11-09 on 2.0x vol, pulled back, now back in buy zone"
+   ]
+  },
+  {
+   "symbol": "CHYM",
+   "side": "long",
+   "factors": {
+    "C": false,
+    "A": false,
+    "N": true,
+    "S": true,
+    "L": true,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": null,
+    "MAs": true,
+    "Group": false
+   },
+   "score": 4,
+   "actionable": false,
+   "reason": "fails C (current-quarter EPS, GAAP)",
+   "sizing": null,
+   "rs_rating": 91,
+   "ud_grade": "B",
+   "group_rank": "Finance Services #57/57",
+   "tech": {
+    "symbol": "CHYM",
+    "asof": "2026-12-01",
+    "close": 34.33000183105469,
+    "change_pct": 1.990499069161733,
+    "volume": 12606444.0,
+    "avg_vol50": 5597758.0,
+    "vol_ratio": 2.2520523395259318,
+    "ema21": 32.14367850840434,
+    "sma50": 30.013300094604492,
+    "sma200": 24.624800090789794,
+    "ma_alignment": true,
+    "above_all_mas": true,
+    "rsi14": 64.62431900083826,
+    "high52": 35.54999923706055,
+    "pct_off_high": 3.431778993497203,
+    "ext_from_50_pct": 14.382629443758542,
+    "rs_raw": 0.4292188604833992,
+    "rs_line_new_high": true,
+    "rs_line_rising": true,
+    "rs_line_leading": true,
+    "base": {
+     "kind": "cup-no-handle",
+     "start_date": "2026-09-09",
+     "weeks": 11.4,
+     "depth_pct": 27.088605815573175,
+     "pivot": 35.65,
+     "left_high": 35.54999923706055,
+     "low": 25.920000076293945,
+     "handle_depth_pct": null,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 123.86649232283173,
+     "notes": [
+      "no valid handle yet - higher-risk entry"
+     ]
+    },
+    "status": "SETTING_UP",
+    "breakout_date": null,
+    "breakout_vol_ratio": null,
+    "notes": []
+   },
+   "short": null,
+   "fund": {
+    "symbol": "CHYM",
+    "name": "Chime Financial, Inc.",
+    "industry": "Finance Services",
+    "sic": "6199",
+    "q_labels": [
+     "2024Q3",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q2",
+     "2026Q3"
+    ],
+    "q_eps": [
+     -0.34,
+     0.0,
+     -7.29,
+     -0.15,
+     3.17,
+     0.13,
+     0.07,
+     0.11
+    ],
+    "q_eps_yoy": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "q_rev_yoy": [
+     null,
+     null,
+     37.462195547273126,
+     28.835354883364815,
+     null,
+     24.798937433493194,
+     26.81421341326027,
+     32.10228161297029
+    ],
+    "annual_years": [
+     2023,
+     2024,
+     2025
+    ],
+    "annual_eps": [
+     -3.22,
+     -0.39,
+     -4.27
+    ],
+    "annual_growth": [
+     null,
+     null,
+     null
+    ],
+    "roe_pct": 5.1997914610565195,
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
+   },
+   "notes": [
+    "ROE 5% < 17%"
+   ]
   },
   {
    "symbol": "ANET",
@@ -394,11 +989,11 @@
    },
    "score": 4,
    "actionable": false,
-   "reason": "only 4 strong alignments",
+   "reason": "fails A (3-yr annual EPS growth, GAAP)",
    "sizing": null,
-   "rs_rating": 86,
+   "rs_rating": 83,
    "ud_grade": "C",
-   "group_rank": "Computer Communications Equipment #15/55",
+   "group_rank": "Computer Communications Equipment #16/57",
    "tech": {
     "symbol": "ANET",
     "asof": "2026-12-01",
@@ -423,7 +1018,7 @@
     "base": {
      "kind": "double-bottom",
      "start_date": "2026-10-09",
-     "weeks": 7.2,
+     "weeks": 7.0,
      "depth_pct": 28.931515613711277,
      "pivot": 212.25,
      "left_high": 217.41000366210938,
@@ -508,14 +1103,17 @@
      23.318385650224215
     ],
     "roe_pct": 7.543175901548639,
-    "error": null
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": [
     "ROE 8% < 17%"
    ]
   },
   {
-   "symbol": "UNP",
+   "symbol": "CSX",
    "side": "long",
    "factors": {
     "C": false,
@@ -531,46 +1129,44 @@
    },
    "score": 4,
    "actionable": false,
-   "reason": "fails C (current-quarter EPS)",
+   "reason": "fails C (current-quarter EPS, GAAP)",
    "sizing": null,
-   "rs_rating": 70,
-   "ud_grade": "A",
-   "group_rank": "Railroads, Line-Haul Operating #9/55",
+   "rs_rating": 77,
+   "ud_grade": "B",
+   "group_rank": "Railroads, Line-Haul Operating #10/57",
    "tech": {
-    "symbol": "UNP",
+    "symbol": "CSX",
     "asof": "2026-12-01",
-    "close": 302.6700134277344,
-    "change_pct": 1.2071209451653075,
-    "volume": 3412488.0,
-    "avg_vol50": 2763886.0,
-    "vol_ratio": 1.2346703156353047,
-    "ema21": 296.7014757614384,
-    "sma50": 290.13280029296874,
-    "sma200": 276.42080085754395,
+    "close": 52.040000915527344,
+    "change_pct": 1.5216594216439505,
+    "volume": 9697672.0,
+    "avg_vol50": 10988350.0,
+    "vol_ratio": 0.8825412368553969,
+    "ema21": 50.85203048338355,
+    "sma50": 49.54800010681152,
+    "sma200": 46.923799991607666,
     "ma_alignment": true,
     "above_all_mas": true,
-    "rsi14": 57.095336423037345,
-    "high52": 315.989990234375,
-    "pct_off_high": 4.215316060094487,
-    "ext_from_50_pct": 4.321198127928261,
-    "rs_raw": 0.13411380186031088,
+    "rsi14": 57.99923872247,
+    "high52": 53.599998474121094,
+    "pct_off_high": 2.9104432891858045,
+    "ext_from_50_pct": 5.029467997383885,
+    "rs_raw": 0.19132712948738978,
     "rs_line_new_high": false,
     "rs_line_rising": true,
     "rs_line_leading": false,
     "base": {
-     "kind": "cup-no-handle",
-     "start_date": "2026-07-23",
-     "weeks": 18.2,
-     "depth_pct": 15.104902669020582,
-     "pivot": 316.09,
-     "left_high": 315.989990234375,
-     "low": 268.260009765625,
+     "kind": "flat-base",
+     "start_date": "2026-07-27",
+     "weeks": 17.6,
+     "depth_pct": 14.570891382328188,
+     "pivot": 53.7,
+     "left_high": 53.599998474121094,
+     "low": 45.790000915527344,
      "handle_depth_pct": null,
      "volume_dryup": false,
-     "prior_uptrend_pct": 43.644875157535324,
-     "notes": [
-      "no valid handle yet - higher-risk entry"
-     ]
+     "prior_uptrend_pct": 52.229479885894946,
+     "notes": []
     },
     "status": "SETTING_UP",
     "breakout_date": null,
@@ -579,8 +1175,8 @@
    },
    "short": null,
    "fund": {
-    "symbol": "UNP",
-    "name": "UNION PACIFIC CORP",
+    "symbol": "CSX",
+    "name": "CSX CORP",
     "industry": "Railroads, Line-Haul Operating",
     "sic": "4011",
     "q_labels": [
@@ -594,34 +1190,34 @@
      "2026Q3"
     ],
     "q_eps": [
-     2.91,
-     2.7,
-     3.15,
-     3.01,
-     3.12,
-     2.87,
-     3.36,
-     3.49
+     0.39,
+     0.34,
+     0.44,
+     0.37,
+     0.39,
+     0.43,
+     0.54,
+     0.57
     ],
     "q_eps_yoy": [
-     7.777777777777772,
-     0.3717472118959231,
-     14.963503649635035,
-     9.45454545454545,
-     7.216494845360821,
-     6.296296296296289,
-     6.666666666666665,
-     15.946843853820614
+     -13.33333333333333,
+     -24.444444444444446,
+     -10.204081632653061,
+     -19.56521739130436,
+     0.0,
+     26.470588235294112,
+     22.72727272727273,
+     54.054054054054035
     ],
     "q_rev_yoy": [
-     -0.6169832765059224,
-     -0.06632399270436462,
-     2.4471449975029147,
-     2.511902807420774,
-     -0.5881391929423274,
-     3.1524805043968707,
-     11.537211569710749,
-     15.26265214606022
+     -3.831521739130439,
+     -7.008964955175223,
+     -3.4315049986490154,
+     -0.8842221608179046,
+     -0.87595365922577,
+     1.7236342389716608,
+     10.10072747621713,
+     11.987733482018402
     ],
     "annual_years": [
      2021,
@@ -631,23 +1227,169 @@
      2025
     ],
     "annual_eps": [
-     9.95,
-     11.21,
-     10.45,
-     11.09,
-     11.98
+     1.68,
+     1.92,
+     1.82,
+     1.79,
+     1.54
     ],
     "annual_growth": [
      null,
-     12.663316582914597,
-     -6.779661016949168,
-     6.124401913875599,
-     8.025247971145188
+     14.28571428571428,
+     -5.208333333333326,
+     -1.6483516483516536,
+     -13.966480446927376
     ],
-    "roe_pct": 34.59896448360432,
-    "error": null
+    "roe_pct": 42.34862819299906,
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": []
+  },
+  {
+   "symbol": "PG",
+   "side": "long",
+   "factors": {
+    "C": false,
+    "A": false,
+    "N": true,
+    "S": true,
+    "L": false,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": true,
+    "MAs": true,
+    "Group": null
+   },
+   "score": 4,
+   "actionable": false,
+   "reason": "fails C (current-quarter EPS, GAAP)",
+   "sizing": null,
+   "rs_rating": 73,
+   "ud_grade": "A",
+   "group_rank": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics (unranked)",
+   "tech": {
+    "symbol": "PG",
+    "asof": "2026-12-01",
+    "close": 172.02000427246094,
+    "change_pct": -0.5434796513169249,
+    "volume": 8580098.0,
+    "avg_vol50": 9399706.0,
+    "vol_ratio": 0.9128049324095882,
+    "ema21": 168.63093423085843,
+    "sma50": 159.91080047607423,
+    "sma200": 150.64035057067872,
+    "ma_alignment": true,
+    "above_all_mas": true,
+    "rsi14": 62.9037694154768,
+    "high52": 174.55999755859375,
+    "pct_off_high": 1.4550832502619793,
+    "ext_from_50_pct": 7.5724740044675665,
+    "rs_raw": 0.1625330167690392,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "cup-with-handle",
+     "start_date": "2026-02-27",
+     "weeks": 34.4,
+     "depth_pct": 16.974588573780824,
+     "pivot": 166.95,
+     "left_high": 167.25,
+     "low": 138.86000061035156,
+     "handle_depth_pct": 5.663776962146683,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 21.53030514031167,
+     "notes": [
+      "weak prior uptrend (+22% < 30%)",
+      "handle 1.6 wks, 5.7% deep"
+     ]
+    },
+    "status": "BACK_IN_BUY_ZONE",
+    "breakout_date": "2026-11-04",
+    "breakout_vol_ratio": 1.5538801254947427,
+    "notes": [
+     "broke out 2026-11-04 on 1.6x vol, pulled back, now back in buy zone"
+    ]
+   },
+   "short": null,
+   "fund": {
+    "symbol": "PG",
+    "name": "PROCTER & GAMBLE Co",
+    "industry": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
+    "sic": "2840",
+    "q_labels": [
+     "2024Q3",
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1",
+     "2026Q3"
+    ],
+    "q_eps": [
+     1.61,
+     1.88,
+     1.54,
+     1.24,
+     1.95,
+     1.78,
+     1.63,
+     1.97
+    ],
+    "q_eps_yoy": [
+     -12.02185792349727,
+     34.2857142857143,
+     1.3157894736842035,
+     22.77227722772277,
+     21.118012422360245,
+     -5.319148936170204,
+     5.8441558441558294,
+     1.025641025641022
+    ],
+    "q_rev_yoy": [
+     -0.6126834621187904,
+     2.0568070519098924,
+     -2.074770982916563,
+     -1.5377008652657564,
+     2.9856925978746007,
+     1.4898089754135757,
+     7.377629449838197,
+     3.9756990976503204
+    ],
+    "annual_years": [
+     2022,
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "annual_eps": [
+     5.81,
+     5.9,
+     6.02,
+     6.51,
+     6.62
+    ],
+    "annual_growth": [
+     null,
+     1.5490533562822817,
+     2.033898305084736,
+     8.139534883720945,
+     1.6897081413210557
+    ],
+    "roe_pct": null,
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
+   },
+   "notes": [
+    "broke out 2026-11-04 on 1.6x vol, pulled back, now back in buy zone"
+   ]
   },
   {
    "symbol": "PANW",
@@ -666,11 +1408,11 @@
    },
    "score": 3,
    "actionable": false,
-   "reason": "fails C (current-quarter EPS)",
+   "reason": "fails C (current-quarter EPS, GAAP)",
    "sizing": null,
-   "rs_rating": 97,
+   "rs_rating": 95,
    "ud_grade": "C",
-   "group_rank": "Computer Peripheral Equipment, NEC #1/55",
+   "group_rank": "Computer Peripheral Equipment, NEC #2/57",
    "tech": {
     "symbol": "PANW",
     "asof": "2026-12-01",
@@ -695,7 +1437,7 @@
     "base": {
      "kind": "cup-no-handle",
      "start_date": "2026-10-06",
-     "weeks": 7.8,
+     "weeks": 7.6,
      "depth_pct": 30.31249088965594,
      "pivot": 432.43,
      "left_high": 432.3299865722656,
@@ -780,7 +1522,10 @@
      -75.0
     ],
     "roe_pct": 3.7362637362637363,
-    "error": null
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": [
     "ROE 4% < 17%"
@@ -803,11 +1548,11 @@
    },
    "score": 3,
    "actionable": false,
-   "reason": "only 3 strong alignments",
+   "reason": "fails A (3-yr annual EPS growth, GAAP)",
    "sizing": null,
-   "rs_rating": 89,
+   "rs_rating": 87,
    "ud_grade": "C",
-   "group_rank": "Semiconductors & Related Devices #33/55",
+   "group_rank": "Semiconductors & Related Devices #35/57",
    "tech": {
     "symbol": "TXN",
     "asof": "2026-12-01",
@@ -832,7 +1577,7 @@
     "base": {
      "kind": "double-bottom",
      "start_date": "2026-06-22",
-     "weeks": 22.6,
+     "weeks": 22.4,
      "depth_pct": 26.710176195777347,
      "pivot": 317.3,
      "left_high": 334.0299987792969,
@@ -917,9 +1662,101 @@
      4.807692307692313
     ],
     "roe_pct": 37.07584050039093,
-    "error": null
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": []
+  },
+  {
+   "symbol": "VIK",
+   "side": "long",
+   "factors": {
+    "C": null,
+    "A": null,
+    "N": true,
+    "S": false,
+    "L": true,
+    "I": null,
+    "Base": false,
+    "BreakoutVol": null,
+    "MAs": false,
+    "Group": true
+   },
+   "score": 3,
+   "actionable": false,
+   "reason": "only 3 strong alignments",
+   "sizing": null,
+   "rs_rating": 84,
+   "ud_grade": "C",
+   "group_rank": "Water Transportation #6/57",
+   "tech": {
+    "symbol": "VIK",
+    "asof": "2026-12-01",
+    "close": 101.02999877929688,
+    "change_pct": 1.466304196994539,
+    "volume": 5940002.0,
+    "avg_vol50": 4387202.0,
+    "vol_ratio": 1.3539385695028403,
+    "ema21": 94.40699464488347,
+    "sma50": 87.0313998413086,
+    "sma200": 87.28520027160644,
+    "ma_alignment": false,
+    "above_all_mas": true,
+    "rsi14": 65.64259829094641,
+    "high52": 110.08999633789062,
+    "pct_off_high": 8.229628358590013,
+    "ext_from_50_pct": 16.084538412013426,
+    "rs_raw": 0.26794011670383394,
+    "rs_line_new_high": false,
+    "rs_line_rising": true,
+    "rs_line_leading": false,
+    "base": {
+     "kind": "cup-with-handle",
+     "start_date": "2026-08-05",
+     "weeks": 16.2,
+     "depth_pct": 29.939140867360102,
+     "pivot": 101.7,
+     "left_high": 110.08999633789062,
+     "low": 77.12999725341797,
+     "handle_depth_pct": 8.188976200568977,
+     "volume_dryup": false,
+     "prior_uptrend_pct": 67.68463976144852,
+     "notes": [
+      "handle 1.4 wks, 8.2% deep",
+      "handle 8% below left-side high (overhead supply)"
+     ]
+    },
+    "status": "SETTING_UP",
+    "breakout_date": null,
+    "breakout_vol_ratio": null,
+    "notes": [
+     "extended 16% above 50-day"
+    ]
+   },
+   "short": null,
+   "fund": {
+    "symbol": "VIK",
+    "name": "Viking Holdings Ltd",
+    "industry": "Water Transportation",
+    "sic": "4400",
+    "q_labels": [],
+    "q_eps": [],
+    "q_eps_yoy": [],
+    "q_rev_yoy": [],
+    "annual_years": [],
+    "annual_eps": [],
+    "annual_growth": [],
+    "roe_pct": null,
+    "error": "no quarterly EPS in XBRL (foreign filer?)",
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
+   },
+   "notes": [
+    "extended 16% above 50-day"
+   ]
   },
   {
    "symbol": "DAL",
@@ -938,11 +1775,11 @@
    },
    "score": 3,
    "actionable": false,
-   "reason": "fails C (current-quarter EPS)",
+   "reason": "fails C (current-quarter EPS, GAAP)",
    "sizing": null,
-   "rs_rating": 75,
+   "rs_rating": 73,
    "ud_grade": "C",
-   "group_rank": "Air Transportation, Scheduled #19/55",
+   "group_rank": "Air Transportation, Scheduled #21/57",
    "tech": {
     "symbol": "DAL",
     "asof": "2026-12-01",
@@ -967,7 +1804,7 @@
     "base": {
      "kind": "double-bottom",
      "start_date": "2026-07-02",
-     "weeks": 21.0,
+     "weeks": 20.8,
      "depth_pct": 22.51254269107913,
      "pivot": 86.27,
      "left_high": 95.68000030517578,
@@ -1052,7 +1889,10 @@
      43.71482176360226
     ],
     "roe_pct": 14.609336827610713,
-    "error": null
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": [
     "ROE 15% < 17%"
@@ -1075,11 +1915,11 @@
    },
    "score": 3,
    "actionable": false,
-   "reason": "fails C (current-quarter EPS)",
+   "reason": "fails C (current-quarter EPS, GAAP)",
    "sizing": null,
-   "rs_rating": 72,
+   "rs_rating": 70,
    "ud_grade": "C",
-   "group_rank": "Security & Commodity Brokers, Dealers, Exchanges & Services #11/55",
+   "group_rank": "Security & Commodity Brokers, Dealers, Exchanges & Services #12/57",
    "tech": {
     "symbol": "ICE",
     "asof": "2026-12-01",
@@ -1103,19 +1943,18 @@
     "rs_line_leading": false,
     "base": {
      "kind": "cup-with-handle",
-     "start_date": "2025-08-15",
+     "start_date": "2025-08-14",
      "weeks": 65.0,
-     "depth_pct": 33.39713414141108,
+     "depth_pct": 33.49533245878386,
      "pivot": 181.48,
-     "left_high": 182.86000061035156,
+     "left_high": 183.1300048828125,
      "low": 121.79000091552734,
      "handle_depth_pct": 6.715187786238996,
      "volume_dryup": false,
-     "prior_uptrend_pct": 24.191791488924675,
+     "prior_uptrend_pct": 24.375168466911457,
      "notes": [
       "weak prior uptrend (+24% < 30%)",
-      "handle 2.4 wks, 6.7% deep",
-      "volume dried up in handle"
+      "handle 2.4 wks, 6.7% deep"
      ]
     },
     "status": "SETTING_UP",
@@ -1191,11 +2030,2041 @@
      20.711297071129685
     ],
     "roe_pct": 13.920197999933109,
-    "error": null
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": [
     "ROE 14% < 17%"
    ]
+  }
+ ],
+ "ibd_check": [
+  {
+   "ticker": "VIK",
+   "name": "Viking",
+   "date": "2026-12-01",
+   "episode": "Nasdaq, S&P 500 Start December Off Strong: Viking, e.l.f. Beauty, Amphenol In Focus",
+   "scored": {
+    "symbol": "VIK",
+    "side": "long",
+    "factors": {
+     "C": null,
+     "A": null,
+     "N": true,
+     "S": false,
+     "L": true,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": null,
+     "MAs": false,
+     "Group": true
+    },
+    "score": 3,
+    "actionable": false,
+    "reason": "only 3 strong alignments",
+    "sizing": null,
+    "rs_rating": 84,
+    "ud_grade": "C",
+    "group_rank": "Water Transportation #6/57",
+    "tech": {
+     "symbol": "VIK",
+     "asof": "2026-12-01",
+     "close": 101.02999877929688,
+     "change_pct": 1.466304196994539,
+     "volume": 5940002.0,
+     "avg_vol50": 4387202.0,
+     "vol_ratio": 1.3539385695028403,
+     "ema21": 94.40699464488347,
+     "sma50": 87.0313998413086,
+     "sma200": 87.28520027160644,
+     "ma_alignment": false,
+     "above_all_mas": true,
+     "rsi14": 65.64259829094641,
+     "high52": 110.08999633789062,
+     "pct_off_high": 8.229628358590013,
+     "ext_from_50_pct": 16.084538412013426,
+     "rs_raw": 0.26794011670383394,
+     "rs_line_new_high": false,
+     "rs_line_rising": true,
+     "rs_line_leading": false,
+     "base": {
+      "kind": "cup-with-handle",
+      "start_date": "2026-08-05",
+      "weeks": 16.2,
+      "depth_pct": 29.939140867360102,
+      "pivot": 101.7,
+      "left_high": 110.08999633789062,
+      "low": 77.12999725341797,
+      "handle_depth_pct": 8.188976200568977,
+      "volume_dryup": false,
+      "prior_uptrend_pct": 67.68463976144852,
+      "notes": [
+       "handle 1.4 wks, 8.2% deep",
+       "handle 8% below left-side high (overhead supply)"
+      ]
+     },
+     "status": "SETTING_UP",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": [
+      "extended 16% above 50-day"
+     ]
+    },
+    "short": null,
+    "fund": {
+     "symbol": "VIK",
+     "name": "Viking Holdings Ltd",
+     "industry": "Water Transportation",
+     "sic": "4400",
+     "q_labels": [],
+     "q_eps": [],
+     "q_eps_yoy": [],
+     "q_rev_yoy": [],
+     "annual_years": [],
+     "annual_eps": [],
+     "annual_growth": [],
+     "roe_pct": null,
+     "error": "no quarterly EPS in XBRL (foreign filer?)",
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "extended 16% above 50-day"
+    ]
+   }
+  },
+  {
+   "ticker": "ELF",
+   "name": "e.l.f. Beauty",
+   "date": "2026-12-01",
+   "episode": "Nasdaq, S&P 500 Start December Off Strong: Viking, e.l.f. Beauty, Amphenol In Focus",
+   "scored": {
+    "symbol": "ELF",
+    "side": "long",
+    "factors": {
+     "C": true,
+     "A": false,
+     "N": false,
+     "S": false,
+     "L": true,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": false,
+     "MAs": true,
+     "Group": true
+    },
+    "score": 4,
+    "actionable": false,
+    "reason": "fails A (3-yr annual EPS growth, GAAP)",
+    "sizing": null,
+    "rs_rating": 94,
+    "ud_grade": "C",
+    "group_rank": "Perfumes, Cosmetics & Other Toilet Preparations #7/57",
+    "tech": {
+     "symbol": "ELF",
+     "asof": "2026-12-01",
+     "close": 119.87999725341797,
+     "change_pct": 3.5948807369789337,
+     "volume": 1580869.0,
+     "avg_vol50": 1370926.0,
+     "vol_ratio": 1.1531395567667402,
+     "ema21": 112.5774049907345,
+     "sma50": 110.24900009155273,
+     "sma200": 84.31695022583008,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 60.52905092879962,
+     "high52": 123.12999725341797,
+     "pct_off_high": 2.6394867802287614,
+     "ext_from_50_pct": 8.735677560674016,
+     "rs_raw": 0.5260444470980064,
+     "rs_line_new_high": true,
+     "rs_line_rising": true,
+     "rs_line_leading": false,
+     "base": null,
+     "status": "NO_BASE",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": []
+    },
+    "short": null,
+    "fund": {
+     "symbol": "ELF",
+     "name": "e.l.f. Beauty, Inc.",
+     "industry": "Perfumes, Cosmetics & Other Toilet Preparations",
+     "sic": "2844",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      0.3,
+      0.49,
+      0.58,
+      0.05,
+      0.65,
+      -0.82,
+      1.12,
+      0.5
+     ],
+     "q_eps_yoy": [
+      -34.782608695652186,
+      96.0,
+      -28.395061728395078,
+      -84.84848484848484,
+      116.6666666666667,
+      -267.3469387755102,
+      93.10344827586209,
+      900.0
+     ],
+     "q_rev_yoy": [
+      31.14197451124405,
+      3.5815820366627893,
+      9.018204680146823,
+      14.235987710703313,
+      37.76455026455026,
+      35.066512347998625,
+      35.51601604572863,
+      51.428172683289915
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      0.41,
+      1.11,
+      2.21,
+      1.92,
+      0.44
+     ],
+     "annual_growth": [
+      null,
+      170.7317073170732,
+      99.09909909909909,
+      -13.122171945701355,
+      -77.08333333333333
+     ],
+     "roe_pct": 7.0697097534903826,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "ROE 7% < 17%"
+    ]
+   }
+  },
+  {
+   "ticker": "APH",
+   "name": "Amphenol",
+   "date": "2026-12-01",
+   "episode": "Nasdaq, S&P 500 Start December Off Strong: Viking, e.l.f. Beauty, Amphenol In Focus",
+   "scored": {
+    "symbol": "APH",
+    "side": "long",
+    "factors": {
+     "C": true,
+     "A": false,
+     "N": true,
+     "S": false,
+     "L": false,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": null,
+     "MAs": false,
+     "Group": null
+    },
+    "score": 2,
+    "actionable": false,
+    "reason": "fails A (3-yr annual EPS growth, GAAP)",
+    "sizing": null,
+    "rs_rating": 67,
+    "ud_grade": "C",
+    "group_rank": "Electronic Connectors (unranked)",
+    "tech": {
+     "symbol": "APH",
+     "asof": "2026-12-01",
+     "close": 83.80999755859375,
+     "change_pct": 5.7139238761944044,
+     "volume": 18668024.0,
+     "avg_vol50": 13889302.0,
+     "vol_ratio": 1.3440577503462736,
+     "ema21": 77.4860856961158,
+     "sma50": 80.28419982910157,
+     "sma200": 75.81527492523193,
+     "ma_alignment": false,
+     "above_all_mas": true,
+     "rsi14": 58.32084727517068,
+     "high52": 89.93000030517578,
+     "pct_off_high": 6.8052960367106845,
+     "ext_from_50_pct": 4.39164584936691,
+     "rs_raw": 0.13342702560125963,
+     "rs_line_new_high": false,
+     "rs_line_rising": true,
+     "rs_line_leading": false,
+     "base": {
+      "kind": "cup-no-handle",
+      "start_date": "2026-10-06",
+      "weeks": 7.6,
+      "depth_pct": 24.608025328944994,
+      "pivot": 90.03,
+      "left_high": 89.93000030517578,
+      "low": 67.80000305175781,
+      "handle_depth_pct": null,
+      "volume_dryup": false,
+      "prior_uptrend_pct": 52.41081040124176,
+      "notes": [
+       "no valid handle yet - higher-risk entry"
+      ]
+     },
+     "status": "IN_BASE",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": []
+    },
+    "short": null,
+    "fund": {
+     "symbol": "APH",
+     "name": "AMPHENOL CORP /DE/",
+     "industry": "Electronic Connectors",
+     "sic": "3678",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      0.59,
+      0.58,
+      0.86,
+      0.49,
+      1.41,
+      0.72,
+      1.37,
+      0.79
+     ],
+     "q_eps_yoy": [
+      883.3333333333334,
+      31.818181818181813,
+      109.75609756097562,
+      2.083333333333326,
+      138.9830508474576,
+      24.13793103448276,
+      59.302325581395365,
+      61.224489795918366
+     ],
+     "q_rev_yoy": [
+      29.76018752253877,
+      47.74437244725609,
+      56.53101365764468,
+      53.37228879865306,
+      49.123416475601566,
+      58.38910829349408,
+      55.002389253667936,
+      65.14432390546301
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      2.54,
+      1.53,
+      1.55,
+      1.92,
+      3.34
+     ],
+     "annual_growth": [
+      null,
+      -39.76377952755905,
+      1.3071895424836555,
+      23.870967741935466,
+      73.95833333333333
+     ],
+     "roe_pct": 34.64049615735009,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": []
+   }
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto",
+   "date": "2026-11-30",
+   "episode": "Market Gains Come With Critical Test; Palo Alto, Hasbro, Victory Capital In Focus",
+   "scored": {
+    "symbol": "PANW",
+    "side": "long",
+    "factors": {
+     "C": false,
+     "A": false,
+     "N": true,
+     "S": false,
+     "L": true,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": null,
+     "MAs": false,
+     "Group": true
+    },
+    "score": 3,
+    "actionable": false,
+    "reason": "fails C (current-quarter EPS, GAAP)",
+    "sizing": null,
+    "rs_rating": 95,
+    "ud_grade": "C",
+    "group_rank": "Computer Peripheral Equipment, NEC #2/57",
+    "tech": {
+     "symbol": "PANW",
+     "asof": "2026-12-01",
+     "close": 397.57000732421875,
+     "change_pct": -1.5818358911837804,
+     "volume": 7739054.0,
+     "avg_vol50": 6632630.0,
+     "vol_ratio": 1.166815275388496,
+     "ema21": 357.19744941509305,
+     "sma50": 367.3370013427734,
+     "sma200": 287.60900016784666,
+     "ma_alignment": false,
+     "above_all_mas": true,
+     "rsi14": 62.764543564495874,
+     "high52": 432.3299865722656,
+     "pct_off_high": 8.04014996129273,
+     "ext_from_50_pct": 8.230318718487606,
+     "rs_raw": 0.6343762960296606,
+     "rs_line_new_high": false,
+     "rs_line_rising": true,
+     "rs_line_leading": false,
+     "base": {
+      "kind": "cup-no-handle",
+      "start_date": "2026-10-06",
+      "weeks": 7.6,
+      "depth_pct": 30.31249088965594,
+      "pivot": 432.43,
+      "left_high": 432.3299865722656,
+      "low": 301.2799987792969,
+      "handle_depth_pct": null,
+      "volume_dryup": false,
+      "prior_uptrend_pct": 185.78132605817507,
+      "notes": [
+       "no valid handle yet - higher-risk entry"
+      ]
+     },
+     "status": "IN_BASE",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": []
+    },
+    "short": null,
+    "fund": {
+     "symbol": "PANW",
+     "name": "Palo Alto Networks Inc",
+     "industry": "Computer Peripheral Equipment, NEC",
+     "sic": "3577",
+     "q_labels": [
+      "2024Q3",
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q3"
+     ],
+     "q_eps": [
+      0.49,
+      0.38,
+      0.37,
+      0.15,
+      0.47,
+      0.61,
+      -0.22,
+      0.57
+     ],
+     "q_eps_yoy": [
+      -12.50000000000001,
+      -84.42622950819671,
+      -5.128205128205132,
+      -93.69747899159664,
+      -4.081632653061229,
+      60.52631578947367,
+      -159.45945945945948,
+      21.276595744680836
+     ],
+     "q_rev_yoy": [
+      13.89169905755816,
+      14.272695053415019,
+      15.326481257557445,
+      13.230470173733444,
+      15.661524076671341,
+      14.931324767390342,
+      31.14897335080822,
+      39.248181083265976
+     ],
+     "annual_years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "annual_eps": [
+      -0.9,
+      0.64,
+      3.64,
+      1.6,
+      0.4
+     ],
+     "annual_growth": [
+      null,
+      null,
+      468.75,
+      -56.043956043956044,
+      -75.0
+     ],
+     "roe_pct": 3.7362637362637363,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "ROE 4% < 17%"
+    ]
+   }
+  },
+  {
+   "ticker": "HAS",
+   "name": "Hasbro",
+   "date": "2026-11-30",
+   "episode": "Market Gains Come With Critical Test; Palo Alto, Hasbro, Victory Capital In Focus",
+   "scored": {
+    "symbol": "HAS",
+    "side": "long",
+    "factors": {
+     "C": false,
+     "A": false,
+     "N": false,
+     "S": true,
+     "L": false,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": false,
+     "MAs": false,
+     "Group": null
+    },
+    "score": 1,
+    "actionable": false,
+    "reason": "fails C (current-quarter EPS, GAAP)",
+    "sizing": null,
+    "rs_rating": 81,
+    "ud_grade": "A",
+    "group_rank": "Games, Toys & Children's Vehicles (No Dolls & Bicycles) (unranked)",
+    "tech": {
+     "symbol": "HAS",
+     "asof": "2026-12-01",
+     "close": 110.69999694824219,
+     "change_pct": -1.2136361234886262,
+     "volume": 2892318.0,
+     "avg_vol50": 2256276.0,
+     "vol_ratio": 1.281899022991868,
+     "ema21": 113.91599761964741,
+     "sma50": 106.90619995117187,
+     "sma200": 94.95124988555908,
+     "ma_alignment": false,
+     "above_all_mas": false,
+     "rsi14": 44.38473514224705,
+     "high52": 124.62000274658203,
+     "pct_off_high": 11.169961074905876,
+     "ext_from_50_pct": 3.548715601904373,
+     "rs_raw": 0.2338690934283889,
+     "rs_line_new_high": false,
+     "rs_line_rising": false,
+     "rs_line_leading": false,
+     "base": null,
+     "status": "BASE_FORMING",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": [
+      "base forming: 2.6 wks, 14% deep (needs >= 5 wks)"
+     ]
+    },
+    "short": null,
+    "fund": {
+     "symbol": "HAS",
+     "name": "HASBRO, INC.",
+     "industry": "Games, Toys & Children's Vehicles (No Dolls & Bicycles)",
+     "sic": "3944",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      -0.25,
+      0.7,
+      -6.1,
+      1.64,
+      1.46,
+      1.39,
+      1.12,
+      2.77
+     ],
+     "q_eps_yoy": [
+      null,
+      66.66666666666666,
+      -716.161616161616,
+      3.1446540880503138,
+      null,
+      98.57142857142858,
+      null,
+      68.90243902439026
+     ],
+     "q_rev_yoy": [
+      -14.531771277833816,
+      17.139838901360104,
+      -1.4568471817542394,
+      8.288457035822994,
+      31.254538852578072,
+      12.749408183970235,
+      16.19086460032626,
+      14.976576576576583
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      3.1,
+      1.46,
+      -10.73,
+      2.75,
+      -2.3
+     ],
+     "annual_growth": [
+      null,
+      -52.903225806451616,
+      -834.9315068493152,
+      null,
+      -183.63636363636365
+     ],
+     "roe_pct": 31.89418900828902,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "base forming: 2.6 wks, 14% deep (needs >= 5 wks)"
+    ]
+   }
+  },
+  {
+   "ticker": "VCTR",
+   "name": "Victory Capital",
+   "date": "2026-11-30",
+   "episode": "Market Gains Come With Critical Test; Palo Alto, Hasbro, Victory Capital In Focus",
+   "scored": {
+    "symbol": "VCTR",
+    "side": "long",
+    "factors": {
+     "C": false,
+     "A": false,
+     "N": true,
+     "S": false,
+     "L": true,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": true,
+     "MAs": true,
+     "Group": false
+    },
+    "score": 4,
+    "actionable": false,
+    "reason": "fails C (current-quarter EPS, GAAP)",
+    "sizing": null,
+    "rs_rating": 93,
+    "ud_grade": "C",
+    "group_rank": "Investment Advice #43/57",
+    "tech": {
+     "symbol": "VCTR",
+     "asof": "2026-12-01",
+     "close": 125.69999694824219,
+     "change_pct": 3.3632072340788133,
+     "volume": 884463.0,
+     "avg_vol50": 597478.0,
+     "vol_ratio": 1.480327309122679,
+     "ema21": 117.88616531593775,
+     "sma50": 113.79599960327148,
+     "sma200": 94.30732511520385,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 62.000045504732384,
+     "high52": 129.30999755859375,
+     "pct_off_high": 2.7917413026906757,
+     "ext_from_50_pct": 10.460822336876308,
+     "rs_raw": 0.5042904224754393,
+     "rs_line_new_high": true,
+     "rs_line_rising": true,
+     "rs_line_leading": false,
+     "base": {
+      "kind": "cup-no-handle",
+      "start_date": "2026-08-28",
+      "weeks": 9.8,
+      "depth_pct": 17.92796517908606,
+      "pivot": 123.65,
+      "left_high": 123.55000305175781,
+      "low": 101.4000015258789,
+      "handle_depth_pct": null,
+      "volume_dryup": false,
+      "prior_uptrend_pct": 102.87356314639231,
+      "notes": [
+       "no valid handle yet - higher-risk entry"
+      ]
+     },
+     "status": "BACK_IN_BUY_ZONE",
+     "breakout_date": "2026-11-09",
+     "breakout_vol_ratio": 2.0103178565485105,
+     "notes": [
+      "broke out 2026-11-09 on 2.0x vol, pulled back, now back in buy zone"
+     ]
+    },
+    "short": null,
+    "fund": {
+     "symbol": "VCTR",
+     "name": "Victory Capital Holdings, Inc.",
+     "industry": "Investment Advice",
+     "sic": "6282",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      1.18,
+      0.96,
+      0.68,
+      1.11,
+      1.33,
+      1.33,
+      1.68,
+      1.11
+     ],
+     "q_eps_yoy": [
+      45.67901234567899,
+      14.28571428571428,
+      -39.28571428571429,
+      -10.483870967741925,
+      12.711864406779672,
+      38.54166666666667,
+      147.05882352941174,
+      0.0
+     ],
+     "q_rev_yoy": [
+      12.914370681360964,
+      1.734944894073398,
+      59.91731209674849,
+      60.08429804811459,
+      61.002018324145446,
+      76.67826340379413,
+      23.95960274705875,
+      9.794709229086784
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      3.75,
+      3.81,
+      3.12,
+      4.38,
+      4.08
+     ],
+     "annual_growth": [
+      null,
+      1.6000000000000014,
+      -18.11023622047244,
+      40.38461538461537,
+      -6.849315068493144
+     ],
+     "roe_pct": 18.80821365373193,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "broke out 2026-11-09 on 2.0x vol, pulled back, now back in buy zone"
+    ]
+   }
+  },
+  {
+   "ticker": "FIGS",
+   "name": "Figs",
+   "date": "2026-11-27",
+   "episode": "Nasdaq Delivers Follow-Through Day In Spirit; Figs, Crocs, Netskope In Focus",
+   "scored": {
+    "symbol": "FIGS",
+    "side": "long",
+    "factors": {
+     "C": true,
+     "A": false,
+     "N": true,
+     "S": true,
+     "L": true,
+     "I": null,
+     "Base": true,
+     "BreakoutVol": null,
+     "MAs": true,
+     "Group": false
+    },
+    "score": 6,
+    "actionable": false,
+    "reason": "fails A (3-yr annual EPS growth, GAAP)",
+    "sizing": {
+     "tier": "STARTER",
+     "size_pct": 3.5,
+     "band": "3-4%",
+     "entry": 23.86,
+     "stop": 22.19,
+     "stop_max": 21.95,
+     "risk_pct_of_capital": 0.25,
+     "shares": 146
+    },
+    "rs_rating": 96,
+    "ud_grade": "A",
+    "group_rank": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl #28/57",
+    "tech": {
+     "symbol": "FIGS",
+     "asof": "2026-12-01",
+     "close": 22.860000610351562,
+     "change_pct": 0.616202910335395,
+     "volume": 4261238.0,
+     "avg_vol50": 3851770.0,
+     "vol_ratio": 1.106306451319783,
+     "ema21": 21.18671282637822,
+     "sma50": 18.815599937438964,
+     "sma200": 14.536750001907349,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 62.4978852491668,
+     "high52": 24.260000228881836,
+     "pct_off_high": 5.770814531417667,
+     "ext_from_50_pct": 21.49493338697703,
+     "rs_raw": 0.735955310194387,
+     "rs_line_new_high": true,
+     "rs_line_rising": true,
+     "rs_line_leading": true,
+     "base": {
+      "kind": "high-tight-flag",
+      "start_date": "2026-11-11",
+      "weeks": 2.4,
+      "depth_pct": 18.367346447395537,
+      "pivot": 23.86,
+      "left_high": 23.764999389648438,
+      "low": 19.399999618530273,
+      "handle_depth_pct": null,
+      "volume_dryup": true,
+      "prior_uptrend_pct": 101.22776075582682,
+      "notes": [
+       "pole +101% in <=8 wks"
+      ]
+     },
+     "status": "SETTING_UP",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": [
+      "extended 21% above 50-day"
+     ]
+    },
+    "short": null,
+    "fund": {
+     "symbol": "FIGS",
+     "name": "FIGS, Inc.",
+     "industry": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl",
+     "sic": "2300",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      0.01,
+      0.0,
+      0.04,
+      0.05,
+      0.1,
+      0.03,
+      0.15,
+      0.1
+     ],
+     "q_eps_yoy": [
+      -83.33333333333333,
+      -100.0,
+      300.0,
+      null,
+      900.0,
+      null,
+      275.0,
+      100.0
+     ],
+     "q_rev_yoy": [
+      4.770283884679616,
+      4.701030236476567,
+      5.834633385335408,
+      8.167806631528652,
+      32.974162061766044,
+      28.02299421141543,
+      28.812237945492658,
+      25.733708731974602
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      -0.06,
+      0.11,
+      0.12,
+      0.02,
+      0.19
+     ],
+     "annual_growth": [
+      null,
+      null,
+      9.090909090909083,
+      -83.33333333333333,
+      850.0
+     ],
+     "roe_pct": 16.054497384958083,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "extended 21% above 50-day",
+     "ROE 16% < 17%"
+    ]
+   }
+  },
+  {
+   "ticker": "CROX",
+   "name": "Crocs",
+   "date": "2026-11-27",
+   "episode": "Nasdaq Delivers Follow-Through Day In Spirit; Figs, Crocs, Netskope In Focus",
+   "scored": {
+    "symbol": "CROX",
+    "side": "long",
+    "factors": {
+     "C": false,
+     "A": false,
+     "N": false,
+     "S": true,
+     "L": true,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": false,
+     "MAs": true,
+     "Group": false
+    },
+    "score": 3,
+    "actionable": false,
+    "reason": "fails C (current-quarter EPS, GAAP)",
+    "sizing": null,
+    "rs_rating": 94,
+    "ud_grade": "A",
+    "group_rank": "Rubber & Plastics Footwear #55/57",
+    "tech": {
+     "symbol": "CROX",
+     "asof": "2026-12-01",
+     "close": 162.02999877929688,
+     "change_pct": 0.6835308230776826,
+     "volume": 1554259.0,
+     "avg_vol50": 1187030.0,
+     "vol_ratio": 1.3093679182497493,
+     "ema21": 154.7229613818248,
+     "sma50": 137.40219924926757,
+     "sma200": 117.55925003051757,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 63.78206756213141,
+     "high52": 167.6699981689453,
+     "pct_off_high": 3.3637498963681844,
+     "ext_from_50_pct": 17.923875792810918,
+     "rs_raw": 0.6004069394699165,
+     "rs_line_new_high": false,
+     "rs_line_rising": true,
+     "rs_line_leading": false,
+     "base": null,
+     "status": "AT_HIGHS_NO_BASE",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": [
+      "extended 18% above 50-day"
+     ]
+    },
+    "short": null,
+    "fund": {
+     "symbol": "CROX",
+     "name": "Crocs, Inc.",
+     "industry": "Rubber & Plastics Footwear",
+     "sic": "3021",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      6.25,
+      2.83,
+      -8.82,
+      2.7,
+      1.79,
+      2.71,
+      4.13,
+      4.52
+     ],
+     "q_eps_yoy": [
+      50.96618357487923,
+      13.200000000000012,
+      -333.9522546419098,
+      -19.64285714285714,
+      -71.36,
+      -4.240282685512375,
+      null,
+      67.40740740740738
+     ],
+     "q_rev_yoy": [
+      3.090937686504591,
+      -0.13849928566329606,
+      3.4071913500830497,
+      -6.204010544153649,
+      -3.24650197570554,
+      -1.6937417118569442,
+      2.6183841102931815,
+      4.6453832727258115
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      11.39,
+      8.71,
+      12.79,
+      15.88,
+      -1.5
+     ],
+     "annual_growth": [
+      null,
+      -23.529411764705877,
+      46.842709529276675,
+      24.159499609069602,
+      -109.44584382871537
+     ],
+     "roe_pct": 49.394612816141475,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "extended 18% above 50-day"
+    ]
+   }
+  },
+  {
+   "ticker": "NTSK",
+   "name": "Netskope",
+   "date": "2026-11-27",
+   "episode": "Nasdaq Delivers Follow-Through Day In Spirit; Figs, Crocs, Netskope In Focus",
+   "scored": {
+    "symbol": "NTSK",
+    "side": "long",
+    "factors": {
+     "C": false,
+     "A": false,
+     "N": false,
+     "S": true,
+     "L": true,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": false,
+     "MAs": true,
+     "Group": true
+    },
+    "score": 4,
+    "actionable": false,
+    "reason": "fails C (current-quarter EPS, GAAP)",
+    "sizing": null,
+    "rs_rating": 98,
+    "ud_grade": "B",
+    "group_rank": "Services-Prepackaged Software #18/57",
+    "tech": {
+     "symbol": "NTSK",
+     "asof": "2026-12-01",
+     "close": 27.690000534057617,
+     "change_pct": -3.317035180993,
+     "volume": 9893142.0,
+     "avg_vol50": 6545644.0,
+     "vol_ratio": 1.5114085031205486,
+     "ema21": 24.54661026800909,
+     "sma50": 21.87720001220703,
+     "sma200": 14.20917499780655,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 64.93963290320336,
+     "high52": 29.299999237060547,
+     "pct_off_high": 5.494876262544402,
+     "ext_from_50_pct": 26.570130174826588,
+     "rs_raw": 1.087990405874946,
+     "rs_line_new_high": false,
+     "rs_line_rising": true,
+     "rs_line_leading": false,
+     "base": null,
+     "status": "AT_HIGHS_NO_BASE",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": [
+      "extended 27% above 50-day"
+     ]
+    },
+    "short": null,
+    "fund": {
+     "symbol": "NTSK",
+     "name": "Netskope Inc",
+     "industry": "Services-Prepackaged Software",
+     "sic": "7372",
+     "q_labels": [
+      "2024Q3",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2"
+     ],
+     "q_eps": [
+      -0.72,
+      -0.76,
+      -0.84,
+      -1.85,
+      0.27,
+      -0.29,
+      -0.27
+     ],
+     "q_eps_yoy": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "q_rev_yoy": [
+      null,
+      null,
+      null,
+      32.9461785002743,
+      null,
+      27.803418369934583,
+      29.1541245505335
+     ],
+     "annual_years": [
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      -3.77,
+      -3.64,
+      -3.18
+     ],
+     "annual_growth": [
+      null,
+      null,
+      null
+     ],
+     "roe_pct": -470.16825481867005,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "extended 27% above 50-day",
+     "ROE -470% < 17%"
+    ]
+   }
+  },
+  {
+   "ticker": "CHYM",
+   "name": "Chime Financial",
+   "date": "2026-11-25",
+   "episode": "Market Goes On Wild Ride Before Thanksgiving; Chime Financial, CareDx, JFrog In Focus",
+   "scored": {
+    "symbol": "CHYM",
+    "side": "long",
+    "factors": {
+     "C": false,
+     "A": false,
+     "N": true,
+     "S": true,
+     "L": true,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": null,
+     "MAs": true,
+     "Group": false
+    },
+    "score": 4,
+    "actionable": false,
+    "reason": "fails C (current-quarter EPS, GAAP)",
+    "sizing": null,
+    "rs_rating": 91,
+    "ud_grade": "B",
+    "group_rank": "Finance Services #57/57",
+    "tech": {
+     "symbol": "CHYM",
+     "asof": "2026-12-01",
+     "close": 34.33000183105469,
+     "change_pct": 1.990499069161733,
+     "volume": 12606444.0,
+     "avg_vol50": 5597758.0,
+     "vol_ratio": 2.2520523395259318,
+     "ema21": 32.14367850840434,
+     "sma50": 30.013300094604492,
+     "sma200": 24.624800090789794,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 64.62431900083826,
+     "high52": 35.54999923706055,
+     "pct_off_high": 3.431778993497203,
+     "ext_from_50_pct": 14.382629443758542,
+     "rs_raw": 0.4292188604833992,
+     "rs_line_new_high": true,
+     "rs_line_rising": true,
+     "rs_line_leading": true,
+     "base": {
+      "kind": "cup-no-handle",
+      "start_date": "2026-09-09",
+      "weeks": 11.4,
+      "depth_pct": 27.088605815573175,
+      "pivot": 35.65,
+      "left_high": 35.54999923706055,
+      "low": 25.920000076293945,
+      "handle_depth_pct": null,
+      "volume_dryup": false,
+      "prior_uptrend_pct": 123.86649232283173,
+      "notes": [
+       "no valid handle yet - higher-risk entry"
+      ]
+     },
+     "status": "SETTING_UP",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": []
+    },
+    "short": null,
+    "fund": {
+     "symbol": "CHYM",
+     "name": "Chime Financial, Inc.",
+     "industry": "Finance Services",
+     "sic": "6199",
+     "q_labels": [
+      "2024Q3",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      -0.34,
+      0.0,
+      -7.29,
+      -0.15,
+      3.17,
+      0.13,
+      0.07,
+      0.11
+     ],
+     "q_eps_yoy": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "q_rev_yoy": [
+      null,
+      null,
+      37.462195547273126,
+      28.835354883364815,
+      null,
+      24.798937433493194,
+      26.81421341326027,
+      32.10228161297029
+     ],
+     "annual_years": [
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      -3.22,
+      -0.39,
+      -4.27
+     ],
+     "annual_growth": [
+      null,
+      null,
+      null
+     ],
+     "roe_pct": 5.1997914610565195,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "ROE 5% < 17%"
+    ]
+   }
+  },
+  {
+   "ticker": "CDNA",
+   "name": "CareDx",
+   "date": "2026-11-25",
+   "episode": "Market Goes On Wild Ride Before Thanksgiving; Chime Financial, CareDx, JFrog In Focus",
+   "scored": {
+    "symbol": "CDNA",
+    "side": "long",
+    "factors": {
+     "C": true,
+     "A": false,
+     "N": false,
+     "S": true,
+     "L": false,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": false,
+     "MAs": true,
+     "Group": true
+    },
+    "score": 4,
+    "actionable": false,
+    "reason": "fails A (3-yr annual EPS growth, GAAP)",
+    "sizing": null,
+    "rs_rating": 99,
+    "ud_grade": "B",
+    "group_rank": "Services-Medical Laboratories #1/57",
+    "tech": {
+     "symbol": "CDNA",
+     "asof": "2026-12-01",
+     "close": 79.05000305175781,
+     "change_pct": 0.2790831099745761,
+     "volume": 1469168.0,
+     "avg_vol50": 1333582.0,
+     "vol_ratio": 1.1016705384445802,
+     "ema21": 76.12816191559362,
+     "sma50": 71.47339996337891,
+     "sma200": 39.766124954223635,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 56.351624059517746,
+     "high52": 90.87000274658203,
+     "pct_off_high": 13.00759253610655,
+     "ext_from_50_pct": 10.600591398003957,
+     "rs_raw": 2.087739047471014,
+     "rs_line_new_high": false,
+     "rs_line_rising": false,
+     "rs_line_leading": false,
+     "base": null,
+     "status": "BASE_FORMING",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": [
+      "base forming: 4.2 wks, 24% deep (needs >= 5 wks)"
+     ]
+    },
+    "short": null,
+    "fund": {
+     "symbol": "CDNA",
+     "name": "CareDx, Inc.",
+     "industry": "Services-Medical Laboratories",
+     "sic": "8071",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      1.6,
+      -0.19,
+      -0.16,
+      0.03,
+      -0.08,
+      0.05,
+      2.07,
+      0.35
+     ],
+     "q_eps_yoy": [
+      null,
+      null,
+      null,
+      null,
+      -105.0,
+      null,
+      null,
+      1066.6666666666665
+     ],
+     "q_rev_yoy": [
+      32.04258109777487,
+      17.538064372857363,
+      -6.063463164054883,
+      20.718362028401472,
+      25.18740110188382,
+      38.98565271299521,
+      52.2260293727431,
+      39.28539303383138
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      -0.59,
+      -1.44,
+      -3.54,
+      0.93,
+      -0.4
+     ],
+     "annual_growth": [
+      null,
+      null,
+      null,
+      null,
+      -143.01075268817206
+     ],
+     "roe_pct": 27.51681441675794,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "base forming: 4.2 wks, 24% deep (needs >= 5 wks)"
+    ]
+   }
+  },
+  {
+   "ticker": "FROG",
+   "name": "JFrog",
+   "date": "2026-11-25",
+   "episode": "Market Goes On Wild Ride Before Thanksgiving; Chime Financial, CareDx, JFrog In Focus",
+   "scored": {
+    "symbol": "FROG",
+    "side": "long",
+    "factors": {
+     "C": false,
+     "A": false,
+     "N": false,
+     "S": false,
+     "L": true,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": false,
+     "MAs": true,
+     "Group": true
+    },
+    "score": 3,
+    "actionable": false,
+    "reason": "fails C (current-quarter EPS, GAAP)",
+    "sizing": null,
+    "rs_rating": 95,
+    "ud_grade": "C",
+    "group_rank": "Services-Prepackaged Software #18/57",
+    "tech": {
+     "symbol": "FROG",
+     "asof": "2026-12-01",
+     "close": 113.11000061035156,
+     "change_pct": -3.2296714350735223,
+     "volume": 2301374.0,
+     "avg_vol50": 2053530.0,
+     "vol_ratio": 1.1206916869975116,
+     "ema21": 105.77548043606762,
+     "sma50": 98.885,
+     "sma200": 76.93597513198853,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 56.81573590582951,
+     "high52": 121.8499984741211,
+     "pct_off_high": 7.172751721967208,
+     "ext_from_50_pct": 14.385397795774434,
+     "rs_raw": 0.6564164228792466,
+     "rs_line_new_high": false,
+     "rs_line_rising": true,
+     "rs_line_leading": false,
+     "base": null,
+     "status": "BASE_FORMING",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": [
+      "base forming: 1.4 wks, 22% deep (needs >= 5 wks)"
+     ]
+    },
+    "short": null,
+    "fund": {
+     "symbol": "FROG",
+     "name": "JFrog Ltd",
+     "industry": "Services-Prepackaged Software",
+     "sic": "7372",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      -0.21,
+      -0.16,
+      -0.19,
+      -0.14,
+      -0.13,
+      -0.07,
+      -0.03,
+      0.05
+     ],
+     "q_eps_yoy": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "q_rev_yoy": [
+      19.348139008842267,
+      22.027494492129485,
+      23.463020292499248,
+      25.538255575117375,
+      25.17962059994141,
+      25.79100868414388,
+      28.731331551642825,
+      30.869860562279495
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      -0.68,
+      -0.91,
+      -0.59,
+      -0.63,
+      -0.62
+     ],
+     "annual_growth": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "roe_pct": -2.0879205740717275,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "base forming: 1.4 wks, 22% deep (needs >= 5 wks)",
+     "ROE -2% < 17%"
+    ]
+   }
+  },
+  {
+   "ticker": "TGT",
+   "name": "Target",
+   "date": "2026-11-24",
+   "episode": "Nvidia Leads AI Retreat But Many Sectors Strong; Target, Eton, Tenable In Focus",
+   "scored": {
+    "symbol": "TGT",
+    "side": "long",
+    "factors": {
+     "C": false,
+     "A": false,
+     "N": false,
+     "S": false,
+     "L": true,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": false,
+     "MAs": true,
+     "Group": true
+    },
+    "score": 3,
+    "actionable": false,
+    "reason": "fails C (current-quarter EPS, GAAP)",
+    "sizing": null,
+    "rs_rating": 89,
+    "ud_grade": "C",
+    "group_rank": "Retail-Variety Stores #14/57",
+    "tech": {
+     "symbol": "TGT",
+     "asof": "2026-12-01",
+     "close": 171.27999877929688,
+     "change_pct": 0.16959662952020782,
+     "volume": 3339805.0,
+     "avg_vol50": 4167330.0,
+     "vol_ratio": 0.8014256130424037,
+     "ema21": 165.30238256966226,
+     "sma50": 158.57139953613282,
+     "sma200": 139.77399971008302,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 61.03997614046148,
+     "high52": 176.72999572753906,
+     "pct_off_high": 3.083798494877088,
+     "ext_from_50_pct": 8.014433422635104,
+     "rs_raw": 0.3580852143152161,
+     "rs_line_new_high": false,
+     "rs_line_rising": true,
+     "rs_line_leading": false,
+     "base": null,
+     "status": "AT_HIGHS_NO_BASE",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": []
+    },
+    "short": null,
+    "fund": {
+     "symbol": "TGT",
+     "name": "TARGET CORP",
+     "industry": "Retail-Variety Stores",
+     "sic": "5331",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      2.41,
+      2.27,
+      2.05,
+      1.51,
+      2.3,
+      1.71,
+      4.11,
+      2.65
+     ],
+     "q_eps_yoy": [
+      -19.39799331103679,
+      11.822660098522174,
+      -20.23346303501946,
+      -18.37837837837838,
+      -4.564315352697113,
+      -24.66960352422908,
+      100.48780487804882,
+      75.49668874172184
+     ],
+     "q_rev_yoy": [
+      -3.145461950562356,
+      -2.792385145326326,
+      -0.9468804023259447,
+      -1.5505688016206998,
+      -1.4944201843765215,
+      6.697139981548261,
+      5.267541945975962,
+      7.111199050257233
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      14.1,
+      5.98,
+      8.94,
+      8.86,
+      8.13
+     ],
+     "annual_growth": [
+      null,
+      -57.588652482269495,
+      49.498327759197316,
+      -0.8948545861297563,
+      -8.239277652370191
+     ],
+     "roe_pct": 26.75994991016497,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": []
+   }
+  },
+  {
+   "ticker": "ETON",
+   "name": "Eton",
+   "date": "2026-11-24",
+   "episode": "Nvidia Leads AI Retreat But Many Sectors Strong; Target, Eton, Tenable In Focus",
+   "scored": {
+    "symbol": "ETON",
+    "side": "long",
+    "factors": {
+     "C": false,
+     "A": false,
+     "N": false,
+     "S": false,
+     "L": true,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": false,
+     "MAs": true,
+     "Group": true
+    },
+    "score": 3,
+    "actionable": false,
+    "reason": "fails C (current-quarter EPS, GAAP)",
+    "sizing": null,
+    "rs_rating": 98,
+    "ud_grade": "C",
+    "group_rank": "Pharmaceutical Preparations #17/57",
+    "tech": {
+     "symbol": "ETON",
+     "asof": "2026-12-01",
+     "close": 64.9800033569336,
+     "change_pct": -0.2302992519725655,
+     "volume": 740003.0,
+     "avg_vol50": 604082.0,
+     "vol_ratio": 1.2250042212812169,
+     "ema21": 61.81702730608843,
+     "sma50": 56.79880035400391,
+     "sma200": 40.536350145339966,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 58.34200145898859,
+     "high52": 70.63999938964844,
+     "pct_off_high": 8.01245198417181,
+     "ext_from_50_pct": 14.403830630118165,
+     "rs_raw": 1.45388650764691,
+     "rs_line_new_high": false,
+     "rs_line_rising": true,
+     "rs_line_leading": false,
+     "base": null,
+     "status": "BASE_FORMING",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": [
+      "base forming: 2.6 wks, 16% deep (needs >= 5 wks)"
+     ]
+    },
+    "short": null,
+    "fund": {
+     "symbol": "ETON",
+     "name": "Eton Pharmaceuticals, Inc.",
+     "industry": "Pharmaceutical Preparations",
+     "sic": "2834",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      -0.02,
+      -0.06,
+      -0.1,
+      -0.07,
+      0.06,
+      0.05,
+      0.35,
+      1.06
+     ],
+     "q_eps_yoy": [
+      null,
+      null,
+      null,
+      -450.0,
+      null,
+      null,
+      null,
+      null
+     ],
+     "q_rev_yoy": [
+      59.264323806919194,
+      116.94702485563644,
+      108.59598853868194,
+      117.5416505230531,
+      82.71657937666352,
+      40.411989353084145,
+      98.58939137785292,
+      157.9144218353444
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      -0.08,
+      -0.36,
+      -0.04,
+      -0.15,
+      -0.17
+     ],
+     "annual_growth": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "roe_pct": 57.36571448293317,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "base forming: 2.6 wks, 16% deep (needs >= 5 wks)"
+    ]
+   }
+  },
+  {
+   "ticker": "TENB",
+   "name": "Tenable",
+   "date": "2026-11-24",
+   "episode": "Nvidia Leads AI Retreat But Many Sectors Strong; Target, Eton, Tenable In Focus",
+   "scored": {
+    "symbol": "TENB",
+    "side": "long",
+    "factors": {
+     "C": false,
+     "A": false,
+     "N": false,
+     "S": true,
+     "L": false,
+     "I": null,
+     "Base": false,
+     "BreakoutVol": false,
+     "MAs": true,
+     "Group": true
+    },
+    "score": 3,
+    "actionable": false,
+    "reason": "fails C (current-quarter EPS, GAAP)",
+    "sizing": null,
+    "rs_rating": 96,
+    "ud_grade": "A",
+    "group_rank": "Services-Prepackaged Software #18/57",
+    "tech": {
+     "symbol": "TENB",
+     "asof": "2026-12-01",
+     "close": 48.540000915527344,
+     "change_pct": -0.715889708509998,
+     "volume": 2134635.0,
+     "avg_vol50": 3424982.0,
+     "vol_ratio": 0.623254370387932,
+     "ema21": 44.69921199796646,
+     "sma50": 41.96139991760254,
+     "sma200": 31.10555006027222,
+     "ma_alignment": true,
+     "above_all_mas": true,
+     "rsi14": 60.57906241814751,
+     "high52": 53.220001220703125,
+     "pct_off_high": 8.793686955713964,
+     "ext_from_50_pct": 15.677744333703991,
+     "rs_raw": 0.7140030469382805,
+     "rs_line_new_high": false,
+     "rs_line_rising": false,
+     "rs_line_leading": false,
+     "base": null,
+     "status": "BASE_FORMING",
+     "breakout_date": null,
+     "breakout_vol_ratio": null,
+     "notes": [
+      "base forming: 4.2 wks, 29% deep (needs >= 5 wks)",
+      "extended 16% above 50-day"
+     ]
+    },
+    "short": null,
+    "fund": {
+     "symbol": "TENB",
+     "name": "Tenable Holdings, Inc.",
+     "industry": "Services-Prepackaged Software",
+     "sic": "7372",
+     "q_labels": [
+      "2024Q4",
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+     ],
+     "q_eps": [
+      0.01,
+      -0.19,
+      -0.12,
+      0.02,
+      -0.01,
+      0.01,
+      0.03,
+      0.1
+     ],
+     "q_eps_yoy": [
+      null,
+      null,
+      null,
+      null,
+      -200.0,
+      null,
+      null,
+      400.0
+     ],
+     "q_rev_yoy": [
+      10.513065736547489,
+      10.73156727372071,
+      11.776298244900364,
+      11.163954061861482,
+      10.521314549210746,
+      9.584882305958509,
+      8.578014112699407,
+      9.486214546030736
+     ],
+     "annual_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "annual_eps": [
+      -0.44,
+      -0.83,
+      -0.68,
+      -0.31,
+      -0.3
+     ],
+     "annual_growth": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "roe_pct": null,
+     "error": null,
+     "adj_q_labels": [],
+     "adj_q_eps_yoy": [],
+     "adj_annual_growth": []
+    },
+    "notes": [
+     "base forming: 4.2 wks, 29% deep (needs >= 5 wks)",
+     "extended 16% above 50-day"
+    ]
+   }
   }
  ],
  "forming": [
@@ -1205,34 +4074,29 @@
    "note": "base forming: 3.0 wks, 32% deep (needs >= 5 wks)"
   },
   {
+   "symbol": "CDNA",
+   "rs": 99,
+   "note": "base forming: 4.2 wks, 24% deep (needs >= 5 wks)"
+  },
+  {
+   "symbol": "ETON",
+   "rs": 98,
+   "note": "base forming: 2.6 wks, 16% deep (needs >= 5 wks)"
+  },
+  {
+   "symbol": "TENB",
+   "rs": 96,
+   "note": "base forming: 4.2 wks, 29% deep (needs >= 5 wks); extended 16% above 50-day"
+  },
+  {
    "symbol": "U",
-   "rs": 97,
+   "rs": 95,
    "note": "base forming: 3.0 wks, 18% deep (needs >= 5 wks); extended 19% above 50-day"
   },
   {
-   "symbol": "MAR",
-   "rs": 88,
-   "note": "base forming: 4.0 wks, 7% deep (needs >= 5 wks)"
-  },
-  {
-   "symbol": "ABNB",
-   "rs": 87,
-   "note": "base forming: 3.0 wks, 16% deep (needs >= 5 wks)"
-  },
-  {
-   "symbol": "LLY",
-   "rs": 86,
-   "note": "base forming: 2.0 wks, 9% deep (needs >= 5 wks)"
-  },
-  {
-   "symbol": "V",
-   "rs": 85,
-   "note": "base forming: 3.4 wks, 9% deep (needs >= 5 wks)"
-  },
-  {
-   "symbol": "TRV",
-   "rs": 85,
-   "note": "base forming: 3.4 wks, 8% deep (needs >= 5 wks)"
+   "symbol": "FROG",
+   "rs": 95,
+   "note": "base forming: 1.4 wks, 22% deep (needs >= 5 wks)"
   }
  ],
  "short_radar": [
@@ -1266,7 +4130,7 @@
    },
    "rs_rating": 23,
    "ud_grade": "?",
-   "group_rank": "Special Industry Machinery, NEC #52/55",
+   "group_rank": "Special Industry Machinery, NEC #54/57",
    "tech": null,
    "short": {
     "symbol": "ASML",
@@ -1300,7 +4164,10 @@
     "annual_eps": [],
     "annual_growth": [],
     "roe_pct": null,
-    "error": "no quarterly EPS in XBRL (foreign filer?)"
+    "error": "no quarterly EPS in XBRL (foreign filer?)",
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": [
     "best entry: a weak rally back into the 21-day/50-day line that fails"
@@ -1334,7 +4201,7 @@
     "risk_pct_of_capital": 0.48,
     "shares": 35
    },
-   "rs_rating": 40,
+   "rs_rating": 39,
    "ud_grade": "?",
    "group_rank": "Radio & Tv Broadcasting & Communications Equipment (unranked)",
    "tech": null,
@@ -1425,7 +4292,10 @@
      153.49301397205588
     ],
     "roe_pct": 192.19800366673456,
-    "error": null
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": [
     "broke 50-day on 1.4x+ volume 2026-11-30",
@@ -1460,9 +4330,9 @@
     "risk_pct_of_capital": 0.48,
     "shares": 12
    },
-   "rs_rating": 94,
+   "rs_rating": 92,
    "ud_grade": "?",
-   "group_rank": "Semiconductors & Related Devices #33/55",
+   "group_rank": "Semiconductors & Related Devices #35/57",
    "tech": null,
    "short": {
     "symbol": "AMD",
@@ -1551,7 +4421,10 @@
      165.0
     ],
     "roe_pct": 11.140680518796882,
-    "error": null
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": [
     "broke 50-day on 1.4x+ volume 2026-11-13",
@@ -1588,7 +4461,7 @@
    },
    "rs_rating": 18,
    "ud_grade": "?",
-   "group_rank": "Services-Prepackaged Software #20/55",
+   "group_rank": "Services-Prepackaged Software #18/57",
    "tech": null,
    "short": {
     "symbol": "NTNX",
@@ -1676,7 +4549,10 @@
      695.3846153846154
     ],
     "roe_pct": 46.2204821879771,
-    "error": null
+    "error": null,
+    "adj_q_labels": [],
+    "adj_q_eps_yoy": [],
+    "adj_annual_growth": []
    },
    "notes": [
     "best entry: a weak rally back into the 21-day/50-day line that fails"
@@ -1686,7 +4562,7 @@
  "stance": "New uptrend (fresh follow-through) - start with 1-2 pilot buys in the best setups only; add exposure in steps (20% -> 40% -> 60%+) only as pilots work and the FTD holds.",
  "premarket": {},
  "positions": [],
- "universe_size": 281,
- "scanned": 277,
+ "universe_size": 299,
+ "scanned": 295,
  "portfolio": 100000.0
 }

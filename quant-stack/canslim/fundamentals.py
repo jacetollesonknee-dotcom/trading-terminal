@@ -49,9 +49,19 @@ class Fundamentals:
     annual_growth: list[float | None] = field(default_factory=list)
     roe_pct: float | None = None
     error: str | None = None
+    # Adjusted ("street") EPS, IBD's basis, when an Alpha Vantage key is configured.
+    adj_q_labels: list[str] = field(default_factory=list)
+    adj_q_eps_yoy: list[float | None] = field(default_factory=list)
+    adj_annual_growth: list[float | None] = field(default_factory=list)
+
+    @property
+    def eps_basis(self) -> str:
+        return "adjusted" if self.adj_q_eps_yoy else "GAAP"
 
     @property
     def latest_eps_yoy(self) -> float | None:
+        if self.adj_q_eps_yoy:
+            return self.adj_q_eps_yoy[-1]
         return self.q_eps_yoy[-1] if self.q_eps_yoy else None
 
     @property
@@ -60,12 +70,13 @@ class Fundamentals:
 
     @property
     def accelerating(self) -> bool:
-        g = [x for x in self.q_eps_yoy[-3:] if x is not None]
+        g = [x for x in (self.adj_q_eps_yoy or self.q_eps_yoy)[-3:] if x is not None]
         return len(g) == 3 and g[0] < g[1] < g[2]
 
     @property
     def three_year_growth(self) -> list[float | None]:
-        return self.annual_growth[-3:]
+        g = self.adj_annual_growth if len(self.adj_annual_growth) >= 3 else self.annual_growth
+        return g[-3:]
 
 
 def _growth(cur: float | None, prev: float | None) -> float | None:
@@ -215,3 +226,55 @@ def _roe(gaap: dict[str, Any]) -> float | None:
     if ttm is None or equity <= 0:
         return None
     return ttm / equity * 100
+
+
+class AlphaVantageEPS:
+    """Adjusted EPS from Alpha Vantage's EARNINGS endpoint (key in ALPHAVANTAGE_API_KEY).
+
+    The free tier allows 25 calls/day, so results are cached for 7 days and each
+    run spends at most ``budget`` calls. Caveat: Alpha Vantage does not always
+    restate pre-split quarters, so a YoY figure across a split can be wrong;
+    a GAAP/adjusted sign conflict is flagged in the report.
+    """
+
+    URL = "https://www.alphavantage.co/query"
+
+    def __init__(self, cache_dir: Path, key: str | None, budget: int = 10) -> None:
+        self.cache, self.key, self.budget = cache_dir, key, budget
+
+    def enrich(self, f: Fundamentals) -> None:
+        if not self.key:
+            return
+        cf = self.cache / f"av_{f.symbol}.json"
+        data: Any = None
+        if cf.exists() and time.time() - cf.stat().st_mtime < 7 * 86400:
+            data = json.loads(cf.read_text())
+        elif self.budget > 0:
+            self.budget -= 1
+            time.sleep(1.1)
+            try:
+                r = httpx.get(self.URL, params={"function": "EARNINGS", "symbol": f.symbol, "apikey": self.key}, timeout=30)
+                data = r.json()
+            except Exception:
+                return
+            if "quarterlyEarnings" not in data:
+                return  # rate-limited or unknown symbol; don't cache
+            cf.write_text(json.dumps(data))
+        if not data or "quarterlyEarnings" not in data:
+            return
+        q = [(x["fiscalDateEnding"], _f(x.get("reportedEPS"))) for x in data["quarterlyEarnings"]][:12]
+        q = q[::-1]  # oldest first
+        f.adj_q_labels = [d[:7] for d, _ in q[4:]]
+        f.adj_q_eps_yoy = [_growth(q[i][1], q[i - 4][1]) for i in range(4, len(q))]
+        ann = data.get("annualEarnings", [])
+        if len(ann) > 1 and ann[0]["fiscalDateEnding"][5:7] != ann[1]["fiscalDateEnding"][5:7]:
+            ann = ann[1:]  # first row is the in-progress fiscal year
+        a = [_f(x.get("reportedEPS")) for x in ann][:5][::-1]
+        f.adj_annual_growth = [None] + [_growth(a[i], a[i - 1]) for i in range(1, len(a))]
+
+
+def _f(x: Any) -> float | None:
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None

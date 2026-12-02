@@ -30,6 +30,37 @@ Longs are listed only in a Confirmed Uptrend. Shorts are listed only in a
 Confirmed Downtrend. Otherwise the report recommends cash and lists a
 "ready list" and a "short radar" to monitor.
 
+## Rules checked against the sources
+
+**From *How to Make Money in Stocks* (O'Neil):**
+
+| Rule | Book | Engine |
+|---|---|---|
+| C | Current-quarter EPS ≥ 25% (prefer 40%+, accelerating) and sales growth | ≥ 25%, plus sales ≥ 20% or accelerating; **hard gate** |
+| A | 3 years of ≥ 25% annual EPS growth, ROE ≥ 17% | All 3 years ≥ 25%; **hard gate**; ROE flagged |
+| L | RS ≥ 80, leader in a leading group | RS proxy ≥ 80 and a rising RS line; **hard gate** |
+| Cup with handle | 7–65 weeks, 12–33% deep (up to ~50% in bear markets); handle ≥ 1–2 weeks, in the upper half, drifting down, volume drying up | 7+ weeks, ≤ 35% deep; handle 1–8 weeks, ≤ 15% deep, upper half (by closes) |
+| Flat base | ≥ 5 weeks, ≤ 10–15% | ≥ 5 weeks, ≤ 15% |
+| Double bottom | Second low undercuts the first; pivot = middle peak | Same |
+| High tight flag | 100–120% in 4–8 weeks, then 10–25% pullback over 3–5 weeks | ≥ 90% in ≤ 8 weeks, flag ≤ 25% over 2–5 weeks |
+| Buy | Within 5% of pivot, on volume ≥ 40–50% above average | Same (1.4x) |
+| Sell | 7–8% stop; take 20–25% profits unless +20% within 3 weeks (then hold 8 weeks) | Same (positions file) |
+
+**From IBD's market rules:**
+
+| Rule | IBD | Engine |
+|---|---|---|
+| Distribution day | Down ≥ 0.2% on higher volume; expires after 25 sessions or a 5% rally | Same; 5+ = Under Pressure |
+| Follow-through day | Day 4+, ≥ ~1.25% on higher volume; "in spirit" on a holiday half-session | Same; the half-day case needs ≥ 1.5% (matches IBD's 11/27/2026 call) |
+
+**From *How to Make Money Selling Stocks Short*:** short former leaders (100%+ runs) after the top, once the 50-day breaks on heavy volume; enter on failed rallies or the right shoulder; stop ~8% above; cover 20–30% lower; only in a bear market. The engine does the same.
+
+The rules are also cross-checked daily against IBD's own *Stock Market Today* show. The engine reads the "In Focus" names from the podcast feed and scores each one; the agent layer transcribes the episode.
+
+## Adjusted EPS (recommended)
+
+IBD rates earnings on adjusted EPS. Set `ALPHAVANTAGE_API_KEY` (a free key from alphavantage.co) and the engine uses adjusted EPS for C and A on up to 10 names per run, cached for 7 days. Without the key, GAAP EPS from SEC filings is used, which can fail stocks with one-time charges.
+
 ## Alerts emitted
 
 - Regime change

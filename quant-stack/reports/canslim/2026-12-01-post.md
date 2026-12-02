@@ -1,6 +1,6 @@
 # CAN SLIM Post-Market Report - data through 2026-12-01
 
-_Generated 2026-12-01T23:56Z · scanned 277/281 stocks · portfolio basis $100,000_
+_Generated 2026-12-02T00:14Z · scanned 295/299 stocks · portfolio basis $100,000_
 
 ## ⚡ Alerts / triggers
 - none (no state changes since last run)
@@ -9,11 +9,11 @@ _Generated 2026-12-01T23:56Z · scanned 277/281 stocks · portfolio basis $100,0
 
 | Index | Close | Day | Vol vs prior | 21 EMA | 50 SMA | 200 SMA | Stack | Dist. days | Off high | Rally day | Last FTD |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Nasdaq Composite | 24,800.05 | +1.31% | -30% | 24,635↓ | 25,846↓ | 25,194↑ | no | 0 | 10.1% | - | 2026-11-30 |
-| S&P 500 | 7,404.20 | +0.81% | -50% | 7,383↓ | 7,582↓ | 7,360↑ | no | 7 | 5.3% | 6 | - |
+| Nasdaq Composite | 24,800.05 | +1.31% | -30% | 24,635↓ | 25,846↓ | 25,194↑ | no | 0 | 10.1% | - | 2026-11-27 |
+| S&P 500 | 7,404.20 | +0.81% | -50% | 7,383↓ | 7,582↓ | 7,360↑ | no | 0 | 5.3% | - | 2026-11-27 |
 
-- **Nasdaq Composite** - Confirmed Uptrend · FTD 2026-11-30: +1.45%, vol +115% vs prior (modest gain (<1.7%) - lower-odds FTD; volume 1.36x 50-day avg (above avg); prior session was light/holiday-shortened; volume DOES beat the last full session)
-- **S&P 500** - Market in Correction · distribution: 11/05, 11/12, 11/16, 11/17, 11/18, 11/19, 11/25 · rally attempt day 6 off 6,882.66 low (2026-11-20); FTD needs >= +1.25% on higher volume, low must hold
+- **Nasdaq Composite** - Confirmed Uptrend · FTD 2026-11-27: +2.31%, vol -51% vs prior (closing range 88% of rally range; closed BELOW 21-day EMA; FTD 'in spirit' - holiday-shortened session, volume below prior day; strong gain (>=1.7%); volume 0.63x 50-day avg (BELOW avg); line in the sand 23,585.80 (FTD low / prior close if gap) - holding)
+- **S&P 500** - Confirmed Uptrend · FTD 2026-11-27: +1.60%, vol -47% vs prior (closing range 100% of rally range; closed BELOW 21-day EMA; FTD 'in spirit' - holiday-shortened session, volume below prior day; modest gain (<1.7%) - lower-odds FTD; volume 0.54x 50-day avg (BELOW avg); line in the sand 7,182.78 (FTD low / prior close if gap) - holding)
 
 > _Headline commentary (IBD Big Picture / Market Wrap) is added by the agent layer._
 
@@ -27,18 +27,45 @@ _Generated 2026-12-01T23:56Z · scanned 277/281 stocks · portfolio basis $100,0
 
 | Symbol | RS | Status | Score | Why |
 |---|---|---|---|---|
-| BRZE | 97 | SETTING_UP | 6/10 | fails C (current-quarter EPS) |
-| CSX | 80 | SETTING_UP | 5/10 | fails C (current-quarter EPS) |
-| ANET | 86 | IN_BASE | 4/10 | only 4 strong alignments |
-| UNP | 70 | SETTING_UP | 4/10 | fails C (current-quarter EPS) |
-| PANW | 97 | IN_BASE | 3/10 | fails C (current-quarter EPS) |
-| TXN | 89 | IN_BASE | 3/10 | only 3 strong alignments |
-| DAL | 75 | SETTING_UP | 3/10 | fails C (current-quarter EPS) |
-| ICE | 72 | SETTING_UP | 3/10 | fails C (current-quarter EPS) |
+| BRZE | 96 | SETTING_UP | 6/10 | fails C (current-quarter EPS, GAAP) |
+| FIGS | 96 | SETTING_UP | 6/10 | fails A (3-yr annual EPS growth, GAAP) |
+| MAR | 85 | BACK_IN_BUY_ZONE | 6/10 | fails C (current-quarter EPS, GAAP) |
+| NUE | 85 | BACK_IN_BUY_ZONE | 5/10 | fails A (3-yr annual EPS growth, GAAP) |
+| VCTR | 93 | BACK_IN_BUY_ZONE | 4/10 | fails C (current-quarter EPS, GAAP) |
+| CHYM | 91 | SETTING_UP | 4/10 | fails C (current-quarter EPS, GAAP) |
+| ANET | 83 | IN_BASE | 4/10 | fails A (3-yr annual EPS growth, GAAP) |
+| CSX | 77 | SETTING_UP | 4/10 | fails C (current-quarter EPS, GAAP) |
+| PG | 73 | BACK_IN_BUY_ZONE | 4/10 | fails C (current-quarter EPS, GAAP) |
+| PANW | 95 | IN_BASE | 3/10 | fails C (current-quarter EPS, GAAP) |
+| TXN | 87 | IN_BASE | 3/10 | fails A (3-yr annual EPS growth, GAAP) |
+| VIK | 84 | SETTING_UP | 3/10 | only 3 strong alignments |
+| DAL | 73 | SETTING_UP | 3/10 | fails C (current-quarter EPS, GAAP) |
+| ICE | 70 | SETTING_UP | 3/10 | fails C (current-quarter EPS, GAAP) |
 
 </details>
 
-**Leaders building new bases (too young to buy - revisit):** MRNA (RS 99, 3.0 wks, 32% deep (needs >= 5 wks)); U (RS 97, 3.0 wks, 18% deep (needs >= 5 wks); extended 19% above 50-day); MAR (RS 88, 4.0 wks, 7% deep (needs >= 5 wks)); ABNB (RS 87, 3.0 wks, 16% deep (needs >= 5 wks)); LLY (RS 86, 2.0 wks, 9% deep (needs >= 5 wks)); V (RS 85, 3.4 wks, 9% deep (needs >= 5 wks)); TRV (RS 85, 3.4 wks, 8% deep (needs >= 5 wks))
+**Leaders building new bases (too young to buy - revisit):** MRNA (RS 99, 3.0 wks, 32% deep (needs >= 5 wks)); CDNA (RS 99, 4.2 wks, 24% deep (needs >= 5 wks)); ETON (RS 98, 2.6 wks, 16% deep (needs >= 5 wks)); TENB (RS 96, 4.2 wks, 29% deep (needs >= 5 wks); extended 16% above 50-day); U (RS 95, 3.0 wks, 18% deep (needs >= 5 wks); extended 19% above 50-day); FROG (RS 95, 1.4 wks, 22% deep (needs >= 5 wks))
+
+### IBD cross-check - stocks featured on IBD's *Stock Market Today* (last 5 shows) vs. the strict rules
+| Ticker | IBD show | Status | Pivot | Score | Strict-rule verdict |
+|---|---|---|---|---|---|
+| VIK | 12/01 | `SETTING_UP` | 101.70 | 3/10 | only 3 strong alignments (fails: S, Base, MAs) |
+| ELF | 12/01 | `NO_BASE` | - | 4/10 | fails A (3-yr annual EPS growth, GAAP) (fails: A, N, S, Base, BreakoutVol) |
+| APH | 12/01 | `IN_BASE` | 90.03 | 2/10 | fails A (3-yr annual EPS growth, GAAP) (fails: A, S, L, Base, MAs) |
+| PANW | 11/30 | `IN_BASE` | 432.43 | 3/10 | fails C (current-quarter EPS, GAAP) (fails: C, A, S, Base, MAs) |
+| HAS | 11/30 | `BASE_FORMING` | - | 1/10 | fails C (current-quarter EPS, GAAP) (fails: C, A, N, L, Base, BreakoutVol, MAs) |
+| VCTR | 11/30 | `BACK_IN_BUY_ZONE` | 123.65 | 4/10 | fails C (current-quarter EPS, GAAP) (fails: C, A, S, Base, Group) |
+| FIGS | 11/27 | `SETTING_UP` | 23.86 | 6/10 | fails A (3-yr annual EPS growth, GAAP) (fails: A, Group) |
+| CROX | 11/27 | `AT_HIGHS_NO_BASE` | - | 3/10 | fails C (current-quarter EPS, GAAP) (fails: C, A, N, Base, BreakoutVol, Group) |
+| NTSK | 11/27 | `AT_HIGHS_NO_BASE` | - | 4/10 | fails C (current-quarter EPS, GAAP) (fails: C, A, N, Base, BreakoutVol) |
+| CHYM | 11/25 | `SETTING_UP` | 35.65 | 4/10 | fails C (current-quarter EPS, GAAP) (fails: C, A, Base, Group) |
+| CDNA | 11/25 | `BASE_FORMING` | - | 4/10 | fails A (3-yr annual EPS growth, GAAP) (fails: A, N, L, Base, BreakoutVol) |
+| FROG | 11/25 | `BASE_FORMING` | - | 3/10 | fails C (current-quarter EPS, GAAP) (fails: C, A, N, S, Base, BreakoutVol) |
+| TGT | 11/24 | `AT_HIGHS_NO_BASE` | - | 3/10 | fails C (current-quarter EPS, GAAP) (fails: C, A, N, S, Base, BreakoutVol) |
+| ETON | 11/24 | `BASE_FORMING` | - | 3/10 | fails C (current-quarter EPS, GAAP) (fails: C, A, N, S, Base, BreakoutVol) |
+| TENB | 11/24 | `BASE_FORMING` | - | 3/10 | fails C (current-quarter EPS, GAAP) (fails: C, A, N, L, Base, BreakoutVol) |
+
+<sub>IBD often takes earlier/discretionary entries (trendline breaks, 'in spirit' signals) that the strict O'Neil rules here do not; disagreement is information, not an error.</sub>
 
 ## 3. Short Ideas
 **Not allowed** - market is *Confirmed Uptrend*. Shorts only in a Confirmed Downtrend.

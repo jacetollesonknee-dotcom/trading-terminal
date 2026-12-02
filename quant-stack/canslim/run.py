@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 import sys
 from dataclasses import asdict, is_dataclass
@@ -16,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from canslim.data import fetch_extended_quote, fetch_many
-from canslim.fundamentals import EdgarClient, Fundamentals
+from canslim.fundamentals import AlphaVantageEPS, EdgarClient, Fundamentals
 from canslim.indicators import ibd_style_rs_raw, percentile_ranks, ud_grade, up_down_volume_ratio
 from canslim.market import LONG_OK, SHORT_OK, IndexStatus, Regime, analyze_index, combine
 from canslim.report import render_markdown
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "reports" / "canslim"
 CACHE = ROOT / "data" / "canslim" / "cache"
 INDEXES = {"^IXIC": "Nasdaq Composite", "^GSPC": "S&P 500"}
-LONG_STATUSES = {"BREAKOUT", "IN_BUY_ZONE", "SETTING_UP", "ABOVE_PIVOT_NO_TRIGGER", "IN_BASE"}
+LONG_STATUSES = {"BREAKOUT", "IN_BUY_ZONE", "BACK_IN_BUY_ZONE", "SETTING_UP", "ABOVE_PIVOT_NO_TRIGGER", "IN_BASE"}
 
 
 def load_universe(path: Path) -> list[str]:
@@ -73,10 +74,36 @@ def stance(regime: Regime, idx: list[IndexStatus], n_long: int, n_short: int) ->
     return "Mostly cash - wait for a follow-through day."
 
 
+def ibd_focus(edgar: EdgarClient, n: int = 5) -> list[dict[str, Any]]:
+    """Stocks IBD featured in its last ``n`` daily shows (empty list on failure)."""
+    from canslim.ibd_feed import fetch_episodes  # noqa: PLC0415
+
+    try:
+        edgar.cik("AAPL")  # loads + caches the SEC ticker list
+        raw = edgar._cached_json(
+            "company_tickers", "https://www.sec.gov/files/company_tickers.json", 7 * 86400,
+        )
+        titles: dict[str, str] = {}
+        for v in raw.values():
+            titles.setdefault(v["title"], v["ticker"].upper())
+        eps = fetch_episodes(n, titles)
+    except Exception as e:
+        print(f"[warn] IBD feed unavailable: {e}", file=sys.stderr)
+        return []
+    return [
+        {"ticker": tic, "name": name, "date": ep.day, "episode": ep.title}
+        for ep in eps for name, tic in ep.tickers.items()
+    ]
+
+
 def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
-        max_fund: int = 60) -> dict[str, Any]:
+        max_fund: int = 60, use_ibd: bool = True) -> dict[str, Any]:
     started = datetime.now(UTC)
     universe = load_universe(universe_file)
+    edgar = EdgarClient(CACHE)
+    ibd = ibd_focus(edgar) if use_ibd else []
+    ibd_tickers = list(dict.fromkeys(x["ticker"] for x in ibd))
+    universe = list(dict.fromkeys(universe + ibd_tickers))
     idx_bars = fetch_many(list(INDEXES))
     missing = [s for s in INDEXES if s not in idx_bars]
     if missing:
@@ -99,7 +126,6 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
             print(f"[warn] {s}: technicals failed: {e}", file=sys.stderr)
     ud = {s: up_down_volume_ratio(b.close, b.volume) for s, b in bars.items()}
 
-    edgar = EdgarClient(CACHE)
     try:
         # group (industry) proxy from SEC SIC codes: median RS of members
         groups: dict[str, list[int]] = {}
@@ -136,13 +162,18 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
                 ss = None
             if ss is not None:
                 shorts_raw[s] = ss
-        need_f = (long_c + sorted(shorts_raw, key=lambda s: rs[s]))[:max_fund]
+        ibd_in = [t for t in ibd_tickers if t in techs]
+        need_f = list(dict.fromkeys(ibd_in + long_c + sorted(shorts_raw, key=lambda s: rs[s])))[: max_fund + len(ibd_in)]
         funds: dict[str, Fundamentals] = {}
+        av = AlphaVantageEPS(CACHE, os.environ.get("ALPHAVANTAGE_API_KEY"), budget=10)
         for s in need_f:
             try:
                 funds[s] = edgar.fundamentals(s)
             except Exception as e:
                 funds[s] = Fundamentals(s, error=str(e))
+            av.enrich(funds[s])
+            if funds[s].error and funds[s].adj_q_eps_yoy:
+                funds[s].error = None  # foreign filer rescued by adjusted EPS
     finally:
         edgar.close()
 
@@ -151,6 +182,18 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
         gs, _, gl = group_info(s)
         longs.append(score_long(techs[s], funds.get(s), rs[s], ud[s], ud_grade(ud[s]), gs, gl, portfolio))
     longs.sort(key=lambda x: (not x.actionable, -x.score, -x.rs_rating))
+    by_sym = {x.symbol: x for x in longs}
+    ibd_check = []
+    for item in ibd:
+        tic = item["ticker"]
+        if tic not in techs:
+            ibd_check.append({**item, "verdict": "no price data", "scored": None})
+            continue
+        sc = by_sym.get(tic)
+        if sc is None:
+            gs, _, gl = group_info(tic)
+            sc = score_long(techs[tic], funds.get(tic), rs[tic], ud[tic], ud_grade(ud[tic]), gs, gl, portfolio)
+        ibd_check.append({**item, "scored": sc})
     shorts: list[Scored] = []
     for s, ss in shorts_raw.items():
         _, gw, gl = group_info(s)
@@ -234,7 +277,7 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
         "generated_at": started.isoformat(), "session": session, "asof": asof,
         "regime": regime, "long_allowed": long_ok, "short_allowed": short_ok,
         "indexes": idx, "alerts": alerts, "buyable": buyable, "watchlist": watch,
-        "shorts": short_ideas, "rejected": rejected,
+        "shorts": short_ideas, "rejected": rejected, "ibd_check": ibd_check,
         "forming": [{"symbol": t.symbol, "rs": rs[t.symbol], "note": "; ".join(t.notes)} for t in forming[:15]],
         "short_radar": shorts if not short_ok else [],
         "stance": stance(regime, idx, len(buyable), len(short_ideas)),
@@ -264,7 +307,19 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--out", type=Path, default=DEFAULT_OUT)
     r.add_argument("--portfolio", type=float, default=100_000.0, help="account value for share counts")
     r.add_argument("--max-fundamentals", type=int, default=60)
+    r.add_argument("--no-ibd", action="store_true", help="skip the IBD daily-show cross-check")
+    t = sub.add_parser("ibd", help="list recent IBD shows; optionally transcribe them")
+    t.add_argument("--episodes", type=int, default=1)
+    t.add_argument("--transcribe", action="store_true", help="needs faster-whisper + ffmpeg")
     a = ap.parse_args(argv)
-    res = run(a.session, a.universe, a.out, a.portfolio, a.max_fundamentals)
+    if a.cmd == "ibd":
+        from canslim.ibd_feed import fetch_episodes, transcribe  # noqa: PLC0415
+
+        for ep in fetch_episodes(a.episodes):
+            print(f"{ep.day}  {ep.title}")
+            if a.transcribe:
+                print("   transcript:", transcribe(ep, ROOT / "data" / "canslim" / "ibd"))
+        return 0
+    res = run(a.session, a.universe, a.out, a.portfolio, a.max_fundamentals, use_ibd=not a.no_ibd)
     print(Path(res["markdown_path"]).read_text())
     return 0
