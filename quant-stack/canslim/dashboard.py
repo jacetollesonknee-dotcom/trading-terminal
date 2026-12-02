@@ -1,0 +1,121 @@
+"""Flatten a run into the JSON file the CAN SLIM dashboard artifact reads.
+
+One file, one key per dataset; every value is a list of flat records so the
+dashboard can show, mark and download each table.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from canslim.scoring import Scored
+
+
+def _r(x: float | None, d: int = 2) -> float | None:
+    if x is None or x != x:
+        return None
+    return round(float(x), d)
+
+
+def _idea(s: Scored, lst: str) -> dict[str, Any]:
+    t, f, z = s.tech, s.fund, s.sizing
+    b = t.base if t else None
+    eps_q = f.latest_eps_yoy if f else None
+    return {
+        "symbol": s.symbol, "list": lst, "name": (f.name if f and f.name else ""),
+        "status": t.status if t else "", "close": _r(t.close) if t else None,
+        "pivot": b.pivot if b else None,
+        "buy_zone_top": _r(b.pivot * 1.05) if b else None,
+        "pct_from_pivot": _r((t.close / b.pivot - 1) * 100, 1) if (t and b) else None,
+        "volume_needed": int(1.4 * t.avg_vol50) if t else None,
+        "stop": z.stop if z else None, "size_tier": z.tier if z else "", "size_pct": z.size_pct if z else None,
+        "shares": z.shares if z else None, "score": s.score, "rs": s.rs_rating, "ud_grade": s.ud_grade,
+        "group": s.group_rank, "base": f"{b.kind} {b.weeks:.0f}w {b.depth_pct:.0f}%" if b else "",
+        "stage": t.base_stage if t else None, "eps_q_yoy": _r(eps_q, 0),
+        "eps_basis": f.eps_basis if f else "", "next_earnings": (f.next_earnings_est or "") if f else "",
+        "factors": " ".join(f"{k}{'✓' if v else ('✗' if v is False else '?')}" for k, v in s.factors.items()),
+        "reason": s.reason, "notes": "; ".join(s.notes[:4]),
+    }
+
+
+def build(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    regime = r["regime"].value
+    idx = r["indexes"]
+    out: dict[str, list[dict[str, Any]]] = {}
+    out["summary"] = [{
+        "asof": str(r["asof"]), "session": r["session"], "generated_at": r["generated_at"][:16] + "Z",
+        "regime": regime, "long_allowed": r["long_allowed"], "short_allowed": r["short_allowed"],
+        "stance": r["stance"], "n_buy": len(r["buyable"]), "n_watch": len(r["watchlist"]),
+        "n_short": len(r["shorts"]), "scanned": r["scanned"], "rank_universe": r.get("rank_universe"),
+    }]
+    out["alerts"] = [{"n": i + 1, "alert": a} for i, a in enumerate(r["alerts"])]
+    out["market"] = [{
+        "index": s.name, "close": _r(s.close), "change_pct": _r(s.change_pct), "vol_vs_prior_pct": _r(s.volume_vs_prior_pct, 0),
+        "ema21": _r(s.ema21), "sma50": _r(s.sma50), "sma200": _r(s.sma200),
+        "above_21": s.close > s.ema21, "above_50": s.close > s.sma50, "above_200": s.close > s.sma200,
+        "state": s.state.value, "distribution_days": s.dd_count, "off_high_pct": _r(s.drawdown_pct, 1),
+        "rally_day": s.rally_day, "ftd_date": str(s.ftd_date) if s.ftd_date else "",
+        "ftd_gain_pct": _r(s.ftd_gain_pct), "ftd_notes": "; ".join(s.ftd_quality_notes),
+        "power_trend": s.power_trend,
+    } for s in idx]
+    mac = r.get("macro")
+    out["macro"] = [{"series": x.label, "id": x.id, "value": _r(x.value), "asof": x.asof,
+                     "chg_20d": _r(x.chg_20d)} for x in (mac.series if mac else [])]
+    out["events"] = [{"next_fomc": str(mac.next_fomc) if mac and mac.next_fomc else "",
+                      "fomc_in_days": mac.fomc_in_days if mac else None,
+                      "flags": "; ".join(mac.flags) if mac else "",
+                      "auctions": ", ".join(f"{a['date']} {a['security']}" for a in (mac.auctions if mac else []))}]
+    ideas = [_idea(s, "buy") for s in r["buyable"]] + [_idea(s, "watch") for s in r["watchlist"][:15]]
+    ideas += [_idea(s, "screened") for s in r.get("rejected", [])[:15]]
+    out["ideas"] = ideas
+    out["ibd"] = []
+    for x in r.get("ibd_check", []):
+        sc = x.get("scored")
+        row = {"symbol": x["ticker"], "show_date": str(x["date"]), "episode": x["episode"]}
+        if sc is not None:
+            row |= {k: v for k, v in _idea(sc, "ibd").items() if k in (
+                "status", "pivot", "score", "rs", "factors", "reason", "close", "pct_from_pivot")}
+            row["strict_verdict"] = "BUYABLE" if (sc.actionable and r["long_allowed"]) else sc.reason
+        out["ibd"].append(row)
+    out["groups"] = [dict(g) for g in r.get("groups", [])[:15]]
+    out["shorts"] = [{
+        "symbol": s.symbol, "pattern": s.short.pattern if s.short else "", "score": s.score, "rs": s.rs_rating,
+        "close": _r(s.short.close) if s.short else None, "off_peak_pct": _r(s.short.off_peak_pct, 0) if s.short else None,
+        "entry_low": s.short.entry_low if s.short else None, "entry_high": s.short.entry_high if s.short else None,
+        "stop": s.short.stop if s.short else None, "allowed": r["short_allowed"],
+    } for s in (r["shorts"] or [x for x in r.get("short_radar", []) if x.score >= 5][:10])]
+    bt = r.get("backtest") or {}
+    sm = bt.get("summary") or {}
+    rows = []
+    for name, v in [("All volume breakouts", sm.get("all")), ("With M & L rules", sm.get("rules (uptrend & RS>=80)"))]:
+        if v and v.get("n"):
+            rows.append({"slice": name, "kind": "rule", **v})
+    for k, v in (sm.get("base") or {}).items():
+        if v.get("n"):
+            rows.append({"slice": k, "kind": "base", **v})
+    for k, v in (sm.get("rs") or {}).items():
+        if v.get("n"):
+            rows.append({"slice": k, "kind": "rs", **v})
+    out["backtest"] = rows
+    out["backtest_meta"] = [{**(bt.get("params") or {}), "caveats": "; ".join(bt.get("caveats") or [])}] if bt else []
+    return out
+
+
+def write(r: dict[str, Any], out_dir: Path) -> Path:
+    data = build(r)
+    hist_f = out_dir / "history.json"
+    hist = json.loads(hist_f.read_text()) if hist_f.exists() else []
+    s = data["summary"][0]
+    key = (s["asof"], s["session"])
+    hist = [h for h in hist if (h["asof"], h["session"]) != key]
+    hist.append({"asof": s["asof"], "session": s["session"], "regime": s["regime"],
+                 "n_buy": s["n_buy"], "n_watch": s["n_watch"],
+                 "nasdaq": data["market"][0]["close"] if data["market"] else None})
+    hist = sorted(hist, key=lambda h: (h["asof"], h["session"]))[-400:]
+    hist_f.write_text(json.dumps(hist, indent=0))
+    data["history"] = hist
+    f = out_dir / "dashboard.json"
+    f.write_text(json.dumps(data, default=str, separators=(",", ":")))
+    return f

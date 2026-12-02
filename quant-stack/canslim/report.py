@@ -51,6 +51,10 @@ def _long_block(i: int, s: Scored, live: bool) -> list[str]:
         f"{t.ext_from_50_pct:.1f}% vs 50-day | RS line {'NEW HIGH' if t.rs_line_new_high else ('rising' if t.rs_line_rising else 'lagging')}"
         f"{' (leading price)' if t.rs_line_leading else ''}"
     )
+    L.append(f"- **Weekly:** base stage {t.base_stage or '?'}"
+             f"{' · tight weekly closes' if t.tight_weekly_closes else ''} · "
+             f"{'above' if t.above_10wk else 'BELOW'} 10-week line"
+             f"{' · weekly base: ' + t.weekly_base if t.weekly_base else ''}")
     L.append(f"- **Status:** `{t.status}` | Alignment **{s.score}/10**: {_factors(s)}")
     if z and b:
         zone_hi = b.pivot * 1.05
@@ -110,6 +114,25 @@ def render_markdown(r: dict[str, Any]) -> str:
         fut = [f"{k} {v.change_pct:+.2f}%" for k, v in pm.items() if k != "gaps"]
         if fut:
             L.append(f"- **Futures (pre-market):** {', '.join(fut)}")
+    mac = r.get("macro")
+    if mac is not None:
+        L += ["", "### Macro & event risk (FRED · Federal Reserve · Treasury)", "",
+              "| Series | Latest | 20-session change |", "|---|---|---|"]
+        for x in mac.series:
+            unit = "" if x.id == "VIXCLS" else "%"
+            chg = "n/a" if x.chg_20d is None else (f"{x.chg_20d:+.2f}" if x.id == "VIXCLS" else f"{x.chg_20d * 100:+.0f} bp")
+            L.append(f"| {x.label} | {x.value:.2f}{unit} ({x.asof}) | {chg} |")
+        if mac.next_fomc:
+            L.append(f"\n- **Next FOMC decision:** {mac.next_fomc} ({mac.fomc_in_days} days)")
+        if mac.auctions:
+            L.append("- **Coupon auctions:** " + ", ".join(f"{a['date']} {a['security']}" for a in mac.auctions))
+        L.append("- **Flags:** " + ("; ".join(mac.flags) if mac.flags else "none"))
+        if mac.errors:
+            L.append("- _data gaps: " + "; ".join(mac.errors) + "_")
+    if r.get("groups"):
+        L += ["", f"### Leading industry groups (SEC SIC, ranked by median RS; top 10 of {r.get('n_groups', '?')})",
+              "", "| # | Group | Median RS | Members |", "|---|---|---|---|"]
+        L += [f"| {g['rank']} | {g['group']} | {g['median_rs']} | {g['members']} |" for g in r["groups"][:10]]
     L += ["", "> _Headline commentary (IBD Big Picture / Market Wrap) is added by the agent layer._", ""]
 
     L.append("## 2. Long Ideas")
@@ -180,6 +203,17 @@ def render_markdown(r: dict[str, Any]) -> str:
         L += ["", "## Open positions (sell rules)", "| Symbol | Entry | Close | P&L | Action |", "|---|---|---|---|---|"]
         L += [f"| {p['symbol']} | {p['entry']:,.2f} | {p['close']:,.2f} | {p['gain_pct']:+.1f}% | {p['action']} |" for p in r["positions"]]
 
+    bt = r.get("backtest")
+    if bt and bt.get("summary"):
+        sm, pr = bt["summary"], bt["params"]
+        L += ["", f"### Rule backtest ({pr['from']} → {pr['to']}, {pr['stocks']} liquid stocks; -7% stop / +20% target / 60-day max)",
+              "", "| Slice | Trades | Win % | Avg trade | Hit +20% | Stopped | Profit factor |", "|---|---|---|---|---|---|---|"]
+        rows = [("All volume breakouts", sm["all"]), ("**+ M & L rules (uptrend, RS≥80)**", sm["rules (uptrend & RS>=80)"])]
+        rows += [(f"base: {k}", v) for k, v in sm.get("base", {}).items()]
+        for name, v in rows:
+            if v.get("n"):
+                L.append(f"| {name} | {v['n']} | {v['win_rate']}% | {v['avg_ret']:+.2f}% | {v['hit_target']}% | {v['stopped']}% | {v['profit_factor']} |")
+        L.append(f"<sub>Caveats: {'; '.join(bt.get('caveats', []))}.</sub>")
     L += ["", f"## 4. Overall Portfolio Stance: **{r['stance']}**", "",
           "---",
           "<sub>Method: O'Neil CAN SLIM rules encoded deterministically. **Proxies, not IBD ratings:** RS = percentile of "

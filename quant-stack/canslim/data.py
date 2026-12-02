@@ -28,14 +28,24 @@ def fetch_bars(client: YahooClient, symbol: str, period: str = "2y") -> Bars | N
     return Bars.from_rows(symbol, list(dedup.values()))  # type: ignore[arg-type]
 
 
-def fetch_many(symbols: list[str], period: str = "2y", pause_s: float = 0.15) -> dict[str, Bars]:
+def fetch_many(
+    symbols: list[str], period: str = "2y", pause_s: float = 0.0, workers: int = 8,
+) -> dict[str, Bars]:
+    """Fetch daily bars concurrently (Yahoo tolerates ~8 parallel requests)."""
+    from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+
     out: dict[str, Bars] = {}
     with YahooClient(timeout_s=15.0) as yc:
-        for s in symbols:
-            b = fetch_bars(yc, s, period)
-            if b is not None and len(b) > 0:
-                out[s] = b
-            time.sleep(pause_s)
+
+        def one(s: str) -> tuple[str, Bars | None]:
+            if pause_s:
+                time.sleep(pause_s)
+            return s, fetch_bars(yc, s, period)
+
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            for s, b in ex.map(one, symbols):
+                if b is not None and len(b) > 0:
+                    out[s] = b
     return out
 
 

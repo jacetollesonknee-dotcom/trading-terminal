@@ -35,13 +35,30 @@ direction is authoritative unless you find a data error.
      - add a one-line "Agent check:" under the name.
    - If the agent checks change a score (for example, I verified strong), recompute the size tier with the same table and say so explicitly.
    - Never add ideas the engine did not produce. Never promote a ready-list name to a buy.
+3b. **Refresh the dashboard artifact** at https://claude.ai/artifact/AmkV3peJDVntsSxWvodWkv
+   (the CAN SLIM Daily Scanner; its numbers come only from the scan file).
+   - `Artifact` `action: "read"` on that url (required before uploading to it).
+   - Upload the new data file: `Artifact` publish with `url` = that url,
+     `file_path` = `quant-stack/reports/canslim/dashboard.json`, and `asset: true`.
+     Note the `/_blob/<id>` it returns.
+   - `ArtifactData` `action: "list"`, `collection: "datasets"`. Save `{doc_id: version}` for all 12 datasets
+     to `/tmp/versions.json`.
+   - `uv run python -m canslim dashboard-writes --blob /_blob/<id> --versions /tmp/versions.json --session <pre|post>`,
+     then pass its output as `writes` to `ArtifactData` `action: "batch"` on the same url.
+   - Once the batch commits, delete the previous upload, and only that one: `Artifact` `action: "delete"`, `path` = the old blob id
+     (the url every dataset pointed to before this run).
+   - Read `data/users/me/check` and `runs` with ArtifactData. If a query failed, say so in the final message.
+   - Do not change `files/index.html` or the dataset definitions; this run only swaps the data file.
 4. **Commit and push.**
    - `git add reports/canslim && git commit -m "CAN SLIM <session> report <date>"`
    - `git push origin claude/can-slim-analysis-35n8ul`
    - If the push is rejected, `git pull --rebase` and retry, up to 4 times.
+   On Fridays' post-market run, refresh the backtest before step 2:
+   `uv run python -m canslim backtest` (about 2 minutes; the next scan picks it up).
 5. **Final message** (this becomes the phone notification), at most 8 lines:
    - the regime;
    - the alerts;
    - the buyable ideas with buy zone, stop and size (or "none");
    - the top 3 ready-list triggers (pivot plus the volume needed);
-   - the stance.
+   - the stance;
+   - the dashboard link: https://claude.ai/artifact/AmkV3peJDVntsSxWvodWkv

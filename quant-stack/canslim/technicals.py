@@ -49,39 +49,47 @@ class Base:
     notes: list[str] = field(default_factory=list)
 
 
-def find_base(b: Bars, e: int | None = None) -> Base | None:
-    """Detect the current base using bars[0..e] inclusive (default: all)."""
+def find_base(b: Bars, e: int | None = None, bpw: int = 5) -> Base | None:
+    """Detect the current base using bars[0..e] inclusive (default: all).
+
+    ``bpw`` = bars per week: 5 for daily bars, 1 for weekly bars. All rule
+    lengths are expressed in weeks, as in O'Neil's book.
+    """
+
+    def wk(weeks: float) -> int:
+        return max(1, round(weeks * bpw))
+
     h, lo, c, v = b.high, b.low, b.close, b.volume
     if e is None:
         e = len(c) - 1
-    if e < 60:
+    if e < wk(12):
         return None
-    v50 = sma(v[: e + 1], 50)
-    avg50 = float(v50[e]) if np.isfinite(v50[e]) else float(np.mean(v[max(0, e - 49) : e + 1]))
-    dry = bool(np.mean(v[e - 9 : e + 1]) < 0.85 * avg50)
+    v50 = sma(v[: e + 1], wk(10))
+    avg50 = float(v50[e]) if np.isfinite(v50[e]) else float(np.mean(v[max(0, e - wk(10) + 1) : e + 1]))
+    dry = bool(np.mean(v[e - wk(2) + 1 : e + 1]) < 0.85 * avg50)
 
     # ── High tight flag (checked first) ────────────────────────────────────
-    w0 = max(0, e - 65)
+    w0 = max(0, e - wk(13))
     top = int(np.argmax(h[w0 : e + 1])) + w0
-    if 10 <= e - top <= 25 and top >= 40:
-        pole_low = float(np.min(lo[top - 40 : top]))
+    if wk(2) <= e - top <= wk(5) and top >= wk(8):
+        pole_low = float(np.min(lo[top - wk(8) : top]))
         flag_low = float(np.min(lo[top : e + 1]))
         gain = h[top] / pole_low - 1
         fdepth = 1 - flag_low / h[top]
         if gain >= 0.90 and fdepth <= 0.25:
             return Base(
-                "high-tight-flag", b.dates[top], (e - top) / 5, fdepth * 100,
+                "high-tight-flag", b.dates[top], (e - top) / bpw, fdepth * 100,
                 round(float(h[top]) + PIVOT_TICK, 2), float(h[top]), flag_low, None, dry,
                 gain * 100, [f"pole +{gain * 100:.0f}% in <=8 wks"],
             )
 
-    w0 = max(0, e - MAX_LOOKBACK)
+    w0 = max(0, e - wk(65))
     p = int(np.argmax(h[w0 : e + 1])) + w0
     length = e - p
-    if length < 25:
+    if length < wk(5):
         return None  # at/near highs with no base long enough
     left_high = float(h[p])
-    prior_low = float(np.min(lo[max(0, p - 130) : p])) if p > 0 else float(lo[0])
+    prior_low = float(np.min(lo[max(0, p - wk(26)) : p])) if p > 0 else float(lo[0])
     prior_up = left_high / prior_low - 1 if prior_low > 0 else 0.0
     bl = int(np.argmin(lo[p : e + 1])) + p
     base_low = float(lo[bl])
@@ -92,13 +100,13 @@ def find_base(b: Bars, e: int | None = None) -> Base | None:
 
     def mk(kind: str, pivot: float, hd: float | None = None, extra: list[str] | None = None) -> Base:
         return Base(
-            kind, b.dates[p], length / 5, depth * 100, round(pivot + PIVOT_TICK, 2),
+            kind, b.dates[p], length / bpw, depth * 100, round(pivot + PIVOT_TICK, 2),
             left_high, base_low, hd, dry, prior_up * 100, notes + (extra or []),
         )
 
     if depth <= 0.15:
         return mk("flat-base", left_high)
-    if depth > 0.35 or length < 35:
+    if depth > 0.35 or length < wk(7):
         return None
 
     # cup with handle. The handle starts at the FIRST bar after the cup low whose
@@ -106,17 +114,17 @@ def find_base(b: Bars, e: int | None = None) -> Base | None:
     # the handle does not restart it). Upper-half test uses closing prices, as
     # IBD's charts do: handle-low close must sit above the midpoint between the
     # left-high close and the cup-low close.
-    if bl < e - 5:
+    if bl < e - wk(1):
         rpk = float(np.max(h[bl : e + 1]))
         r = next(i for i in range(bl, e + 1) if h[i] >= 0.995 * rpk)
-        if 5 <= e - r <= 40 and r - bl >= 5:
+        if wk(1) <= e - r <= wk(8) and r - bl >= wk(1):
             hlow = float(np.min(lo[r : e + 1]))
             hdepth = 1 - hlow / rpk
-            mid_close = (float(np.max(c[p : p + 3])) + float(np.min(c[p : e + 1]))) / 2
+            mid_close = (float(np.max(c[p : p + max(1, wk(0.6))])) + float(np.min(c[p : e + 1]))) / 2
             hlow_close = float(np.min(c[r : e + 1]))
             if rpk >= 0.85 * left_high and hdepth <= 0.15 and hlow_close > mid_close:
                 hv = float(np.mean(v[r : e + 1]))
-                ex = [f"handle {(e - r) / 5:.1f} wks, {hdepth * 100:.1f}% deep"]
+                ex = [f"handle {(e - r) / bpw:.1f} wks, {hdepth * 100:.1f}% deep"]
                 if hv < avg50:
                     ex.append("volume dried up in handle")
                 if hdepth < 0.05:
@@ -126,8 +134,8 @@ def find_base(b: Bars, e: int | None = None) -> Base | None:
                 return mk("cup-with-handle", rpk, hdepth * 100, ex)
 
     # double bottom: later low (bl) undercuts/matches an earlier low
-    if bl - p >= 20:
-        a = int(np.argmin(lo[p : bl - 9])) + p
+    if bl - p >= wk(4) and bl - wk(2) + 1 > p:
+        a = int(np.argmin(lo[p : bl - wk(2) + 1])) + p
         m = int(np.argmax(h[a:bl])) + a
         if lo[a] <= base_low * 1.05 and h[m] >= lo[a] * 1.10 and h[m] < left_high:
             return mk("double-bottom", float(h[m]), extra=["2nd low undercuts 1st" if base_low < lo[a] else "lows roughly equal"])
@@ -162,6 +170,10 @@ class StockTech:
     breakout_date: date | None
     breakout_vol_ratio: float | None
     notes: list[str] = field(default_factory=list)
+    base_stage: int = 0
+    tight_weekly_closes: bool = False
+    above_10wk: bool = False
+    weekly_base: str = ""
 
 
 def rs_line(b: Bars, bench: Bars) -> Arr:
@@ -263,6 +275,26 @@ def analyze_stock(b: Bars, bench: Bars, rs_raw: float, *, session: str) -> Stock
                 status = "SETTING_UP"
             else:
                 status = "IN_BASE"
+    from canslim.weekly import analyze_weekly  # noqa: PLC0415  (avoid import cycle)
+
+    wk = analyze_weekly(b)
+    if base is None and wk.base is not None and status in ("NO_BASE", "BASE_FORMING"):
+        base = wk.base  # weekly chart sees a base the daily read missed
+        if c[t] >= base.pivot * (1 + BUY_ZONE):
+            status = "EXTENDED"
+        elif c[t] >= base.pivot:
+            status = "ABOVE_PIVOT_NO_TRIGGER"
+        elif c[t] >= base.pivot * 0.95:
+            status = "SETTING_UP"
+        else:
+            status = "IN_BASE"
+        notes.append("base identified on the weekly chart")
+    if wk.stage >= 4:
+        notes.append(f"late-stage base (stage {wk.stage}) - higher failure rate")
+    elif wk.stage == 3:
+        notes.append("stage-3 base - getting late")
+    if wk.tight:
+        notes.append("tight weekly closes")
     ext50 = float(c[t] / s50[t] - 1) * 100 if np.isfinite(s50[t]) else float("nan")
     if ext50 > 15 and status not in ("BREAKOUT", "IN_BUY_ZONE"):
         notes.append(f"extended {ext50:.0f}% above 50-day")
@@ -279,6 +311,8 @@ def analyze_stock(b: Bars, bench: Bars, rs_raw: float, *, session: str) -> Stock
         rs_raw=rs_raw, rs_line_new_high=rs_new_high, rs_line_rising=rs_rising,
         rs_line_leading=rs_leading, base=base, status=status, breakout_date=bo_date,
         breakout_vol_ratio=bo_vol, notes=notes,
+        base_stage=wk.stage, tight_weekly_closes=wk.tight, above_10wk=wk.above_10wk,
+        weekly_base=f"{wk.base.kind} {wk.base.weeks:.0f}w {wk.base.depth_pct:.0f}%" if wk.base else "",
     )
 
 

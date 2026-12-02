@@ -7,10 +7,20 @@ on top of the deterministic scan.
 
 ```bash
 uv sync --extra dev
-uv run python -m canslim run --session post            # after the close
+uv run python -m canslim run --session post            # after the close (whole market, ~2-3 min)
 uv run python -m canslim run --session pre             # before the open
 uv run python -m canslim run --session post --portfolio 30000 --universe my_list.txt
+uv run python -m canslim backtest                      # 4-year walk-forward test (weekly)
+uv run python -m canslim ibd --episodes 1 --transcribe # IBD's daily show (needs faster-whisper)
 ```
+
+**Dashboard:** https://claude.ai/artifact/AmkV3peJDVntsSxWvodWkv (private until shared). Each
+scheduled run uploads `reports/canslim/dashboard.json` to it (see `AGENT.md` step 3b).
+
+**Full-market scan:** every NYSE/Nasdaq common stock in SEC's list (~6,400) is fetched;
+~5,100 with usable prices form the RS ranking (a true market-wide percentile, as IBD does),
+and ~2,300 pass liquidity (price >= $10, 50-day dollar volume >= $10M) as candidates. The
+SEC industry map is cached in `canslim/meta/sic_map.json` so cloud runs stay fast.
 
 Each run writes `reports/canslim/<date>-<session>.md` and `.json`, plus
 `LATEST.md` and `state.json`. The state file lets the next run report
@@ -24,6 +34,10 @@ Each run writes `reports/canslim/<date>-<session>.md` and `.json`, plus
 | Chart | `technicals.py` | Flat base, cup with handle, cup without handle, double bottom, high tight flag; pivot = high + $0.10; buy zone up to 5% above pivot; breakout volume at least 1.4x the 50-day average; RS line vs the S&P 500; 21/50/200 alignment; RSI; extension above the 50-day; short screen for former leaders (100%+ run, break of the 50-day on volume, RS line making lower lows). |
 | C, A | `fundamentals.py` | SEC EDGAR XBRL: quarterly GAAP diluted EPS and sales YoY, acceleration, 3-year annual EPS growth, ROE. Free, cached in `data/canslim/cache`. |
 | Score | `scoring.py` | 10-factor alignment (C A N S L I Base BreakoutVol MAs Group). 9-10 → full (10%), 7-8 → medium (6%), 5-6 → starter (3.5%), under 5 → skip. Stop 7% below the buy point (8% max). Each position risks at most 1% of capital. |
+| Weekly | `weekly.py` | Weekly bars, base stage (stage 4+ fails the base factor), tight weekly closes, 10-week line; weekly bases as a second read. |
+| Macro | `macro.py` | FRED yields, curve, HY spread, VIX; next FOMC date; Treasury auctions; event-risk flags. |
+| Earnings date | `fundamentals.py` | Next report estimated from the 8-K Item 2.02 cadence; no buys within 10 days of it. |
+| Backtest | `backtest.py` | Point-in-time regime and RS; -7% stop / +20% target / 60 days; results by rule, base type and RS. |
 | Report | `report.py` | Strict 4-part format: Market, Longs, Shorts, Stance. Adds alerts, a ready list with trigger volumes, a screened-out audit table, and young bases to revisit. |
 
 Longs are listed only in a Confirmed Uptrend. Shorts are listed only in a

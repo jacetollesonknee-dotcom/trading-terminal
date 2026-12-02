@@ -9,11 +9,14 @@ Caveats (printed in every report):
 
 from __future__ import annotations
 
+import itertools
 import json
 import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import date as _d
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +52,8 @@ class Fundamentals:
     annual_growth: list[float | None] = field(default_factory=list)
     roe_pct: float | None = None
     error: str | None = None
+    last_earnings: str | None = None
+    next_earnings_est: str | None = None
     # Adjusted ("street") EPS, IBD's basis, when an Alpha Vantage key is configured.
     adj_q_labels: list[str] = field(default_factory=list)
     adj_q_eps_yoy: list[float | None] = field(default_factory=list)
@@ -132,6 +137,34 @@ class EdgarClient:
             return "", "", ""
         return d.get("name", ""), d.get("sicDescription", ""), str(d.get("sic", ""))
 
+    def earnings_release_dates(self, symbol: str) -> list[str]:
+        """Filing dates of 8-K Item 2.02 (Results of Operations) - i.e. earnings releases."""
+        cik = self.cik(symbol)
+        if cik is None:
+            return []
+
+        def slim(x: Any) -> Any:
+            r = x.get("filings", {}).get("recent", {})
+            return [d for f, it, d in zip(r.get("form", []), r.get("items", []), r.get("filingDate", []), strict=False)
+                    if f in ("8-K", "6-K") and ("2.02" in (it or "") or f == "6-K")][:12]
+
+        try:
+            return list(self._cached_json(f"er_{cik}", _SUBM_URL.format(cik=cik), 86400, slim=slim))
+        except Exception:
+            return []
+
+    def next_earnings_estimate(self, symbol: str) -> tuple[str | None, str | None]:
+        """(last release date, estimated next date) from the 8-K 2.02 cadence."""
+        ds = sorted(set(self.earnings_release_dates(symbol)), reverse=True)
+        if not ds:
+            return None, None
+        last = _d.fromisoformat(ds[0])
+        gaps = [(_d.fromisoformat(a) - _d.fromisoformat(b)).days for a, b in itertools.pairwise(ds)]
+        gaps = [g for g in gaps if 70 <= g <= 110]
+        step = round(sum(gaps) / len(gaps)) if gaps else 91
+        nxt = last + timedelta(days=step)
+        return ds[0], nxt.isoformat()
+
     def fundamentals(self, symbol: str) -> Fundamentals:
         f = Fundamentals(symbol)
         cik = self.cik(symbol)
@@ -164,6 +197,7 @@ class EdgarClient:
             _growth(eps_y[years[i]], eps_y[years[i - 1]]) for i in range(1, len(years))
         ]
         f.roe_pct = _roe(gaap)
+        f.last_earnings, f.next_earnings_est = self.next_earnings_estimate(symbol)
         return f
 
 

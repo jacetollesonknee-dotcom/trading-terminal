@@ -16,13 +16,17 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+from canslim.dashboard import write as write_dashboard
 from canslim.data import fetch_extended_quote, fetch_many
 from canslim.fundamentals import AlphaVantageEPS, EdgarClient, Fundamentals
 from canslim.indicators import ibd_style_rs_raw, percentile_ranks, ud_grade, up_down_volume_ratio
+from canslim.macro import build as build_macro
 from canslim.market import LONG_OK, SHORT_OK, IndexStatus, Regime, analyze_index, combine
+from canslim.meta_store import update_sic
 from canslim.report import render_markdown
 from canslim.scoring import Scored, score_long, score_short
 from canslim.technicals import StockTech, analyze_short, analyze_stock
+from canslim.universe import is_liquid, rankable, sec_listed
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "reports" / "canslim"
@@ -53,6 +57,14 @@ def _jsonable(o: Any) -> Any:
     if isinstance(o, float) and (o != o or o in (float("inf"), float("-inf"))):
         return None
     return o
+
+
+def _load_backtest(out_dir: Path) -> dict[str, Any] | None:
+    f = out_dir / "backtest.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text())
+    return {k: d.get(k) for k in ("params", "summary", "caveats", "generated_at")}
 
 
 def stance(regime: Regime, idx: list[IndexStatus], n_long: int, n_short: int) -> str:
@@ -96,11 +108,12 @@ def ibd_focus(edgar: EdgarClient, n: int = 5) -> list[dict[str, Any]]:
     ]
 
 
-def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
+def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: float,
         max_fund: int = 60, use_ibd: bool = True) -> dict[str, Any]:
+    """``universe_file=None`` scans the whole market (default)."""
     started = datetime.now(UTC)
-    universe = load_universe(universe_file)
     edgar = EdgarClient(CACHE)
+    universe = load_universe(universe_file) if universe_file else sec_listed(CACHE)
     ibd = ibd_focus(edgar) if use_ibd else []
     ibd_tickers = list(dict.fromkeys(x["ticker"] for x in ibd))
     universe = list(dict.fromkeys(universe + ibd_tickers))
@@ -113,11 +126,14 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
     regime = combine(idx)
     bench = idx_bars["^GSPC"]
     asof = idx[0].asof
+    macro = build_macro(asof)
 
-    bars = fetch_many(universe)
-    bars = {s: b for s, b in bars.items() if len(b) >= 120 and b.dates[-1] == asof}
-    rs_raw = {s: ibd_style_rs_raw(b.close) for s, b in bars.items()}
+    allbars = fetch_many(universe)
+    allbars = {s: b for s, b in allbars.items() if b.dates[-1] == asof}
+    rankset = {s: b for s, b in allbars.items() if rankable(b)}
+    rs_raw = {s: ibd_style_rs_raw(b.close) for s, b in rankset.items()}
     rs = percentile_ranks(rs_raw)
+    bars = {s: b for s, b in rankset.items() if is_liquid(b) or s in ibd_tickers}
     techs: dict[str, StockTech] = {}
     for s, b in bars.items():
         try:
@@ -127,19 +143,24 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
     ud = {s: up_down_volume_ratio(b.close, b.volume) for s, b in bars.items()}
 
     try:
-        # group (industry) proxy from SEC SIC codes: median RS of members
+        # industry group proxy: SEC SIC description, ranked by median member RS
+        sic = update_sic(edgar, list(bars), limit=400)
         groups: dict[str, list[int]] = {}
         sym_group: dict[str, str] = {}
         for s in bars:
-            _, ind, _ = edgar.profile(s)
+            ind = (sic.get(s) or ["", "", ""])[1]
             if ind:
                 sym_group[s] = ind
                 groups.setdefault(ind, []).append(rs[s])
         ranked = sorted(
-            ((statistics.median(v), g) for g, v in groups.items() if len(v) >= 2), reverse=True,
+            ((statistics.median(v), g) for g, v in groups.items() if len(v) >= 3), reverse=True,
         )
         g_rank = {g: i + 1 for i, (_, g) in enumerate(ranked)}
         n_groups = len(ranked)
+        group_table = [
+            {"rank": i + 1, "group": g, "median_rs": round(m), "members": len(groups[g])}
+            for i, (m, g) in enumerate(ranked)
+        ]
 
         def group_info(s: str) -> tuple[bool | None, bool | None, str]:
             g = sym_group.get(s)
@@ -150,7 +171,7 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
 
         long_c = [
             s for s, t in techs.items()
-            if t.status in LONG_STATUSES and rs[s] >= 70 and t.base is not None
+            if t.status in LONG_STATUSES and rs[s] >= 80 and t.base is not None
             and (t.status != "IN_BASE" or t.close >= t.base.pivot * 0.90)
         ]
         long_c.sort(key=lambda s: -rs[s])
@@ -163,7 +184,8 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
             if ss is not None:
                 shorts_raw[s] = ss
         ibd_in = [t for t in ibd_tickers if t in techs]
-        need_f = list(dict.fromkeys(ibd_in + long_c + sorted(shorts_raw, key=lambda s: rs[s])))[: max_fund + len(ibd_in)]
+        short_pool = sorted(shorts_raw, key=lambda s: rs[s])[: 20 if regime in SHORT_OK else 8]
+        need_f = list(dict.fromkeys(ibd_in + long_c[:max_fund] + short_pool))
         funds: dict[str, Fundamentals] = {}
         av = AlphaVantageEPS(CACHE, os.environ.get("ALPHAVANTAGE_API_KEY"), budget=10)
         for s in need_f:
@@ -178,7 +200,7 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
         edgar.close()
 
     longs: list[Scored] = []
-    for s in long_c:
+    for s in long_c[:max_fund]:
         gs, _, gl = group_info(s)
         longs.append(score_long(techs[s], funds.get(s), rs[s], ud[s], ud_grade(ud[s]), gs, gl, portfolio))
     longs.sort(key=lambda x: (not x.actionable, -x.score, -x.rs_rating))
@@ -278,6 +300,8 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
         "regime": regime, "long_allowed": long_ok, "short_allowed": short_ok,
         "indexes": idx, "alerts": alerts, "buyable": buyable, "watchlist": watch,
         "shorts": short_ideas, "rejected": rejected, "ibd_check": ibd_check,
+        "macro": macro, "groups": group_table[:40], "backtest": _load_backtest(out_dir), "n_groups": n_groups,
+        "rank_universe": len(rankset), "liquid_universe": len(bars),
         "forming": [{"symbol": t.symbol, "rs": rs[t.symbol], "note": "; ".join(t.notes)} for t in forming[:15]],
         "short_radar": shorts if not short_ok else [],
         "stance": stance(regime, idx, len(buyable), len(short_ideas)),
@@ -295,6 +319,7 @@ def run(session: str, universe_file: Path, out_dir: Path, portfolio: float,
         "shorts": [x.symbol for x in short_ideas], "updated": started.isoformat(),
     }, indent=1))
     result["markdown_path"] = str(out_dir / f"{stem}.md")
+    result["dashboard_path"] = str(write_dashboard(result, out_dir))
     return result
 
 
@@ -303,7 +328,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="run the daily CAN SLIM scan")
     r.add_argument("--session", choices=["pre", "post"], required=True)
-    r.add_argument("--universe", type=Path, default=Path(__file__).with_name("universe.txt"))
+    r.add_argument("--universe", type=Path, default=None,
+                   help="ticker file; default = whole NYSE/Nasdaq market")
     r.add_argument("--out", type=Path, default=DEFAULT_OUT)
     r.add_argument("--portfolio", type=float, default=100_000.0, help="account value for share counts")
     r.add_argument("--max-fundamentals", type=int, default=60)
@@ -311,7 +337,38 @@ def main(argv: list[str] | None = None) -> int:
     t = sub.add_parser("ibd", help="list recent IBD shows; optionally transcribe them")
     t.add_argument("--episodes", type=int, default=1)
     t.add_argument("--transcribe", action="store_true", help="needs faster-whisper + ffmpeg")
+    bt = sub.add_parser("backtest", help="walk-forward backtest of the breakout rules (5y data)")
+    bt.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    bt.add_argument("--window", type=int, default=1000, help="test window in sessions")
+    dw = sub.add_parser("dashboard-writes", help="print the ArtifactData batch that points the dashboard at a new upload")
+    dw.add_argument("--blob", required=True, help="the /_blob/<id> url the upload returned")
+    dw.add_argument("--versions", required=True, type=Path, help="JSON {dataset_id: version} from a list of 'datasets'")
+    dw.add_argument("--session", default="post")
     a = ap.parse_args(argv)
+    if a.cmd == "dashboard-writes":
+        vers = json.loads(a.versions.read_text())
+        now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        writes = [
+            {"op": "update", "collection": "datasets", "doc_id": k, "if_version": int(v),
+             "data": {"source": {"url": a.blob}, "updated": {"at": now, "by": f"CAN SLIM scan ({a.session}-market)"}}}
+            for k, v in sorted(vers.items())
+        ]
+        print(json.dumps(writes))
+        return 0
+    if a.cmd == "backtest":
+        from canslim.backtest import run_backtest  # noqa: PLC0415
+
+        tick = sec_listed(CACHE)
+        bars5 = fetch_many(tick, period="5y")
+        rank5 = {s: b for s, b in bars5.items() if rankable(b)}
+        liq5 = [s for s, b in rank5.items() if is_liquid(b)]
+        ib = fetch_many(list(INDEXES), period="5y")
+        res = run_backtest(rank5, liq5, [ib[s] for s in INDEXES], window=a.window)
+        res["generated_at"] = datetime.now(UTC).isoformat()
+        a.out.mkdir(parents=True, exist_ok=True)
+        (a.out / "backtest.json").write_text(json.dumps(_jsonable(res), indent=1))
+        print(json.dumps(_jsonable(res["summary"]), indent=1))
+        return 0
     if a.cmd == "ibd":
         from canslim.ibd_feed import fetch_episodes, transcribe  # noqa: PLC0415
 

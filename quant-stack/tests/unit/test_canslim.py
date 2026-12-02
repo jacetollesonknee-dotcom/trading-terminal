@@ -8,10 +8,11 @@ import numpy as np
 import pytest
 
 from canslim.bars import Bars
+from canslim.fundamentals import Fundamentals
 from canslim.indicators import ema, percentile_ranks, rsi, sma, ud_grade
 from canslim.market import Regime, analyze_index, combine
-from canslim.scoring import size_for
-from canslim.technicals import find_base
+from canslim.scoring import score_long, size_for
+from canslim.technicals import Base, StockTech, find_base
 
 
 def make_bars(close: list[float], vol: list[float] | None = None, spread: float = 0.01) -> Bars:
@@ -138,3 +139,15 @@ def test_close_below_ftd_line_in_sand_means_under_pressure() -> None:
     assert s.state == Regime.UNDER_PRESSURE
     assert "FTD_LINE_IN_SAND_BROKEN" in s.events_today
     assert any("BROKEN" in n for n in s.ftd_quality_notes)
+
+
+def test_unverified_earnings_are_never_buyable() -> None:
+    base = Base("flat-base", date(2024, 1, 1), 6, 10, 100.1, 100, 90, None, True, 50)
+    t = StockTech("X", date(2024, 3, 1), 101, 2, 3e6, 1e6, 3, 98, 95, 80, True, True, 60,
+                  102, 1, 6, 1, True, True, False, base, "BREAKOUT", date(2024, 3, 1), 3.0)
+    unknown = score_long(t, Fundamentals("X", error="foreign filer"), 95, 1.6, "A", True, "g", 1e5)
+    assert not unknown.actionable and "unverified" in unknown.reason
+    good = Fundamentals("X", q_eps_yoy=[30, 40, 60], q_rev_yoy=[25, 25, 30],
+                        annual_growth=[None, 30, 35, 40])
+    ok = score_long(t, good, 95, 1.6, "A", True, "g", 1e5)
+    assert ok.actionable and ok.sizing is not None

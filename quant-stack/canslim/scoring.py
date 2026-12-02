@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from datetime import date
 
 from canslim.fundamentals import Fundamentals
 from canslim.technicals import ShortSetup, StockTech
@@ -26,6 +27,7 @@ STOP_PCT = 0.07
 STOP_MAX_PCT = 0.08
 MAX_RISK_PCT = 1.0
 RS_MIN = 80
+EARNINGS_BLACKOUT_DAYS = 10
 
 
 @dataclass
@@ -94,6 +96,7 @@ def score_long(
     l_ok = bool(rs >= RS_MIN and (t.rs_line_rising or t.rs_line_new_high))
     base_ok = bool(
         b is not None and b.kind != "cup-no-handle" and b.prior_uptrend_pct >= 30
+        and t.base_stage <= 3
         and (b.volume_dryup or any("dried up" in x for x in b.notes))
     )
     if t.status in ("BREAKOUT", "IN_BUY_ZONE", "BACK_IN_BUY_ZONE"):
@@ -115,10 +118,14 @@ def score_long(
         entry = t.close
     reason = ""
     actionable = False
-    if c_ok is False:
+    if c_ok is None:
+        reason = "earnings unverified (no SEC quarterly EPS - foreign filer?) - verify C/A before buying"
+    elif c_ok is False:
         reason = f"fails C (current-quarter EPS, {f.eps_basis if f else 'n/a'})"
     elif a_ok is False:
         reason = f"fails A (3-yr annual EPS growth, {f.eps_basis if f else 'n/a'})"
+    elif a_ok is None and not (f is not None and f.accelerating):
+        reason = "A unverifiable (< 3 yrs of annual EPS) and quarters not accelerating"
     elif not l_ok:
         reason = f"fails L (RS proxy {rs} / RS line)"
     elif t.status in ("EXTENDED", "FAILED_BREAKOUT", "NO_BASE", "WEAK_VOLUME_BREAKOUT"):
@@ -127,6 +134,10 @@ def score_long(
         reason = "below a key moving average"
     elif score < 5:
         reason = f"only {score} strong alignments"
+    elif f is not None and f.next_earnings_est and 0 <= (
+        date.fromisoformat(f.next_earnings_est) - t.asof
+    ).days <= EARNINGS_BLACKOUT_DAYS:
+        reason = f"earnings due ~{f.next_earnings_est} (est.) - O'Neil avoids buying just before a report"
     else:
         actionable = t.status in ("BREAKOUT", "IN_BUY_ZONE", "BACK_IN_BUY_ZONE")
         reason = "buyable now (in buy zone)" if actionable else "watchlist - needs volume breakout"
@@ -134,6 +145,8 @@ def score_long(
     notes = list(t.notes)
     if f and f.roe_pct is not None and f.roe_pct < 17:
         notes.append(f"ROE {f.roe_pct:.0f}% < 17%")
+    if f and f.next_earnings_est:
+        notes.append(f"next earnings ~{f.next_earnings_est} (estimated from SEC 8-K cadence)")
     if t.rsi14 > 85 and t.status == "BREAKOUT":
         notes.append("RSI > 85 on breakout - climax risk")
     return Scored(t.symbol, "long", factors, score, actionable, reason, sz, rs, ud_g,
