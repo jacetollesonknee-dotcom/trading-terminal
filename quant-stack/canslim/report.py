@@ -85,7 +85,7 @@ def _long_block(i: int, s: Scored, live: bool) -> list[str]:
 def render_markdown(r: dict[str, Any]) -> str:
     regime = r["regime"]
     L: list[str] = [
-        f"# CAN SLIM {'Pre-Market' if r['session'] == 'pre' else 'Post-Market'} Report - data through {r['asof']}",
+        f"# CAN SLIM {({'pre': 'Pre-Market', 'intraday': 'Intraday'}).get(r['session'], 'Post-Market')} Report - data through {r['asof']}",
         "",
         f"_Generated {r['generated_at'][:16]}Z · scanned {r['scanned']}/{r['universe_size']} stocks · "
         f"portfolio basis ${r['portfolio']:,.0f}_",
@@ -144,6 +144,16 @@ def render_markdown(r: dict[str, Any]) -> str:
         L += [f"| {g['rank']} | {g['group']} | {g['median_rs']} | {g['members']} |" for g in r["groups"][:10]]
     L += ["", "> _Headline commentary (IBD Big Picture / Market Wrap) is added by the agent layer._", ""]
 
+    lc = r.get("live_checks")
+    if lc:
+        L += ["## Live trigger check (intraday prices)", "",
+              "Rules run on completed sessions; this table checks today's live price and volume pace against each ranked pivot. "
+              "Pace = volume so far vs. the volume normally done by this time of day (needs >= 1.4x).", "",
+              "| Stock | Last | Pivot | Volume so far | Pace vs avg | Live state | Buy allowed |", "|---|---|---|---|---|---|---|"]
+        for c in sorted(lc, key=lambda c: ("TRIGGERING" not in c["state"], c["last"] < c["pivot"], c["symbol"])):
+            L.append(f"| {c['symbol']} | {c['last']:,.2f} | {c['pivot']:,.2f} | {c['vol_so_far']:,} | {c['pace_x_avg']:.2f}x | "
+                     f"{c['state']} | {'**YES**' if c['buy_ok'] else 'no'} |")
+        L.append("")
     rk = r.get("ranking") or []
     if rk:
         L += ["## Setup ranking - best chart setups in the market, ranked by backtested odds", "",

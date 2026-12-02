@@ -87,6 +87,7 @@ def build(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
             "eps_q_yoy": _r(x.fund.latest_eps_yoy, 0) if x.fund else None,
             "next_earnings": (x.fund.next_earnings_est or "") if x.fund else "",
         })
+    out["live"] = [dict(c) for c in (r.get("live_checks") or [])]
     md = r.get("model") or {}
     v = md.get("validation") or {}
     out["calibration"] = [dict(q) for q in v.get("quintiles", [])]

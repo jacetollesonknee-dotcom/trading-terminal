@@ -41,9 +41,9 @@ direction is authoritative unless you find a data error.
    - Upload the new data file: `Artifact` publish with `url` = that url,
      `file_path` = `quant-stack/reports/canslim/dashboard.json`, and `asset: true`.
      Note the `/_blob/<id>` it returns.
-   - `ArtifactData` `action: "list"`, `collection: "datasets"`. Save `{doc_id: version}` for every dataset (15 today)
+   - `ArtifactData` `action: "list"`, `collection: "datasets"`. Save `{doc_id: version}` for every dataset (16 today)
      to `/tmp/versions.json`.
-   - `uv run python -m canslim dashboard-writes --blob /_blob/<id> --versions /tmp/versions.json --session <pre|post>`,
+   - `uv run python -m canslim dashboard-writes --blob /_blob/<id> --versions /tmp/versions.json --session <pre-market|post-market>`,
      then pass its output as `writes` to `ArtifactData` `action: "batch"` on the same url.
    - Once the batch commits, delete the previous upload, and only that one: `Artifact` `action: "delete"`, `path` = the old blob id
      (the url every dataset pointed to before this run).

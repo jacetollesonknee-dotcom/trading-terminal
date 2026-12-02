@@ -17,6 +17,7 @@ from dataclasses import asdict, is_dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import numpy as np
 
@@ -187,6 +188,21 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         msg = f"index data unavailable: {missing}"
         raise RuntimeError(msg)
     allbars = fetch_many(universe)
+    # Intraday run: today's bar is incomplete. Keep it aside for live trigger checks
+    # and run every rule on completed sessions only.
+    live_today: dict[str, tuple[float, float, float]] = {}  # sym -> (last, volume so far, day high)
+    elapsed = 0.0
+    if session == "intraday":
+        now = datetime.now(ZoneInfo("America/New_York"))
+        today = now.date()
+        elapsed = min(1.0, max(0.05, ((now.hour * 60 + now.minute) - 570) / 390))
+        for s, b in list(allbars.items()):
+            if b.dates and b.dates[-1] == today:
+                live_today[s] = (float(b.close[-1]), float(b.volume[-1]), float(b.high[-1]))
+                allbars[s] = b.upto(len(b) - 1)
+        for s, b in list(idx_bars.items()):
+            if b.dates and b.dates[-1] == today:
+                idx_bars[s] = b.upto(len(b) - 1)
     # The session date is the last date most stocks agree on. Yahoo sometimes
     # publishes index bars a session ahead of (or behind) stock bars; line the
     # indexes up to the stocks instead of dropping the stocks.
@@ -199,7 +215,7 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
     regime = combine(idx)
     bench = idx_bars["^GSPC"]
     macro = build_macro(asof)
-    allbars = {s: b for s, b in allbars.items() if b.dates[-1] == asof}
+    allbars = {s: b for s, b in allbars.items() if len(b) and b.dates[-1] == asof}
     rankset = {s: b for s, b in allbars.items() if rankable(b)}
     rs_raw = {s: ibd_style_rs_raw(b.close) for s, b in rankset.items()}
     rs = percentile_ranks(rs_raw)
@@ -304,6 +320,30 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
     def tier(x: Scored) -> int:
         return 3 if x.score >= 9 else 2 if x.score >= 7 else 1 if x.score >= 5 else 0
 
+    live_checks = []
+    if session == "intraday":
+        for x in ranking:
+            t = x.tech
+            if t is None or t.base is None or x.symbol not in live_today:
+                continue
+            last, vol, dhi = live_today[x.symbol]
+            # simple volume pace: projects today's volume linearly from the share of the
+            # session elapsed, with the open-hour surge discounted (U-shaped day).
+            pace = vol / max(1.0, t.avg_vol50 * (0.25 + 0.75 * elapsed if elapsed < 1 else 1.0))
+            piv = t.base.pivot
+            if last >= piv * 1.05:
+                state = "extended past buy zone"
+            elif last >= piv and pace >= 1.4:
+                state = "TRIGGERING: above pivot on strong volume pace"
+            elif last >= piv:
+                state = "above pivot, volume pace too light so far"
+            elif dhi >= piv:
+                state = "tested pivot intraday, now below"
+            else:
+                state = f"{(1 - last / piv) * 100:.1f}% below pivot"
+            live_checks.append({"symbol": x.symbol, "last": round(last, 2), "pivot": piv,
+                                "vol_so_far": int(vol), "pace_x_avg": round(pace, 2), "state": state,
+                                "buy_ok": bool(x.actionable and "TRIGGERING" in state and regime in LONG_OK)})
     # strict passes first, then by signal alignment tier (your sizing tiers), then by backtested odds
     ranking.sort(key=lambda x: (not (x.actionable and regime in LONG_OK), -tier(x), -(x.odds.raw_score if x.odds else 0)))
     ibd_check = []
@@ -400,7 +440,7 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         "generated_at": started.isoformat(), "session": session, "asof": asof,
         "regime": regime, "long_allowed": long_ok, "short_allowed": short_ok,
         "indexes": idx, "alerts": alerts, "buyable": buyable, "watchlist": watch,
-        "shorts": short_ideas, "rejected": rejected, "ibd_check": ibd_check, "ranking": ranking,
+        "shorts": short_ideas, "rejected": rejected, "ibd_check": ibd_check, "ranking": ranking, "live_checks": live_checks,
         "model": _model_summary(model),
         "macro": macro, "groups": group_table[:40], "backtest": _load_backtest(out_dir), "n_groups": n_groups,
         "rank_universe": len(rankset), "liquid_universe": len(bars),
@@ -429,7 +469,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m canslim")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="run the daily CAN SLIM scan")
-    r.add_argument("--session", choices=["pre", "post"], required=True)
+    r.add_argument("--session", choices=["pre", "intraday", "post"], required=True)
     r.add_argument("--universe", type=Path, default=None,
                    help="ticker file; default = whole NYSE/Nasdaq market")
     r.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -445,14 +485,14 @@ def main(argv: list[str] | None = None) -> int:
     dw = sub.add_parser("dashboard-writes", help="print the ArtifactData batch that points the dashboard at a new upload")
     dw.add_argument("--blob", required=True, help="the /_blob/<id> url the upload returned")
     dw.add_argument("--versions", required=True, type=Path, help="JSON {dataset_id: version} from a list of 'datasets'")
-    dw.add_argument("--session", default="post")
+    dw.add_argument("--session", default="post-market")
     a = ap.parse_args(argv)
     if a.cmd == "dashboard-writes":
         vers = json.loads(a.versions.read_text())
         now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
         writes = [
             {"op": "update", "collection": "datasets", "doc_id": k, "if_version": int(v),
-             "data": {"source": {"url": a.blob}, "updated": {"at": now, "by": f"CAN SLIM scan ({a.session}-market)"}}}
+             "data": {"source": {"url": a.blob}, "updated": {"at": now, "by": f"CAN SLIM scan ({a.session})"}}}
             for k, v in sorted(vers.items())
         ]
         print(json.dumps(writes))
