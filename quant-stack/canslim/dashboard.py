@@ -70,6 +70,30 @@ def build(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
     ideas = [_idea(s, "buy") for s in r["buyable"]] + [_idea(s, "watch") for s in r["watchlist"][:15]]
     ideas += [_idea(s, "screened") for s in r.get("rejected", [])[:15]]
     out["ideas"] = ideas
+    out["ranking"] = []
+    for i, x in enumerate(r.get("ranking", []), 1):
+        t, o, pl, z = x.tech, x.odds, x.plan, x.sizing
+        if not (t and o and pl):
+            continue
+        out["ranking"].append({
+            "rank": i, "symbol": x.symbol, "status": t.status,
+            "verdict": "BUY" if (x.actionable and r["long_allowed"]) else x.reason.split(" (")[0],
+            "quintile": o.quintile, "p_target": o.hit_target_pct, "p_profit": o.profit_pct, "exp_return": o.avg_ret_pct,
+            "close": _r(t.close), "entry_low": pl.entry_low, "entry_high": pl.entry_high,
+            "trigger_volume": int(1.4 * t.avg_vol50), "stop": pl.stop, "stop_max": pl.stop_max,
+            "target1": pl.target1, "target2": pl.target2, "score": x.score, "rs": x.rs_rating,
+            "size": f"{z.tier} {z.size_pct:g}%" if z else "", "shares": z.shares if z else None,
+            "base": f"{t.base.kind} {t.base.weeks:.0f}w {t.base.depth_pct:.0f}%" if t.base else "",
+            "eps_q_yoy": _r(x.fund.latest_eps_yoy, 0) if x.fund else None,
+            "next_earnings": (x.fund.next_earnings_est or "") if x.fund else "",
+        })
+    md = r.get("model") or {}
+    v = md.get("validation") or {}
+    out["calibration"] = [dict(q) for q in v.get("quintiles", [])]
+    out["model_meta"] = [{"auc": v.get("auc"), "test_n": v.get("test_n"), "train_n": v.get("train_n"),
+                          "test_from": v.get("test_from"), "test_to": v.get("test_to"),
+                          "base_rate": v.get("test_base_rate_pct"),
+                          "drivers": ", ".join(f"{d['feature']} ({d['weight']:+.2f})" for d in md.get("drivers", [])[:6])}] if v else []
     out["ibd"] = []
     for x in r.get("ibd_check", []):
         sc = x.get("scored")

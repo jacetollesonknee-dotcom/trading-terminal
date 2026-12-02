@@ -56,6 +56,15 @@ def _long_block(i: int, s: Scored, live: bool) -> list[str]:
              f"{'above' if t.above_10wk else 'BELOW'} 10-week line"
              f"{' · weekly base: ' + t.weekly_base if t.weekly_base else ''}")
     L.append(f"- **Status:** `{t.status}` | Alignment **{s.score}/10**: {_factors(s)}")
+    if s.odds:
+        o = s.odds
+        L.append(f"- **Odds (backtest model, out-of-sample):** setup quintile **{o.quintile}/5** · "
+                 f"P(+20% before -7%) **{o.hit_target_pct:.0f}%** · P(profit) {o.profit_pct:.0f}% · "
+                 f"expected return with O'Neil exits {o.avg_ret_pct:+.1f}%")
+    if s.plan:
+        pl = s.plan
+        L.append(f"- **Plan:** entry {pl.entry_low:,.2f}-{pl.entry_high:,.2f} · trigger: {pl.trigger} · "
+                 f"stop {pl.stop:,.2f} (max {pl.stop_max:,.2f}) · targets {pl.target1:,.2f} (+20%) / {pl.target2:,.2f} (+25%)")
     if z and b:
         zone_hi = b.pivot * 1.05
         if live:
@@ -135,6 +144,28 @@ def render_markdown(r: dict[str, Any]) -> str:
         L += [f"| {g['rank']} | {g['group']} | {g['median_rs']} | {g['members']} |" for g in r["groups"][:10]]
     L += ["", "> _Headline commentary (IBD Big Picture / Market Wrap) is added by the agent layer._", ""]
 
+    rk = r.get("ranking") or []
+    if rk:
+        L += ["## Setup ranking - best chart setups in the market, ranked by backtested odds", "",
+              "Order: strict CAN SLIM passes first, then by signals aligned (your sizing tiers), then by odds. Rows that aren't "
+              "buys show the trigger to watch and the rule they fail. Setups below their pivot are scored as if they broke out there. "
+              "Odds come from a model fitted on 4 years of breakouts and calibrated on trades it never saw; expected return uses "
+              "O'Neil's exits. The model sees only the chart and market (C/A are hard gates instead).", "",
+              "| # | Stock | Status | Verdict | Signals | Quintile | P(+20% first) | P(profit) | Exp. return | Entry zone | Trigger volume | Stop | Target +20% / +25% | Size if it qualifies |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for i, x in enumerate(rk, 1):
+            t, o, pl, z = x.tech, x.odds, x.plan, x.sizing
+            verdict = "**BUY**" if (x.actionable and r["long_allowed"]) else x.reason.split(" (")[0]
+            vol = f"{1.4 * t.avg_vol50:,.0f}" if t else "-"
+            size = f"{z.tier} {z.size_pct:g}% ≈ {z.shares} sh" if z else "no position (< 5 signals)"
+            L.append(
+                f"| {i} | {x.symbol} | `{t.status if t else ''}` | {verdict} | {x.score}/10 | {o.quintile if o else '-'} | "
+                f"{o.hit_target_pct:.0f}% | {o.profit_pct:.0f}% | {o.avg_ret_pct:+.1f}% | "
+                f"{pl.entry_low:,.2f}-{pl.entry_high:,.2f} | {vol} | {pl.stop:,.2f} | {pl.target1:,.2f} / {pl.target2:,.2f} | {size} |"
+                if o and pl else f"| {i} | {x.symbol} | - | {verdict} | {x.score}/10 | - | - | - | - | - | - | - | - | - |")
+        L += ["", "**Exit rules for every position:** sell at the 7% stop (never more than 8%); take most profits at +20-25%, "
+              "except a stock up 20% within 3 weeks of its breakout is held 8 weeks; sell on a heavy-volume close below the "
+              "50-day or a breakout that falls back under the pivot.", ""]
     L.append("## 2. Long Ideas")
     if not r["long_allowed"]:
         L.append(f"**Not allowed** - market is *{regime.value}*. Longs only in a Confirmed Uptrend.")
@@ -207,13 +238,27 @@ def render_markdown(r: dict[str, Any]) -> str:
     if bt and bt.get("summary"):
         sm, pr = bt["summary"], bt["params"]
         L += ["", f"### Rule backtest ({pr['from']} → {pr['to']}, {pr['stocks']} liquid stocks; -7% stop / +20% target / 60-day max)",
-              "", "| Slice | Trades | Win % | Avg trade | Hit +20% | Stopped | Profit factor |", "|---|---|---|---|---|---|---|"]
+              "", "| Slice | Trades | Win % | Avg trade | Hit +20% | Stopped | Profit factor | Avg days | O'Neil exits: avg / PF |",
+              "|---|---|---|---|---|---|---|---|---|"]
         rows = [("All volume breakouts", sm["all"]), ("**+ M & L rules (uptrend, RS≥80)**", sm["rules (uptrend & RS>=80)"])]
         rows += [(f"base: {k}", v) for k, v in sm.get("base", {}).items()]
         for name, v in rows:
             if v.get("n"):
-                L.append(f"| {name} | {v['n']} | {v['win_rate']}% | {v['avg_ret']:+.2f}% | {v['hit_target']}% | {v['stopped']}% | {v['profit_factor']} |")
+                L.append(f"| {name} | {v['n']} | {v['win_rate']}% | {v['avg_ret']:+.2f}% | {v['hit_target']}% | {v['stopped']}% | "
+                         f"{v['profit_factor']} | {v.get('avg_days', '-')} | {v.get('oneil_avg_ret', 0):+.2f}% / {v.get('oneil_profit_factor', '-')} |")
         L.append(f"<sub>Caveats: {'; '.join(bt.get('caveats', []))}.</sub>")
+    md = r.get("model")
+    if md and md.get("validation"):
+        v = md["validation"]
+        L += ["", f"### Probability model check (fit on {v['train_n']} older trades, tested on {v['test_n']} newer ones: "
+              f"{v['test_from']} → {v['test_to']})", "",
+              f"AUC **{v['auc']}** (0.5 = coin flip) · base rate {v['test_base_rate_pct']}% of breakouts hit +20% before -7%.", "",
+              "| Quintile | Trades | Model said | Actually hit +20% first | Made money | Avg result | Avg with O'Neil exits |",
+              "|---|---|---|---|---|---|---|"]
+        for q in v["quintiles"]:
+            L.append(f"| {q['quintile']} | {q['n']} | {q['pred_hit_pct']}% | {q['actual_hit_pct']}% | {q['win_rate_pct']}% | "
+                     f"{q['avg_ret_pct']:+.2f}% | {q['oneil_avg_ret_pct']:+.2f}% |")
+        L.append("Strongest drivers: " + ", ".join(f"{d['feature']} ({d['weight']:+.2f})" for d in md.get("drivers", [])[:6]) + ".")
     L += ["", f"## 4. Overall Portfolio Stance: **{r['stance']}**", "",
           "---",
           "<sub>Method: O'Neil CAN SLIM rules encoded deterministically. **Proxies, not IBD ratings:** RS = percentile of "

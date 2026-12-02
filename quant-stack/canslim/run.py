@@ -18,16 +18,23 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from canslim.adjusted_eps import AdjustedEPS, build_profile
+from canslim.bars import Bars
 from canslim.dashboard import write as write_dashboard
 from canslim.data import fetch_extended_quote, fetch_many
+from canslim.features import setup_features
 from canslim.fundamentals import AlphaVantageEPS, EdgarClient, Fundamentals
 from canslim.indicators import ibd_style_rs_raw, percentile_ranks, ud_grade, up_down_volume_ratio
 from canslim.macro import build as build_macro
 from canslim.market import LONG_OK, SHORT_OK, IndexStatus, Regime, analyze_index, combine
 from canslim.meta_store import update_sic
+from canslim.model import calibrated as model_calibrated
+from canslim.model import load as load_model
+from canslim.model import predict as model_predict
 from canslim.report import render_markdown
-from canslim.scoring import Scored, score_long, score_short
+from canslim.scoring import Odds, Scored, score_long, score_short
 from canslim.technicals import StockTech, analyze_short, analyze_stock
 from canslim.universe import is_liquid, rankable, sec_listed
 
@@ -60,6 +67,42 @@ def _jsonable(o: Any) -> Any:
     if isinstance(o, float) and (o != o or o in (float("inf"), float("-inf"))):
         return None
     return o
+
+
+RANK_STATUSES = {"BREAKOUT", "IN_BUY_ZONE", "BACK_IN_BUY_ZONE", "SETTING_UP", "ABOVE_PIVOT_NO_TRIGGER", "IN_BASE"}
+
+
+def odds_for(model: dict[str, Any], b: Bars, bench: Bars, t: StockTech, rs: int, market_ok: bool) -> Odds | None:
+    """Model odds for a live setup. Not yet broken out -> assume it triggers on the minimum 1.4x volume."""
+    if t.base is None:
+        return None
+    broke = t.status in ("BREAKOUT", "IN_BUY_ZONE", "BACK_IN_BUY_ZONE") and t.breakout_vol_ratio
+    vr = float(t.breakout_vol_ratio) if broke else 1.4
+    if not broke:
+        # Score the setup as it would look on its breakout day: closing at the pivot
+        # on the minimum 1.4x volume (the model was fit on breakout-day features).
+        piv = t.base.pivot
+        hi = b.high.copy()
+        lo = b.low.copy()
+        cl = b.close.copy()
+        vo = b.volume.copy()
+        cl[-1], hi[-1], lo[-1] = piv, max(hi[-1], piv), min(lo[-1], piv)
+        vo[-1] = 1.4 * t.avg_vol50
+        b = Bars(b.symbol, b.dates, b.open, hi, lo, cl, vo)
+    try:
+        f = setup_features(b, bench, len(b) - 1, t.base, rs, vr, market_ok)
+    except Exception:
+        return None
+    p = model_predict(model, f)
+    q = int(np.digitize([p], model["ev_edges"])[0]) + 1  # 1..5
+    hit, win, ret = model_calibrated(model, p)
+    return Odds(q, round(hit, 1), round(win, 1), round(ret, 2), p)
+
+
+def _model_summary(model: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not model:
+        return None
+    return {k: model.get(k) for k in ("trained_on", "base_rate_pct", "validation", "drivers")}
 
 
 def apply_release_eps(f: Fundamentals, adj: AdjustedEPS, cik: int | None) -> None:
@@ -202,6 +245,19 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
             and (t.status != "IN_BASE" or t.close >= t.base.pivot * 0.90)
         ]
         long_c.sort(key=lambda s: -rs[s])
+        # setup odds for every live setup, from the backtest-fitted model
+        model = load_model(DEFAULT_OUT / "model.json")
+        odds: dict[str, Odds] = {}
+        if model is not None:
+            for s, t in techs.items():
+                if t.base is None or t.status not in RANK_STATUSES or rs[s] < 70:
+                    continue
+                if t.status == "IN_BASE" and t.close < t.base.pivot * 0.90:
+                    continue
+                o = odds_for(model, bars[s], bench, t, rs[s], regime in LONG_OK)
+                if o is not None:
+                    odds[s] = o
+        ranked_syms = sorted(odds, key=lambda s: (-odds[s].raw_score, -rs[s]))[:40]
         shorts_raw = {}
         for s, b in bars.items():
             try:
@@ -212,7 +268,7 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
                 shorts_raw[s] = ss
         ibd_in = [t for t in ibd_tickers if t in techs]
         short_pool = sorted(shorts_raw, key=lambda s: rs[s])[: 20 if regime in SHORT_OK else 8]
-        need_f = list(dict.fromkeys(ibd_in + long_c[:max_fund] + short_pool))
+        need_f = list(dict.fromkeys(ibd_in + ranked_syms + long_c[:max_fund] + short_pool))
         funds: dict[str, Fundamentals] = {}
         av = AlphaVantageEPS(CACHE, os.environ.get("ALPHAVANTAGE_API_KEY"), budget=10)
         adj = AdjustedEPS(max_fetch=900)
@@ -234,9 +290,22 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
     longs: list[Scored] = []
     for s in long_c[:max_fund]:
         gs, _, gl = group_info(s)
-        longs.append(score_long(techs[s], funds.get(s), rs[s], ud[s], ud_grade(ud[s]), gs, gl, portfolio))
+        longs.append(score_long(techs[s], funds.get(s), rs[s], ud[s], ud_grade(ud[s]), gs, gl, portfolio, odds.get(s)))
     longs.sort(key=lambda x: (not x.actionable, -x.score, -x.rs_rating))
     by_sym = {x.symbol: x for x in longs}
+    ranking: list[Scored] = []
+    for s in ranked_syms:
+        sc = by_sym.get(s)
+        if sc is None:
+            gs, _, gl = group_info(s)
+            sc = score_long(techs[s], funds.get(s), rs[s], ud[s], ud_grade(ud[s]), gs, gl, portfolio, odds.get(s))
+        ranking.append(sc)
+    # strict passes first, then by setup odds
+    def tier(x: Scored) -> int:
+        return 3 if x.score >= 9 else 2 if x.score >= 7 else 1 if x.score >= 5 else 0
+
+    # strict passes first, then by signal alignment tier (your sizing tiers), then by backtested odds
+    ranking.sort(key=lambda x: (not (x.actionable and regime in LONG_OK), -tier(x), -(x.odds.raw_score if x.odds else 0)))
     ibd_check = []
     for item in ibd:
         tic = item["ticker"]
@@ -246,7 +315,7 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         sc = by_sym.get(tic)
         if sc is None:
             gs, _, gl = group_info(tic)
-            sc = score_long(techs[tic], funds.get(tic), rs[tic], ud[tic], ud_grade(ud[tic]), gs, gl, portfolio)
+            sc = score_long(techs[tic], funds.get(tic), rs[tic], ud[tic], ud_grade(ud[tic]), gs, gl, portfolio, odds.get(tic))
         ibd_check.append({**item, "scored": sc})
     shorts: list[Scored] = []
     for s, ss in shorts_raw.items():
@@ -331,7 +400,8 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         "generated_at": started.isoformat(), "session": session, "asof": asof,
         "regime": regime, "long_allowed": long_ok, "short_allowed": short_ok,
         "indexes": idx, "alerts": alerts, "buyable": buyable, "watchlist": watch,
-        "shorts": short_ideas, "rejected": rejected, "ibd_check": ibd_check,
+        "shorts": short_ideas, "rejected": rejected, "ibd_check": ibd_check, "ranking": ranking,
+        "model": _model_summary(model),
         "macro": macro, "groups": group_table[:40], "backtest": _load_backtest(out_dir), "n_groups": n_groups,
         "rank_universe": len(rankset), "liquid_universe": len(bars),
         "forming": [{"symbol": t.symbol, "rs": rs[t.symbol], "note": "; ".join(t.notes)} for t in forming[:15]],
@@ -395,9 +465,15 @@ def main(argv: list[str] | None = None) -> int:
         rank5 = {s: b for s, b in bars5.items() if rankable(b)}
         liq5 = [s for s, b in rank5.items() if is_liquid(b)]
         ib = fetch_many(list(INDEXES), period="5y")
-        res = run_backtest(rank5, liq5, [ib[s] for s in INDEXES], window=a.window)
+        res = _jsonable(run_backtest(rank5, liq5, [ib[s] for s in INDEXES], window=a.window))
         res["generated_at"] = datetime.now(UTC).isoformat()
         a.out.mkdir(parents=True, exist_ok=True)
+        from canslim.model import train  # noqa: PLC0415
+
+        model = train(res["trades"])
+        model["generated_at"] = res["generated_at"]
+        (a.out / "model.json").write_text(json.dumps(model, indent=1))
+        res["trades"] = res["trades"][-300:]
         (a.out / "backtest.json").write_text(json.dumps(_jsonable(res), indent=1))
         print(json.dumps(_jsonable(res["summary"]), indent=1))
         return 0

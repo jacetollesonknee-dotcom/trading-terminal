@@ -25,6 +25,7 @@ from typing import Any
 import numpy as np
 
 from canslim.bars import Bars
+from canslim.features import setup_features
 from canslim.indicators import sma
 from canslim.market import LONG_OK, analyze_index, combine
 from canslim.technicals import BREAKOUT_VOL, BUY_ZONE, find_base
@@ -44,6 +45,11 @@ class Trade:
     vol_ratio: float
     rs: int
     market_ok: bool
+    days: int = 0
+    mfe: float = 0.0               # best gain reached while open
+    ret_oneil: float = 0.0         # O'Neil exit variant (8-week hold rule)
+    outcome_oneil: str = ""
+    feats: dict[str, float] | None = None
 
 
 def regime_by_date(idx_bars: list[Bars], start: int) -> dict[date, bool]:
@@ -84,19 +90,47 @@ def rs_by_date(bars: dict[str, Bars], dates: list[date]) -> dict[date, dict[str,
     return res
 
 
-def simulate(b: Bars, i: int) -> tuple[int, float, str]:
+def simulate(b: Bars, i: int) -> tuple[int, float, str, float]:
+    """-7% stop / +20% target / 60 sessions. Returns (exit idx, return, how, max gain)."""
     entry = b.close[i]
+    mfe = 0.0
     for j in range(i + 1, min(len(b), i + 1 + HOLD)):
         if b.low[j] <= entry * (1 - STOP):
-            return j, -STOP, "stop"
+            return j, -STOP, "stop", mfe
+        mfe = max(mfe, b.high[j] / entry - 1)
         if b.high[j] >= entry * (1 + TARGET):
-            return j, TARGET, "target"
+            return j, TARGET, "target", mfe
     j = min(len(b) - 1, i + HOLD)
-    return j, float(b.close[j] / entry - 1), "time"
+    return j, float(b.close[j] / entry - 1), "time", mfe
+
+
+def simulate_oneil(b: Bars, i: int) -> tuple[float, str]:
+    """O'Neil's sell rules: -7% stop; take +20-25% profits, EXCEPT a stock that gains
+    20% within 3 weeks of the breakout is held for 8 weeks (then a stop at breakeven).
+    Otherwise exit after 60 sessions."""
+    entry = b.close[i]
+    fast = None
+    end = min(len(b) - 1, i + HOLD)
+    for j in range(i + 1, end + 1):
+        if fast is None:
+            if b.low[j] <= entry * (1 - STOP):
+                return -STOP, "stop"
+            if b.high[j] >= entry * (1 + TARGET):
+                if j - i <= 15:
+                    fast = j  # 8-week hold rule kicks in
+                else:
+                    return TARGET, "target"
+        else:
+            if b.low[j] <= entry:
+                return 0.0, "breakeven stop (8-wk hold)"
+            if j - i >= 40:
+                return float(b.close[j] / entry - 1), "8-week hold"
+    return float(b.close[end] / entry - 1), "time" if fast is None else "8-week hold"
 
 
 def run_backtest(bars: dict[str, Bars], liquid: list[str], idx_bars: list[Bars], window: int = 250) -> dict[str, Any]:
     dates = idx_bars[0].dates
+    bench = idx_bars[-1]
     start = max(230, len(dates) - window)
     regime = regime_by_date(idx_bars, start)
     rsd = rs_by_date(bars, dates)
@@ -115,13 +149,18 @@ def run_backtest(bars: dict[str, Bars], liquid: list[str], idx_bars: list[Bars],
             base = find_base(b, i - 1)
             if base is None or not (b.close[i - 1] < base.pivot <= b.close[i] <= base.pivot * (1 + BUY_ZONE)):
                 continue
-            j, r, how = simulate(b, i)
+            j, r, how, mfe = simulate(b, i)
+            r2, how2 = simulate_oneil(b, i)
             last_exit = j
-            trades.append(Trade(s, d, float(b.close[i]), b.dates[j], r, how, base.kind,
-                                float(b.volume[i] / v50[i - 1]), rsd.get(d, {}).get(s, 0), regime.get(d, False)))
+            vr = float(b.volume[i] / v50[i - 1])
+            rs_i = rsd.get(d, {}).get(s, 0)
+            mk = regime.get(d, False)
+            feats = setup_features(b, bench, i, base, rs_i, vr, mk)
+            trades.append(Trade(s, d, float(b.close[i]), b.dates[j], r, how, base.kind, vr, rs_i, mk,
+                                j - i, mfe, r2, how2, feats))
     return {"params": {"stop": STOP, "target": TARGET, "hold_days": HOLD, "window_days": window,
                        "from": str(dates[start - 1]), "to": str(dates[-1]), "stocks": len(liquid)},
-            "summary": summarize(trades), "trades": [asdict(t) for t in trades[-300:]],
+            "summary": summarize(trades), "trades": [asdict(t) for t in trades],
             "caveats": ["survivorship bias (today's listed, liquid stocks)",
                         "no point-in-time fundamentals: C, A, I not tested",
                         "no slippage/commissions; stop assumed filled at -7%",
@@ -140,7 +179,16 @@ def _stats(ts: list[Trade]) -> dict[str, Any]:
         "hit_target": round(100 * sum(t.outcome == "target" for t in ts) / len(ts), 1),
         "stopped": round(100 * sum(t.outcome == "stop" for t in ts) / len(ts), 1),
         "profit_factor": round(sum(wins) / sum(losses), 2) if losses and sum(losses) > 0 else None,
+        "avg_days": round(statistics.mean(t.days for t in ts), 1),
+        "oneil_avg_ret": round(100 * statistics.mean(t.ret_oneil for t in ts), 2),
+        "oneil_profit_factor": _pf([t.ret_oneil for t in ts]),
     }
+
+
+def _pf(rets: list[float]) -> float | None:
+    w = sum(r for r in rets if r > 0)
+    lo = -sum(r for r in rets if r <= 0)
+    return round(w / lo, 2) if lo > 0 else None
 
 
 def summarize(ts: list[Trade]) -> dict[str, Any]:

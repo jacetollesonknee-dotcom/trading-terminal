@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from datetime import date, timedelta
 
 import numpy as np
@@ -160,12 +161,16 @@ def test_unverified_earnings_are_never_buyable() -> None:
          0.80, 74),
         ("Net income – Non-GAAP 6,679 6,312 6% Earnings per share – Non-GAAP (1) 7.48 7.02 7% (1)",
          7.48, None),
-        ("GAAP and non-GAAP earnings per diluted share were $2.70 and $2.68, respectively.", 2.68, None),
-        ("Diluted earnings per share was $0.50 per share on a GAAP basis. Adjusted diluted earnings per share "
+        ("GAAP and non-GAAP earnings per diluted share were $2.70 and $2.68, respectively.",
+         2.68, None),
+        ("Diluted earnings per share was $0.50 per share on a GAAP basis. "
+         "Adjusted diluted earnings per share "
          "(diluted earnings per share calculated with adjusted net income) were $1.21. "
          "Adjusted diluted earnings per share $3.50-3.55 $3.82-3.86", 1.21, None),
-        ("Non-GAAP net income / earnings per share $ 3,471 $ 2.09 $ 2,760 $ 1.66 $ 1,965 $ 1.20", 2.09, None),
-        ("adjusted net earnings of $1.11 billion, or $4.84 per diluted share, for the quarter", 4.84, None),
+        ("Non-GAAP net income / earnings per share $ 3,471 $ 2.09 $ 2,760 $ 1.66 $ 1,965 $ 1.20",
+         2.09, None),
+        ("adjusted net earnings of $1.11 billion, or $4.84 per diluted share, for the quarter",
+         4.84, None),
         ("Non-GAAP EPS of $0.88, up 35% year-over-year", 0.88, 35),
     ],
 )
@@ -185,3 +190,25 @@ def test_yoy_prefers_year_ago_column_and_detects_split() -> None:
     g, how = yoy_growth(rels, 0)
     assert g == pytest.approx(41.67, abs=0.1)
     assert "split 1:4" in how
+
+
+def test_size_band_scales_with_signal_strength() -> None:
+    weak = size_for(9, 100.0, 100_000, quintile=1)
+    strong = size_for(9, 100.0, 100_000, quintile=5)
+    mid = size_for(7, 100.0, 100_000, quintile=None)
+    assert weak and strong and mid
+    assert weak.size_pct == pytest.approx(8.0)       # bottom of the 8-12% FULL band
+    assert strong.size_pct <= 1.0 / 0.07 + 1e-9      # 1% risk cap binds before 12%
+    assert strong.size_pct > weak.size_pct
+    assert mid.size_pct == pytest.approx(6.0)        # MEDIUM band midpoint without a model
+
+
+def test_calibration_never_extrapolates() -> None:
+    from canslim.model import calibrated  # noqa: PLC0415
+
+    m = {"calibration": {"logit_range": [-2.0, -0.5], "hit": [1.0, 0.0],
+                         "win": [0.0, 0.0], "ret": [1.0, 0.0]}}
+    lo = calibrated(m, 0.001)[0]
+    hi = calibrated(m, 0.999)[0]
+    assert lo == pytest.approx(100 / (1 + math.exp(2.0)))
+    assert hi == pytest.approx(100 / (1 + math.exp(0.5)))

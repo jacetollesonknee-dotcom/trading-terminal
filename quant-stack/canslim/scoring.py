@@ -58,28 +58,83 @@ class Scored:
     short: ShortSetup | None = None
     fund: Fundamentals | None = None
     notes: list[str] = field(default_factory=list)
+    odds: Odds | None = None
+    plan: Plan | None = None
 
 
-def size_for(score: int, entry: float, portfolio: float, *, stop_pct: float = STOP_PCT, short: bool = False) -> Sizing | None:
+BANDS = {"FULL": (8.0, 12.0), "MEDIUM": (5.0, 7.0), "STARTER": (3.0, 4.0)}
+
+
+def size_for(score: int, entry: float, portfolio: float, *, stop_pct: float = STOP_PCT,
+             short: bool = False, quintile: int | None = None) -> Sizing | None:
+    """Two layers, as specified:
+
+    1. **Signal alignment** picks the tier: 9-10 strong factors FULL (8-12%),
+       7-8 MEDIUM (5-7%), 5-6 STARTER (3-4%), < 5 no position.
+    2. **Signal strength** picks the spot inside the tier's band: the setup's
+       probability quintile from the backtest-fitted model (5 = strongest) maps
+       linearly from the bottom of the band (quintile 1-2) to the top (quintile 5).
+       Without a model the band midpoint is used.
+
+    Every position is then capped so size x stop distance <= 1.0% of capital.
+    """
     if score >= 9:
-        tier, pct, band = "FULL", 10.0, "8-12%"
+        tier = "FULL"
     elif score >= 7:
-        tier, pct, band = "MEDIUM", 6.0, "5-7%"
+        tier = "MEDIUM"
     elif score >= 5:
-        tier, pct, band = "STARTER", 3.5, "3-4%"
+        tier = "STARTER"
     else:
         return None
+    lo, hi = BANDS[tier]
+    frac = 0.5 if quintile is None else max(0.0, min(1.0, (quintile - 2) / 3))
+    pct = round(lo + (hi - lo) * frac, 1)
     pct = min(pct, MAX_RISK_PCT / stop_pct)
     stop = entry * (1 + stop_pct) if short else entry * (1 - stop_pct)
     stop_max = entry * (1 + STOP_MAX_PCT) if short else entry * (1 - STOP_MAX_PCT)
     shares = math.floor(portfolio * pct / 100 / entry) if entry > 0 else 0
-    return Sizing(tier, pct, band, round(entry, 2), round(stop, 2), round(stop_max, 2),
+    return Sizing(tier, pct, f"{lo:g}-{hi:g}%", round(entry, 2), round(stop, 2), round(stop_max, 2),
                   round(pct * stop_pct, 2), shares)
+
+
+@dataclass
+class Odds:
+    """Setup odds from the backtest-fitted model, calibrated on trades it never saw."""
+    quintile: int                 # 1 (weakest) - 5 (strongest)
+    hit_target_pct: float         # P(+20% before -7%) in that quintile, out-of-sample
+    profit_pct: float             # share of those trades that made money
+    avg_ret_pct: float            # average result with O'Neil's exits
+    raw_score: float              # model's raw probability (for ranking only)
+
+
+@dataclass
+class Plan:
+    entry_low: float
+    entry_high: float
+    trigger: str
+    stop: float
+    stop_max: float
+    target1: float
+    target2: float
+    exits: str
+
+
+def trade_plan(pivot: float, avg_vol: float, entry: float | None = None) -> Plan:
+    e = entry if entry is not None else pivot
+    return Plan(
+        entry_low=round(pivot, 2), entry_high=round(pivot * 1.05, 2),
+        trigger=f"price >= {pivot:,.2f} on volume >= {1.4 * avg_vol:,.0f} sh (1.4x avg; ~{0.4 * 1.4 * avg_vol:,.0f} by 11:00 ET)",
+        stop=round(e * (1 - STOP_PCT), 2), stop_max=round(e * (1 - STOP_MAX_PCT), 2),
+        target1=round(e * 1.20, 2), target2=round(e * 1.25, 2),
+        exits=("sell at the 7% stop, no exceptions; take most profits at +20-25%, unless +20% comes within "
+               "3 weeks of the breakout - then hold 8 weeks; sell on a heavy-volume close below the 50-day "
+               "or a close back under the pivot that fails to recover"),
+    )
 
 
 def score_long(
     t: StockTech, f: Fundamentals | None, rs: int, ud: float, ud_g: str,
-    group_strong: bool | None, group_label: str, portfolio: float,
+    group_strong: bool | None, group_label: str, portfolio: float, odds: Odds | None = None,
 ) -> Scored:
     eps = f.latest_eps_yoy if f else None
     rev = f.latest_rev_yoy if f else None
@@ -141,7 +196,8 @@ def score_long(
     else:
         actionable = t.status in ("BREAKOUT", "IN_BUY_ZONE", "BACK_IN_BUY_ZONE")
         reason = "buyable now (in buy zone)" if actionable else "watchlist - needs volume breakout"
-    sz = size_for(score, entry, portfolio) if score >= 5 else None
+    sz = size_for(score, entry, portfolio, quintile=odds.quintile if odds else None) if score >= 5 else None
+    plan = trade_plan(b.pivot, t.avg_vol50, entry if t.status in ("BREAKOUT", "IN_BUY_ZONE", "BACK_IN_BUY_ZONE") else None) if b else None
     notes = list(t.notes)
     if f and f.roe_pct is not None and f.roe_pct < 17:
         notes.append(f"ROE {f.roe_pct:.0f}% < 17%")
@@ -150,7 +206,7 @@ def score_long(
     if t.rsi14 > 85 and t.status == "BREAKOUT":
         notes.append("RSI > 85 on breakout - climax risk")
     return Scored(t.symbol, "long", factors, score, actionable, reason, sz, rs, ud_g,
-                  group_label, tech=t, fund=f, notes=notes)
+                  group_label, tech=t, fund=f, notes=notes, odds=odds, plan=plan)
 
 
 def score_short(s: ShortSetup, f: Fundamentals | None, rs: int, group_weak: bool | None,

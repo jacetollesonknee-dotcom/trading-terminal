@@ -41,7 +41,7 @@ direction is authoritative unless you find a data error.
    - Upload the new data file: `Artifact` publish with `url` = that url,
      `file_path` = `quant-stack/reports/canslim/dashboard.json`, and `asset: true`.
      Note the `/_blob/<id>` it returns.
-   - `ArtifactData` `action: "list"`, `collection: "datasets"`. Save `{doc_id: version}` for all 12 datasets
+   - `ArtifactData` `action: "list"`, `collection: "datasets"`. Save `{doc_id: version}` for every dataset (15 today)
      to `/tmp/versions.json`.
    - `uv run python -m canslim dashboard-writes --blob /_blob/<id> --versions /tmp/versions.json --session <pre|post>`,
      then pass its output as `writes` to `ArtifactData` `action: "batch"` on the same url.

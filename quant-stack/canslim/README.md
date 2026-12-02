@@ -44,6 +44,28 @@ Longs are listed only in a Confirmed Uptrend. Shorts are listed only in a
 Confirmed Downtrend. Otherwise the report recommends cash and lists a
 "ready list" and a "short radar" to monitor.
 
+## Setup ranking, odds, trade plans and sizing
+
+- **Ranking:** every liquid setup with a base (RS 70+) is scored. Strict CAN SLIM passes come first, then the
+  signal-alignment tier (9-10 / 7-8 / 5-6 / <5), then backtested odds. Each row carries its trade plan:
+  - entry zone: pivot to +5%;
+  - trigger: price at or above the pivot on volume at least 1.4x average, with an intraday pace hint;
+  - stop: 7% below entry, never more than 8%;
+  - targets: +20% and +25%;
+  - exit rules, including the 8-week hold rule.
+- **Odds** (`model.py`, `features.py`): a logistic model fitted on the backtest's breakouts predicts the chance
+  of reaching +20% before -7%. It is checked walk-forward (fit on the older 70%, tested on the newest 30%) and
+  Platt-calibrated on that unseen 30%, so the probabilities shown per stock are the out-of-sample hit rates,
+  capped to the range that was validated. Setups not yet at their pivot are scored as if they broke out there
+  on the minimum 1.4x volume. Fundamentals are not in the model (no point-in-time EPS history); they stay hard
+  gates.
+- **Sizing:** two layers.
+  1. Signals aligned set the tier: FULL 8-12%, MEDIUM 5-7%, STARTER 3-4%.
+  2. Signal strength (the setup's odds quintile) sets the spot inside that band.
+
+  Every position is then capped at 1% of capital at risk.
+- `python -m canslim backtest` reruns the 4-year test and refits the model (`reports/canslim/model.json`).
+
 ## Rules checked against the sources
 
 **From *How to Make Money in Stocks* (O'Neil):**
