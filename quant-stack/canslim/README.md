@@ -71,9 +71,25 @@ Confirmed Downtrend. Otherwise the report recommends cash and lists a
 
 The rules are also cross-checked daily against IBD's own *Stock Market Today* show. The engine reads the "In Focus" names from the podcast feed and scores each one; the agent layer transcribes the episode.
 
-## Adjusted EPS (recommended)
+## Adjusted EPS (no key needed)
 
-IBD rates earnings on adjusted EPS. Set `ALPHAVANTAGE_API_KEY` (a free key from alphavantage.co) and the engine uses adjusted EPS for C and A on up to 10 names per run, cached for 7 days. Without the key, GAAP EPS from SEC filings is used, which can fail stocks with one-time charges.
+IBD rates earnings on adjusted EPS. The engine reads it from each company's own earnings release: the
+Exhibit 99.1 press release filed with the SEC on Form 8-K (Item 2.02), or on a 6-K for foreign issuers
+(`adjusted_eps.py`). For each release it extracts the current-quarter adjusted / non-GAAP diluted EPS
+and its YoY change, using in order:
+1. the % stated in the release;
+2. the year-ago column, confirmed against the release from a year earlier (split-adjusted when needed);
+3. the year-ago release.
+
+A (annual growth) is the mean of each fiscal year's four quarterly YoY rates over 12 quarters, which keeps
+stock splits from distorting it. Parsed releases are cached in `canslim/meta/adj_eps.json`.
+
+GAAP figures from XBRL are used instead in three cases:
+- the company reports only GAAP (for example Netflix, Costco, Alphabet, Meta);
+- the newest release couldn't be parsed, so an older quarter is never used as current;
+- there are fewer than 12 quarters.
+
+The report labels the source of every EPS figure. `ALPHAVANTAGE_API_KEY` remains an optional fallback.
 
 ## Alerts emitted
 

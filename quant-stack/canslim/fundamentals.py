@@ -59,9 +59,11 @@ class Fundamentals:
     adj_q_eps_yoy: list[float | None] = field(default_factory=list)
     adj_annual_growth: list[float | None] = field(default_factory=list)
 
+    adj_source: str = ""
+
     @property
     def eps_basis(self) -> str:
-        return "adjusted" if self.adj_q_eps_yoy else "GAAP"
+        return f"adjusted ({self.adj_source})" if self.adj_q_eps_yoy else "GAAP"
 
     @property
     def latest_eps_yoy(self) -> float | None:
@@ -305,6 +307,7 @@ class AlphaVantageEPS:
             ann = ann[1:]  # first row is the in-progress fiscal year
         a = [_f(x.get("reportedEPS")) for x in ann][:5][::-1]
         f.adj_annual_growth = [None] + [_growth(a[i], a[i - 1]) for i in range(1, len(a))]
+        f.adj_source = "Alpha Vantage"
 
 
 def _f(x: Any) -> float | None:

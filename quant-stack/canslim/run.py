@@ -7,15 +7,18 @@ Writes ``reports/canslim/<date>-<session>.md`` + ``.json`` and updates
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import statistics
 import sys
+from collections import Counter
 from dataclasses import asdict, is_dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+from canslim.adjusted_eps import AdjustedEPS, build_profile
 from canslim.dashboard import write as write_dashboard
 from canslim.data import fetch_extended_quote, fetch_many
 from canslim.fundamentals import AlphaVantageEPS, EdgarClient, Fundamentals
@@ -57,6 +60,24 @@ def _jsonable(o: Any) -> Any:
     if isinstance(o, float) and (o != o or o in (float("inf"), float("-inf"))):
         return None
     return o
+
+
+def apply_release_eps(f: Fundamentals, adj: AdjustedEPS, cik: int | None) -> None:
+    """Fill adjusted EPS growth from the company's own earnings releases (SEC 8-K/6-K Ex-99)."""
+    if cik is None:
+        return
+    p = build_profile(adj, cik)
+    if p is None or not p.current or not p.q_yoy or p.q_yoy[-1] is None:
+        if p is not None and not p.current:
+            f.adj_source = "stale"  # newest release not parsed: keep GAAP rather than an old quarter
+        return
+    f.adj_q_labels = p.q_dates[-4:]
+    f.adj_q_eps_yoy = p.q_yoy[-4:]
+    if len(p.annual) == 3 and all(x is not None for x in p.annual):
+        f.adj_annual_growth = [None, *p.annual]
+    f.adj_source = f"company releases, {p.method}"
+    if f.error:
+        f.error = None  # foreign filer rescued by its own releases
 
 
 def _load_backtest(out_dir: Path) -> dict[str, Any] | None:
@@ -122,13 +143,19 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
     if missing:
         msg = f"index data unavailable: {missing}"
         raise RuntimeError(msg)
+    allbars = fetch_many(universe)
+    # The session date is the last date most stocks agree on. Yahoo sometimes
+    # publishes index bars a session ahead of (or behind) stock bars; line the
+    # indexes up to the stocks instead of dropping the stocks.
+    last_dates = Counter(b.dates[-1] for b in allbars.values() if len(b))
+    asof = last_dates.most_common(1)[0][0] if last_dates else idx_bars["^GSPC"].dates[-1]
+    for s, b in list(idx_bars.items()):
+        k = sum(1 for d in b.dates if d <= asof)
+        idx_bars[s] = b.upto(k)
     idx = [analyze_index(idx_bars[s], n) for s, n in INDEXES.items()]
     regime = combine(idx)
     bench = idx_bars["^GSPC"]
-    asof = idx[0].asof
     macro = build_macro(asof)
-
-    allbars = fetch_many(universe)
     allbars = {s: b for s, b in allbars.items() if b.dates[-1] == asof}
     rankset = {s: b for s, b in allbars.items() if rankable(b)}
     rs_raw = {s: ibd_style_rs_raw(b.close) for s, b in rankset.items()}
@@ -188,16 +215,21 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         need_f = list(dict.fromkeys(ibd_in + long_c[:max_fund] + short_pool))
         funds: dict[str, Fundamentals] = {}
         av = AlphaVantageEPS(CACHE, os.environ.get("ALPHAVANTAGE_API_KEY"), budget=10)
+        adj = AdjustedEPS(max_fetch=900)
         for s in need_f:
             try:
                 funds[s] = edgar.fundamentals(s)
             except Exception as e:
                 funds[s] = Fundamentals(s, error=str(e))
-            av.enrich(funds[s])
+            apply_release_eps(funds[s], adj, edgar.cik(s))
+            if not funds[s].adj_q_eps_yoy:
+                av.enrich(funds[s])
             if funds[s].error and funds[s].adj_q_eps_yoy:
                 funds[s].error = None  # foreign filer rescued by adjusted EPS
     finally:
         edgar.close()
+        with contextlib.suppress(Exception):
+            adj.close()
 
     longs: list[Scored] = []
     for s in long_c[:max_fund]:

@@ -218,6 +218,6 @@ def render_markdown(r: dict[str, Any]) -> str:
           "---",
           "<sub>Method: O'Neil CAN SLIM rules encoded deterministically. **Proxies, not IBD ratings:** RS = percentile of "
           "IBD-style weighted 12-mo return within the scanned universe; Up/Down-vol grade stands in for Acc/Dist; Group = SEC SIC "
-          "industry ranked by median member RS. EPS is GAAP diluted from SEC EDGAR (IBD uses adjusted EPS). 'I' (institutional "
+          "industry ranked by median member RS. EPS is adjusted (non-GAAP) from each company's own SEC-filed earnings release where it can be parsed, otherwise GAAP from XBRL; the basis is shown per stock. 'I' (institutional "
           "sponsorship) is not machine-verified. Index volume from Yahoo (Nasdaq Composite / S&P 500). Not investment advice.</sub>"]
     return "\n".join(L) + "\n"

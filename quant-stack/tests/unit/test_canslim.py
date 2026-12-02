@@ -151,3 +151,37 @@ def test_unverified_earnings_are_never_buyable() -> None:
                         annual_growth=[None, 30, 35, 40])
     ok = score_long(t, good, 95, 1.6, "A", True, "g", 1e5)
     assert ok.actionable and ok.sizing is not None
+
+
+@pytest.mark.parametrize(
+    ("text", "eps", "yoy"),
+    [
+        ("GAAP Diluted EPS of $0.79, up 61% ● Adjusted Diluted EPS of $0.80, up 74% vs prior year",
+         0.80, 74),
+        ("Net income – Non-GAAP 6,679 6,312 6% Earnings per share – Non-GAAP (1) 7.48 7.02 7% (1)",
+         7.48, None),
+        ("GAAP and non-GAAP earnings per diluted share were $2.70 and $2.68, respectively.", 2.68, None),
+        ("Diluted earnings per share was $0.50 per share on a GAAP basis. Adjusted diluted earnings per share "
+         "(diluted earnings per share calculated with adjusted net income) were $1.21. "
+         "Adjusted diluted earnings per share $3.50-3.55 $3.82-3.86", 1.21, None),
+        ("Non-GAAP net income / earnings per share $ 3,471 $ 2.09 $ 2,760 $ 1.66 $ 1,965 $ 1.20", 2.09, None),
+        ("adjusted net earnings of $1.11 billion, or $4.84 per diluted share, for the quarter", 4.84, None),
+        ("Non-GAAP EPS of $0.88, up 35% year-over-year", 0.88, 35),
+    ],
+)
+def test_release_eps_parsing(text: str, eps: float, yoy: float | None) -> None:
+    from canslim.adjusted_eps import parse_release  # noqa: PLC0415
+
+    got, got_yoy, _, _ = parse_release(text)
+    assert got == pytest.approx(eps)
+    assert got_yoy == (pytest.approx(yoy) if yoy is not None else None)
+
+
+def test_yoy_prefers_year_ago_column_and_detects_split() -> None:
+    from canslim.adjusted_eps import ReleaseEPS, yoy_growth  # noqa: PLC0415
+
+    rels = [ReleaseEPS("2026-11-20", 0.34, None, [0.24], ""),
+            ReleaseEPS("2025-11-20", 0.96, None, [], "")]  # pre-split figure (4:1)
+    g, how = yoy_growth(rels, 0)
+    assert g == pytest.approx(41.67, abs=0.1)
+    assert "split 1:4" in how

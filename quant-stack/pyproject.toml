@@ -88,7 +88,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S", "ARG", "PLR2004", "PT018"]
+"tests/**" = ["S", "ARG", "PLR2004", "PT018", "RUF001"]
 # config/secrets.py exposes a small CLI for token seeding. CLI output is print, not log.
 "config/secrets.py" = ["T201"]
 # CLI modules are allowed to print and to use deferred imports inside the dispatch table.
