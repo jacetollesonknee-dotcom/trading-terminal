@@ -9,6 +9,12 @@ direction is authoritative unless you find a data error.
 1. **Get the code.**
    - `cd` to the `trading-terminal` checkout, cloning it if it is missing.
    - `git fetch origin claude/can-slim-analysis-35n8ul && git checkout claude/can-slim-analysis-35n8ul && git pull --ff-only`
+1b. **Post-market only: restore the tracking history** (skip in the pre-market session). Scheduled runs may
+   lack git push access, so the dashboard also carries the full ledger and IBD log.
+   - `Artifact` `action: "read"` on https://claude.ai/artifact/AmkV3peJDVntsSxWvodWkv, then
+     `ArtifactData` `action: "get"`, `collection: "datasets"`, `doc_id: "ledger"`: its `source.url` is
+     `/_blob/<id>`. `Artifact` `action: "read"` with `path: "<id>"` saves that file locally.
+   - `uv run python -m canslim restore-tracking <saved file>` (merges; never deletes rows).
 2. **Run the engine.**
    - `cd quant-stack && uv sync --extra dev -q`
    - `uv run python -m canslim run --session <pre|post>`
@@ -26,6 +32,19 @@ direction is authoritative unless you find a data error.
      - IBD uses a different base read.
    - The strict rules still decide. Never upgrade a name because IBD likes it.
    - For any IBD name that fails **C/A on GAAP only**, look up adjusted EPS in the company's latest earnings release (SEC 8-K Exhibit 99.1) and state whether the stock passes on IBD's adjusted basis.
+2c. **Post-market only: graded ledger and IBD agreement.** (The pre-market session skips this step.)
+   - The engine's post run already graded every open ledger row and issued new rows for today's buyable
+     ideas and ready-list triggers (`reports/canslim/ledger.json`; rules in `canslim/ledger.py`). Do not
+     edit ledger rows by hand.
+   - Record IBD's side for today from the show (step 2b) or IBD's market commentary:
+     `uv run python -m canslim ibd-log --date <session date> --market "<IBD market status>" --stock "TICKER=<IBD call>|<reason>" ...`
+     with one `--stock` per stock IBD featured today. Reason codes, only where IBD and the engine disagree:
+     `GAAP vs adjusted EPS`, `early entry`, `base read`, `FTD/distribution count`, `data error`, `other`.
+     Add `--market-reason` when IBD's market status differs from the engine's.
+   - The engine pre-fills a suggested reason from its own data; confirm or correct it. The engine's market call
+     stays authoritative; this log only measures agreement.
+   - Then refresh the tracking tables in `dashboard.json` without rescanning, so the upload in step 3b carries
+     today's IBD side: `uv run python -m canslim dashboard-rebuild`
 3. **Add the agent layer to the report.** Edit `reports/canslim/<date>-<session>.md` in place; keep everything the engine wrote.
    - Replace the "Headline commentary" placeholder with 3-6 bullets: the latest IBD Big Picture / Market Wrap view if you can find it (otherwise equivalent reputable market-wrap coverage), what drove the session, and the next catalysts (Fed, CPI, big earnings). Cite source links.
    - For every **buyable** idea and the top 5 **ready-list** names:
@@ -41,7 +60,7 @@ direction is authoritative unless you find a data error.
    - Upload the new data file: `Artifact` publish with `url` = that url,
      `file_path` = `quant-stack/reports/canslim/dashboard.json`, and `asset: true`.
      Note the `/_blob/<id>` it returns.
-   - `ArtifactData` `action: "list"`, `collection: "datasets"`. Save `{doc_id: version}` for every dataset (16 today)
+   - `ArtifactData` `action: "list"`, `collection: "datasets"`. Save `{doc_id: version}` for every dataset (21 today)
      to `/tmp/versions.json`.
    - `uv run python -m canslim dashboard-writes --blob /_blob/<id> --versions /tmp/versions.json --session <pre-market|post-market>`,
      then pass its output as `writes` to `ArtifactData` `action: "batch"` on the same url.
@@ -55,10 +74,11 @@ direction is authoritative unless you find a data error.
    - If the push is rejected, `git pull --rebase` and retry, up to 4 times.
    On Fridays' post-market run, refresh the backtest before step 2:
    `uv run python -m canslim backtest` (about 2 minutes; the next scan picks it up).
-5. **Final message** (this becomes the phone notification), at most 8 lines:
+5. **Final message** (this becomes the phone notification), at most 9 lines; the last line is always the link:
    - the regime;
    - the alerts;
    - the buyable ideas with buy zone, stop and size (or "none");
    - the top 3 ready-list triggers (pivot plus the volume needed);
    - the stance;
-   - the dashboard link: https://claude.ai/artifact/AmkV3peJDVntsSxWvodWkv
+   - post-market only: the ledger record (triggered / hit rate / average gain and loss) and today's IBD agreement;
+   - last line, always: https://claude.ai/artifact/AmkV3peJDVntsSxWvodWkv

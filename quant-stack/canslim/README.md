@@ -66,6 +66,27 @@ Confirmed Downtrend. Otherwise the report recommends cash and lists a
   Every position is then capped at 1% of capital at risk.
 - `python -m canslim backtest` reruns the 4-year test and refits the model (`reports/canslim/model.json`).
 
+## Track record, IBD agreement and nightly fixes
+
+- **Ledger** (`ledger.py`, `reports/canslim/ledger.json`): the post-market run issues a row for every buyable
+  idea and ready-list trigger (date, ticker, pivot, buy zone, stop, size tier, market status) and grades every
+  open row on completed sessions:
+  - triggered on a close in the buy zone on 1.4x volume, or not triggered;
+  - stopped at -7% (gap below -8% records the open), +20% target (+25% noted), 60-session time exit, or open.
+
+  Ranked setups that fail a rule are graded as research and never count in the record.
+- **IBD log** (`ibd_log.py`, `reports/canslim/ibd_log.json`): the engine's market status and its verdict on
+  each IBD-featured stock, beside IBD's call (recorded with `python -m canslim ibd-log`), with a reason for
+  every disagreement: GAAP vs adjusted EPS, early entry, base read, FTD/distribution count, or data error.
+  The engine's call stays authoritative.
+- `dashboard.json` carries the record (triggers, hit rate, average gain and loss), the agreement rates, the
+  improvement log and full copies of the ledger and log (`restore-tracking` rebuilds them in a run without
+  git history).
+- **Nightly improvement run** (`NIGHTLY.md`, 19:00 MT): one item per night, a failing test first, then the
+  fix, as a pull request from a `canslim-fix/...` branch. Never pushed to the reporting branch. Thresholds
+  change only through a merged PR with a before/after backtest (`backtest --period 10y --no-model`) that
+  reports 2022 onward separately.
+
 ## Rules checked against the sources
 
 **From *How to Make Money in Stocks* (O'Neil):**

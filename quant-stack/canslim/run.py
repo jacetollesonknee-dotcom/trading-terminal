@@ -21,6 +21,8 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
+from canslim import ibd_log as ibdlog_mod
+from canslim import ledger as ledger_mod
 from canslim.adjusted_eps import AdjustedEPS, build_profile
 from canslim.bars import Bars
 from canslim.dashboard import write as write_dashboard
@@ -129,7 +131,7 @@ def _load_backtest(out_dir: Path) -> dict[str, Any] | None:
     if not f.exists():
         return None
     d = json.loads(f.read_text())
-    return {k: d.get(k) for k in ("params", "summary", "caveats", "generated_at")}
+    return {k: d.get(k) for k in ("params", "summary", "summary_2022_on", "caveats", "generated_at")}
 
 
 def stance(regime: Regime, idx: list[IndexStatus], n_long: int, n_short: int) -> str:
@@ -436,11 +438,33 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
             if action != "hold":
                 alerts.append(f"POSITION {sym}: {action} ({gain:+.1f}%)")
 
+    # ── graded ledger + IBD agreement log (written by the post-market run only) ──
+    ledger_f, ibdlog_f = out_dir / "ledger.json", out_dir / "ibd_log.json"
+    ledger_rows = ledger_mod.load(ledger_f)
+    ibd_rows = ibdlog_mod.load(ibdlog_f)
+    if session == "post":
+        need = [r["ticker"] for r in ledger_rows if r["status"] in ("pending", "open") and r["ticker"] not in allbars]
+        lbars = dict(allbars)
+        if need:
+            lbars.update(fetch_many(list(dict.fromkeys(need))))
+        ledger_mod.grade(ledger_rows, lbars)
+        listed = {x.symbol for x in buyable} | {x.symbol for x in watch}
+        ideas = [("buy", x) for x in buyable] + [("ready", x) for x in watch]
+        ideas += [("ranked", x) for x in ranking if x.symbol not in listed][:10]
+        ledger_mod.issue(ledger_rows, asof, regime.value, ideas)
+        ledger_mod.save(ledger_f, ledger_rows)
+        ibdlog_mod.record_engine_side(ibd_rows, asof.isoformat(), regime.value, ibd, long_ok)
+        ibdlog_mod.save(ibdlog_f, ibd_rows)
+    imp_f = out_dir / "improvements.json"
+    improvements = json.loads(imp_f.read_text()) if imp_f.exists() else []
+
     result = {
         "generated_at": started.isoformat(), "session": session, "asof": asof,
         "regime": regime, "long_allowed": long_ok, "short_allowed": short_ok,
         "indexes": idx, "alerts": alerts, "buyable": buyable, "watchlist": watch,
         "shorts": short_ideas, "rejected": rejected, "ibd_check": ibd_check, "ranking": ranking, "live_checks": live_checks,
+        "ledger": ledger_rows, "ledger_stats": ledger_mod.stats(ledger_rows),
+        "ibd_log": ibd_rows, "ibd_agreement": ibdlog_mod.agreement(ibd_rows), "improvements": improvements,
         "model": _model_summary(model),
         "macro": macro, "groups": group_table[:40], "backtest": _load_backtest(out_dir), "n_groups": n_groups,
         "rank_universe": len(rankset), "liquid_universe": len(bars),
@@ -482,11 +506,60 @@ def main(argv: list[str] | None = None) -> int:
     bt = sub.add_parser("backtest", help="walk-forward backtest of the breakout rules (5y data)")
     bt.add_argument("--out", type=Path, default=DEFAULT_OUT)
     bt.add_argument("--window", type=int, default=1000, help="test window in sessions")
+    bt.add_argument("--period", default="5y", help="price history to fetch (5y default; 10y for threshold reviews)")
+    bt.add_argument("--no-model", action="store_true", help="evaluate only; don't refit or overwrite model.json")
     dw = sub.add_parser("dashboard-writes", help="print the ArtifactData batch that points the dashboard at a new upload")
     dw.add_argument("--blob", required=True, help="the /_blob/<id> url the upload returned")
     dw.add_argument("--versions", required=True, type=Path, help="JSON {dataset_id: version} from a list of 'datasets'")
     dw.add_argument("--session", default="post-market")
+    il = sub.add_parser("ibd-log", help="record IBD's side of the day's comparison")
+    il.add_argument("--date", required=True, help="session date YYYY-MM-DD")
+    il.add_argument("--market", help="IBD's market status, e.g. 'Confirmed uptrend'")
+    il.add_argument("--market-reason", help="why it differs from the engine, if it does")
+    il.add_argument("--stock", action="append", default=[],
+                    help="TICKER=IBD call[|reason], e.g. 'VIK=watch|base read'")
+    il.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    rt = sub.add_parser("restore-tracking", help="merge ledger/IBD log/improvements from an uploaded dashboard.json")
+    rt.add_argument("src", type=Path)
+    sub.add_parser("dashboard-rebuild", help="refresh ledger/IBD/improvement tables in dashboard.json (no rescan)")
+    dd = sub.add_parser("dashboard-diff", help="did any number change between two dashboard.json files?")
+    dd.add_argument("before", type=Path)
+    dd.add_argument("after", type=Path)
     a = ap.parse_args(argv)
+    if a.cmd == "restore-tracking":
+        from canslim.dashboard import restore_tracking  # noqa: PLC0415
+
+        print(json.dumps(restore_tracking(a.src, DEFAULT_OUT)))
+        return 0
+    if a.cmd == "dashboard-rebuild":
+        from canslim.dashboard import refresh_tracking  # noqa: PLC0415
+
+        print(refresh_tracking(DEFAULT_OUT))
+        return 0
+    if a.cmd == "dashboard-diff":
+        from canslim.dashboard import numbers  # noqa: PLC0415
+
+        x, y = numbers(json.loads(a.before.read_text())), numbers(json.loads(a.after.read_text()))
+        changed = sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k))
+        print(("CHANGED " + str(len(changed))) if changed else "UNCHANGED")
+        for k in changed[:40]:
+            print(f"  {k}: {x.get(k)} -> {y.get(k)}")
+        return 0
+    if a.cmd == "ibd-log":
+        f = a.out / "ibd_log.json"
+        rows = ibdlog_mod.load(f)
+        stocks: dict[str, tuple[str, str | None]] = {}
+        for item in a.stock:
+            tic, _, rest = item.partition("=")
+            call, _, reason = rest.partition("|")
+            if reason and reason not in ibdlog_mod.REASONS:
+                print(f"[warn] reason '{reason}' is not one of {ibdlog_mod.REASONS}", file=sys.stderr)
+            stocks[tic.strip().upper()] = (call.strip(), reason.strip() or None)
+        rec = ibdlog_mod.set_ibd_side(rows, a.date, a.market, a.market_reason, stocks)
+        ibdlog_mod.save(f, rows)
+        print(json.dumps(rec, indent=1))
+        print(json.dumps(ibdlog_mod.agreement(rows), indent=1))
+        return 0
     if a.cmd == "dashboard-writes":
         vers = json.loads(a.versions.read_text())
         now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -501,21 +574,22 @@ def main(argv: list[str] | None = None) -> int:
         from canslim.backtest import run_backtest  # noqa: PLC0415
 
         tick = sec_listed(CACHE)
-        bars5 = fetch_many(tick, period="5y")
+        bars5 = fetch_many(tick, period=a.period)
         rank5 = {s: b for s, b in bars5.items() if rankable(b)}
         liq5 = [s for s, b in rank5.items() if is_liquid(b)]
-        ib = fetch_many(list(INDEXES), period="5y")
+        ib = fetch_many(list(INDEXES), period=a.period)
         res = _jsonable(run_backtest(rank5, liq5, [ib[s] for s in INDEXES], window=a.window))
         res["generated_at"] = datetime.now(UTC).isoformat()
         a.out.mkdir(parents=True, exist_ok=True)
         from canslim.model import train  # noqa: PLC0415
 
-        model = train(res["trades"])
-        model["generated_at"] = res["generated_at"]
-        (a.out / "model.json").write_text(json.dumps(model, indent=1))
+        if not a.no_model:
+            model = train(res["trades"])
+            model["generated_at"] = res["generated_at"]
+            (a.out / "model.json").write_text(json.dumps(model, indent=1))
         res["trades"] = res["trades"][-300:]
         (a.out / "backtest.json").write_text(json.dumps(_jsonable(res), indent=1))
-        print(json.dumps(_jsonable(res["summary"]), indent=1))
+        print(json.dumps({"full": res["summary"], "2022_on": res["summary_2022_on"], "params": res["params"]}, indent=1))
         return 0
     if a.cmd == "ibd":
         from canslim.ibd_feed import fetch_episodes, transcribe  # noqa: PLC0415

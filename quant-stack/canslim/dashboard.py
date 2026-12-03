@@ -40,6 +40,30 @@ def _idea(s: Scored, lst: str) -> dict[str, Any]:
     }
 
 
+def _tracking(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = {}
+    keep = ("issued", "ticker", "class", "market_status", "pivot", "buy_zone_top", "stop", "stop_max", "target1",
+            "target2", "size_tier", "size_pct", "score", "status", "triggered", "trigger_date", "entry", "outcome",
+            "exit_date", "ret_pct", "max_gain_pct", "reached_25", "sessions")
+    out["ledger"] = [{k: row.get(k) for k in keep} for row in sorted(
+        r.get("ledger") or [], key=lambda x: (x["issued"], x["ticker"]), reverse=True)][:300]
+    out["ledger_stats"] = [dict(x) for x in (r.get("ledger_stats") or [])]
+    out["ibd_log"] = [{
+        "date": d["date"], "engine_status": d.get("engine_status"), "ibd_status": d.get("ibd_status"),
+        "market_agree": d.get("market_agree"), "market_reason": d.get("market_reason") or "",
+        "stocks_compared": sum(1 for x in d.get("stocks", []) if x.get("agree") is not None),
+        "stocks_agree": sum(1 for x in d.get("stocks", []) if x.get("agree")),
+        "disagreements": "; ".join(f"{x['ticker']}: {x.get('reason') or 'unexplained'}"
+                                   for x in d.get("stocks", []) if x.get("agree") is False),
+    } for d in sorted(r.get("ibd_log") or [], key=lambda d: d["date"], reverse=True)][:120]
+    out["ibd_agreement"] = [dict(x) for x in (r.get("ibd_agreement") or [])]
+    out["improvements"] = [dict(x) for x in (r.get("improvements") or [])][-100:]
+    # full copies so a run without git access can restore its history from the dashboard
+    out["ledger_raw"] = [dict(x) for x in (r.get("ledger") or [])]
+    out["ibd_log_raw"] = [dict(x) for x in (r.get("ibd_log") or [])]
+    return out
+
+
 def build(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
     regime = r["regime"].value
     idx = r["indexes"]
@@ -88,6 +112,7 @@ def build(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
             "next_earnings": (x.fund.next_earnings_est or "") if x.fund else "",
         })
     out["live"] = [dict(c) for c in (r.get("live_checks") or [])]
+    out.update(_tracking(r))
     md = r.get("model") or {}
     v = md.get("validation") or {}
     out["calibration"] = [dict(q) for q in v.get("quintiles", [])]
@@ -144,3 +169,75 @@ def write(r: dict[str, Any], out_dir: Path) -> Path:
     f = out_dir / "dashboard.json"
     f.write_text(json.dumps(data, default=str, separators=(",", ":")))
     return f
+
+
+def refresh_tracking(out_dir: Path) -> Path:
+    """Rewrite only the ledger / IBD-agreement / improvement tables of an existing dashboard.json."""
+    from canslim import ibd_log, ledger  # noqa: PLC0415
+
+    f = out_dir / "dashboard.json"
+    data = json.loads(f.read_text())
+    rows = ledger.load(out_dir / "ledger.json")
+    log = ibd_log.load(out_dir / "ibd_log.json")
+    imp_f = out_dir / "improvements.json"
+    tracked = build_tracking(rows, log, json.loads(imp_f.read_text()) if imp_f.exists() else [])
+    data.update(tracked)
+    f.write_text(json.dumps(data, default=str, separators=(",", ":")))
+    return f
+
+
+def build_tracking(rows: list[dict[str, Any]], log: list[dict[str, Any]], imp: list[dict[str, Any]]) -> dict[str, Any]:
+    from canslim import ibd_log, ledger  # noqa: PLC0415
+
+    fake = {"ledger": rows, "ledger_stats": ledger.stats(rows), "ibd_log": log,
+            "ibd_agreement": ibd_log.agreement(log), "improvements": imp}
+    return dict(_tracking(fake))
+
+
+def numbers(obj: Any, path: str = "") -> dict[str, float]:
+    """Flatten every numeric value (timestamps excluded) for change detection."""
+    out: dict[str, float] = {}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in ("generated_at", "updated", "at"):
+                continue
+            out.update(numbers(v, f"{path}.{k}"))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            out.update(numbers(v, f"{path}[{i}]"))
+    elif isinstance(obj, (int, float)) and not isinstance(obj, bool):
+        out[path] = float(obj)
+    return out
+
+
+def restore_tracking(src: Path, out_dir: Path) -> dict[str, int]:
+    """Merge ledger / IBD log / improvements from an uploaded dashboard.json into ``out_dir``.
+
+    Rows are matched by ledger ``id`` and log ``date``; the copy that has progressed further
+    (more sessions graded, or IBD side filled) wins. Nothing is ever deleted.
+    """
+    from canslim import ibd_log, ledger  # noqa: PLC0415
+
+    d = json.loads(src.read_text())
+    counts = {}
+    rows = {r["id"]: r for r in ledger.load(out_dir / "ledger.json")}
+    for r in d.get("ledger_raw") or []:
+        mine = rows.get(r["id"])
+        if mine is None or (r.get("exit_date") or "", r.get("sessions") or 0) > (mine.get("exit_date") or "", mine.get("sessions") or 0):
+            rows[r["id"]] = r
+    ledger.save(out_dir / "ledger.json", sorted(rows.values(), key=lambda r: (r["issued"], r["ticker"])))
+    counts["ledger"] = len(rows)
+    log = {r["date"]: r for r in ibd_log.load(out_dir / "ibd_log.json")}
+    for r in d.get("ibd_log_raw") or []:
+        mine = log.get(r["date"])
+        if mine is None or (mine.get("ibd_status") is None and r.get("ibd_status") is not None):
+            log[r["date"]] = r
+    ibd_log.save(out_dir / "ibd_log.json", sorted(log.values(), key=lambda r: r["date"]))
+    counts["ibd_log"] = len(log)
+    imp_f = out_dir / "improvements.json"
+    imp = json.loads(imp_f.read_text()) if imp_f.exists() else []
+    seen = {(x.get("date"), x.get("pr")) for x in imp}
+    imp += [x for x in d.get("improvements") or [] if (x.get("date"), x.get("pr")) not in seen]
+    imp_f.write_text(json.dumps(imp, indent=1))
+    counts["improvements"] = len(imp)
+    return counts

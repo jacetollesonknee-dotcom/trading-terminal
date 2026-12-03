@@ -251,6 +251,9 @@ def render_markdown(r: dict[str, Any]) -> str:
               "", "| Slice | Trades | Win % | Avg trade | Hit +20% | Stopped | Profit factor | Avg days | O'Neil exits: avg / PF |",
               "|---|---|---|---|---|---|---|---|---|"]
         rows = [("All volume breakouts", sm["all"]), ("**+ M & L rules (uptrend, RS≥80)**", sm["rules (uptrend & RS>=80)"])]
+        s22 = bt.get("summary_2022_on") or {}
+        if s22 and pr.get("from", "9999") < "2022-01-01":
+            rows += [("2022 on: all breakouts", s22.get("all", {})), ("2022 on: + M & L rules", s22.get("rules (uptrend & RS>=80)", {}))]
         rows += [(f"base: {k}", v) for k, v in sm.get("base", {}).items()]
         for name, v in rows:
             if v.get("n"):
@@ -269,6 +272,27 @@ def render_markdown(r: dict[str, Any]) -> str:
             L.append(f"| {q['quintile']} | {q['n']} | {q['pred_hit_pct']}% | {q['actual_hit_pct']}% | {q['win_rate_pct']}% | "
                      f"{q['avg_ret_pct']:+.2f}% | {q['oneil_avg_ret_pct']:+.2f}% |")
         L.append("Strongest drivers: " + ", ".join(f"{d['feature']} ({d['weight']:+.2f})" for d in md.get("drivers", [])[:6]) + ".")
+    ls = r.get("ledger_stats") or []
+    if ls:
+        L += ["", "### Ledger record (every idea issued, graded on completed sessions)", "",
+              "| Scope | Issued | Triggered (1.4x vol) | Not triggered | Open | Hit +20% | Stopped -7% | Hit rate | Avg gain | Avg loss |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+        for x in ls:
+            L.append(f"| {x['scope']} | {x['issued']} | {x['triggered']} | {x['not_triggered']} | {x['open']} | {x['hit_target']} | "
+                     f"{x['stopped']} | {_f(x['hit_rate_pct'], 1) + '%' if x['hit_rate_pct'] is not None else 'n/a'} | {_f(x['avg_gain_pct'], 2, True)} | {_f(x['avg_loss_pct'], 2, True)} |")
+        new = [x for x in (r.get("ledger") or []) if x["issued"] == str(r["asof"])]
+        if new:
+            L.append("Issued today: " + ", ".join(f"{x['ticker']} ({x['class']}, pivot {x['pivot']:,.2f})" for x in new) + ".")
+    ag = r.get("ibd_agreement") or []
+    if ag:
+        L += ["", "### Engine vs IBD agreement", ""]
+        for x in ag:
+            L.append(f"- {x['scope']}: {x['agree']}/{x['compared']} agree"
+                     + (f" ({x['rate_pct']:.1f}%)" if x["rate_pct"] is not None else " (nothing compared yet)")
+                     + (f"; disagreement reasons: {x['top_reasons']}" if x.get("top_reasons") else ""))
+        today = next((d for d in (r.get("ibd_log") or []) if d["date"] == str(r["asof"])), None)
+        if today and today.get("ibd_status") is None:
+            L.append("- Today's IBD side not yet recorded (agent: `python -m canslim ibd-log`).")
     L += ["", f"## 4. Overall Portfolio Stance: **{r['stance']}**", "",
           "---",
           "<sub>Method: O'Neil CAN SLIM rules encoded deterministically. **Proxies, not IBD ratings:** RS = percentile of "
