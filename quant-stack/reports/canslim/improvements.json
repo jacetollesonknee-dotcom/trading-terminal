@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "date": "2026-12-04",
+  "item": "VIK: an intraday poke above the handle high (12/02 high 102.33, close 100.75) reset the cup-with-handle, so the pivot jumped from 101.76 to the August high 110.19 and the 12/03 close above the pivot was missed as a breakout attempt",
+  "rule": "Handle pivot = handle high + $0.10; only a close above it is a breakout (judged on 1.4x volume)",
+  "fix": "find_base keeps the handle when later bars only poke above its high intraday; regression tests on VIK's real bars",
+  "pr": "direct (interactive session)",
+  "status": "live",
+  "numbers_changed": true,
+  "backtest": "rules (uptrend & RS>=80): PF 1.43 -> 1.46, avg +1.73% -> +1.85%; cup-with-handle signals 586 -> 633"
+ }
+]

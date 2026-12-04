@@ -117,6 +117,20 @@ def find_base(b: Bars, e: int | None = None, bpw: int = 5) -> Base | None:
     if bl < e - wk(1):
         rpk = float(np.max(h[bl : e + 1]))
         r = next(i for i in range(bl, e + 1) if h[i] >= 0.995 * rpk)
+        if e - r < wk(1):
+            # The newest high may be only an intraday poke inside the handle: if no bar
+            # since the earlier handle high has CLOSED above it, that handle and its
+            # pivot still stand (a close above the pivot is the breakout, judged by the
+            # breakout check on the bars before it).
+            for j in range(1, wk(2) + 1):
+                if e + 1 - j <= bl:
+                    break
+                prior = float(np.max(h[bl : e + 1 - j]))
+                if float(np.max(c[e + 1 - j : e + 1])) <= prior:
+                    r2 = next(i for i in range(bl, e + 1 - j) if h[i] >= 0.995 * prior)
+                    if e - r2 >= wk(1):
+                        rpk, r = prior, r2
+                    break
         if wk(1) <= e - r <= wk(8) and r - bl >= wk(1):
             hlow = float(np.min(lo[r : e + 1]))
             hdepth = 1 - hlow / rpk
