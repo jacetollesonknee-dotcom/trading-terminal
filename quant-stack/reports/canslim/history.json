@@ -30,5 +30,13 @@
 "n_buy": 0,
 "n_watch": 0,
 "nasdaq": 24773.02
+},
+{
+"asof": "2026-12-08",
+"session": "post",
+"regime": "Confirmed Uptrend",
+"n_buy": 0,
+"n_watch": 0,
+"nasdaq": 24026.11
 }
 ]

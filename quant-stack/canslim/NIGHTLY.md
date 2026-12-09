@@ -1,3 +1,5 @@
+> **Superseded (2026-12-08):** the improvement step now runs inside the post-close routine (`ROUTINES.md` step 4). Bug fixes go live there; rule or signal changes run as test versions until approved. This file is kept for reference.
+
 # Nightly improvement run (19:00 MT, weekdays): research only
 
 One question decides everything here: **did the engine apply the rule correctly?**

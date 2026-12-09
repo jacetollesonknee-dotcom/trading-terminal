@@ -82,7 +82,8 @@ def build(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
         "state": s.state.value, "distribution_days": s.dd_count, "off_high_pct": _r(s.drawdown_pct, 1),
         "rally_day": s.rally_day, "ftd_date": str(s.ftd_date) if s.ftd_date else "",
         "ftd_gain_pct": _r(s.ftd_gain_pct), "ftd_notes": "; ".join(s.ftd_quality_notes),
-        "power_trend": s.power_trend,
+        "power_trend": s.power_trend, "line_in_sand": _r(s.line_in_sand),
+        "events_today": ", ".join(s.events_today),
     } for s in idx]
     mac = r.get("macro")
     out["macro"] = [{"series": x.label, "id": x.id, "value": _r(x.value), "asof": x.asof,
@@ -112,6 +113,8 @@ def build(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
             "next_earnings": (x.fund.next_earnings_est or "") if x.fund else "",
         })
     out["live"] = [dict(c) for c in (r.get("live_checks") or [])]
+    out["scan_funnel"] = [dict(x) for x in (r.get("funnel") or [])]
+    out["scan_misses"] = [dict(x) for x in (r.get("misses") or [])]
     out.update(_tracking(r))
     md = r.get("model") or {}
     v = md.get("validation") or {}
@@ -166,17 +169,53 @@ def write(r: dict[str, Any], out_dir: Path) -> Path:
     hist = sorted(hist, key=lambda h: (h["asof"], h["session"]))[-400:]
     hist_f.write_text(json.dumps(hist, indent=0))
     data["history"] = hist
+    data.update(paper_and_shadow(out_dir))
     f = out_dir / "dashboard.json"
     f.write_text(json.dumps(data, default=str, separators=(",", ":")))
     return f
 
 
+def paper_and_shadow(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
+    """Tables for the predictions, paper portfolio and test-version sections."""
+    from canslim import ledger, paper, shadow  # noqa: PLC0415
+
+    log = paper.load(out_dir / "paper_log.json")
+    days = sorted(log["days"], key=lambda d: d["date"], reverse=True)
+    preds = []
+    for d in days[:10]:
+        for p in d["predictions"]:
+            preds.append({"date": d["date"], "id": p["id"], "prediction": p["text"], "predicted": p["predicted"],
+                          "actual": p["actual"] or "pending",
+                          "result": "pending" if p["correct"] is None else ("right" if p["correct"] else "wrong"),
+                          "logged_before_open": d.get("logged_before_open")})
+    st = paper.stats(log)
+    pstats = [{"metric": k.replace("_", " "), "value": v} for k, v in st.items()]
+    pos = [{k: p.get(k) for k in ("ticker", "opened", "entry", "shares", "tier", "stop", "target1", "status",
+                                  "last", "exit_date", "exit", "ret_pct", "pnl", "outcome")}
+           for p in sorted(log["positions"], key=lambda p: p["opened"], reverse=True)]
+    plans = [{"date": d["date"], "symbol": pl["symbol"], "tier": pl["tier"], "shares": pl["shares"],
+              "pivot": pl["pivot"], "status": pl["status"]} for d in days[:10] for pl in d["plans"]]
+    sdoc = shadow.load(out_dir / "shadow.json")
+    srows = ledger.stats(ledger.load(out_dir / "shadow" / "ledger.json"))
+    sh = [{"id": p.get("id"), "created": p.get("created"), "description": p.get("description"),
+           "changes": "; ".join(f"{k} = {v}" for k, v in (p.get("changes") or {}).items()), "status": p.get("status"),
+           "backtest": (p.get("backtest") or {}).get("summary_line", "")} for p in sdoc.get("proposals", [])]
+    rec = next((r for r in srows if r["scope"].startswith("record")), None)
+    if rec and sh:
+        for x in sh:
+            if x["status"] == "testing":
+                x["shadow_record"] = (f"{rec['issued']} issued, {rec['triggered']} triggered, hit rate "
+                                      f"{rec['hit_rate_pct'] if rec['hit_rate_pct'] is not None else 'n/a'}%")
+    return {"predictions": preds, "paper_stats": pstats, "paper_positions": pos, "paper_plans": plans, "shadow": sh}
+
+
 def refresh_tracking(out_dir: Path) -> Path:
-    """Rewrite only the ledger / IBD-agreement / improvement tables of an existing dashboard.json."""
+    """Rewrite the ledger / IBD / improvement / paper / test-version tables of an existing dashboard.json."""
     from canslim import ibd_log, ledger  # noqa: PLC0415
 
     f = out_dir / "dashboard.json"
     data = json.loads(f.read_text())
+    data.update(paper_and_shadow(out_dir))
     rows = ledger.load(out_dir / "ledger.json")
     log = ibd_log.load(out_dir / "ibd_log.json")
     imp_f = out_dir / "improvements.json"

@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "date": "2026-12-08",
+  "ibd_status": null,
+  "market_reason": null,
+  "stocks": [
+   {
+    "ticker": "ANT",
+    "ibd_call": null,
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": null
+   },
+   {
+    "ticker": "OKTA",
+    "ibd_call": null,
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": null
+   },
+   {
+    "ticker": "MAR",
+    "ibd_call": null,
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": null
+   }
+  ],
+  "engine_status": "Confirmed Uptrend",
+  "market_agree": null
+ }
+]

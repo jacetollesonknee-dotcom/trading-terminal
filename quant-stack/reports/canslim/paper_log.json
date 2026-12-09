@@ -1,0 +1,9 @@
+{
+ "account": {
+  "start": 100000.0,
+  "cash": 100000.0,
+  "realized": 0.0
+ },
+ "days": [],
+ "positions": []
+}

@@ -97,6 +97,7 @@ class IndexStatus:
     ftd_quality_notes: list[str]
     power_trend: bool
     events_today: list[str] = field(default_factory=list)
+    line_in_sand: float | None = None
 
     @property
     def dd_count(self) -> int:
@@ -247,6 +248,7 @@ def analyze_index(bars: Bars, name: str) -> IndexStatus:
         ftd_quality_notes=notes,
         power_trend=power,
         events_today=events,
+        line_in_sand=ftd_line if state in ("UP", "PRESS") else None,
     )
 
 

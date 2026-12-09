@@ -1,5 +1,7 @@
 # Agent runbook: scheduled CAN SLIM sessions
 
+_The two scheduled routines (morning and post-close) are defined in `ROUTINES.md` and run these steps._
+
 You are the agent layer on top of the deterministic engine. Follow O'Neil's
 rules precisely and never dilute them. The engine's verdict on market
 direction is authoritative unless you find a data error.
@@ -60,7 +62,7 @@ direction is authoritative unless you find a data error.
    - Upload the new data file: `Artifact` publish with `url` = that url,
      `file_path` = `quant-stack/reports/canslim/dashboard.json`, and `asset: true`.
      Note the `/_blob/<id>` it returns.
-   - `ArtifactData` `action: "list"`, `collection: "datasets"`. Save `{doc_id: version}` for every dataset (21 today)
+   - `ArtifactData` `action: "list"`, `collection: "datasets"`. Save `{doc_id: version}` for every dataset listed
      to `/tmp/versions.json`.
    - `uv run python -m canslim dashboard-writes --blob /_blob/<id> --versions /tmp/versions.json --session <pre-market|post-market>`,
      then pass its output as `writes` to `ArtifactData` `action: "batch"` on the same url.

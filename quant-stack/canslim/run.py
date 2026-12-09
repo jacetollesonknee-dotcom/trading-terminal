@@ -438,6 +438,60 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
             if action != "hold":
                 alerts.append(f"POSITION {sym}: {action} ({gain:+.1f}%)")
 
+    # ── scan review: the funnel, and today's volume breakouts the lists did not carry ──
+    gate = Counter()
+    for x in longs:
+        if x.actionable or x.reason.startswith("watchlist"):
+            continue
+        key = ("C" if "fails C" in x.reason else "A" if "fails A" in x.reason else
+               "L" if "fails L" in x.reason else "earnings unverified" if "unverified" in x.reason else
+               "earnings date" if "earnings due" in x.reason else "chart/MAs")
+        gate[key] += 1
+    funnel = [
+        {"step": "SEC-listed NYSE/Nasdaq stocks", "count": len(universe)},
+        {"step": "priced through the session (RS ranking pool)", "count": len(rankset)},
+        {"step": "liquid (price >= $10, $10M+/day)", "count": len(bars)},
+        {"step": "with a base, RS >= 80, near or in a buy zone", "count": len(long_c)},
+        {"step": "scored on all 10 factors", "count": len(longs)},
+        *[{"step": f"removed by {k}", "count": v} for k, v in gate.most_common()],
+        {"step": "ready list", "count": len(watch)},
+        {"step": "buyable", "count": len(buyable)},
+    ]
+    listed_now = {x.symbol for x in buyable} | {x.symbol for x in watch}
+    scored_now = {x.symbol: x for x in longs + ranking}
+    misses = []
+    if session == "post":
+        for sym, b in bars.items():
+            if len(b) < 60 or sym in listed_now:
+                continue
+            avg = float(np.mean(b.volume[-51:-1]))
+            vr = float(b.volume[-1] / avg) if avg else 0.0
+            if not (b.close[-1] > b.close[-2] and vr >= 1.4 and b.close[-1] > float(np.max(b.close[-26:-1]))):
+                continue
+            t = techs.get(sym)
+            engine_issue = False
+            if t is None:
+                why, engine_issue = "technical analysis failed", True
+            elif rs[sym] < 80:
+                why = f"RS {rs[sym]} < 80 (fails L)"
+            elif t.base is None:
+                why = f"no proper base ({t.status})"
+            elif t.status == "EXTENDED":
+                why = "already extended past the buy zone"
+            elif sym in scored_now:
+                why = scored_now[sym].reason
+            elif sym in long_c:
+                why, engine_issue = "outside the fundamentals budget (not scored)", True
+            else:
+                why = f"status {t.status}: not a buy-zone breakout under the rules"
+            misses.append({"symbol": sym, "close": round(float(b.close[-1]), 2),
+                           "change_pct": round(float(b.close[-1] / b.close[-2] - 1) * 100, 2),
+                           "vol_ratio": round(vr, 2), "rs": rs[sym], "status": t.status if t else "",
+                           "pivot": t.base.pivot if t and t.base else None, "why_not_listed": why,
+                           "engine_issue": engine_issue})
+        misses.sort(key=lambda m: (not m["engine_issue"], -m["vol_ratio"]))
+        misses = misses[:30]
+
     # ── graded ledger + IBD agreement log (written by the post-market run only) ──
     ledger_f, ibdlog_f = out_dir / "ledger.json", out_dir / "ibd_log.json"
     ledger_rows = ledger_mod.load(ledger_f)
@@ -462,7 +516,7 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         "generated_at": started.isoformat(), "session": session, "asof": asof,
         "regime": regime, "long_allowed": long_ok, "short_allowed": short_ok,
         "indexes": idx, "alerts": alerts, "buyable": buyable, "watchlist": watch,
-        "shorts": short_ideas, "rejected": rejected, "ibd_check": ibd_check, "ranking": ranking, "live_checks": live_checks,
+        "shorts": short_ideas, "rejected": rejected, "ibd_check": ibd_check, "ranking": ranking, "live_checks": live_checks, "funnel": funnel, "misses": misses,
         "ledger": ledger_rows, "ledger_stats": ledger_mod.stats(ledger_rows),
         "ibd_log": ibd_rows, "ibd_agreement": ibdlog_mod.agreement(ibd_rows), "improvements": improvements,
         "model": _model_summary(model),
@@ -489,6 +543,122 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
     return result
 
 
+def _tracking_cmd(cmd: str) -> int:
+    from canslim import paper  # noqa: PLC0415
+    from canslim.dashboard import refresh_tracking  # noqa: PLC0415
+
+    out = DEFAULT_OUT
+    dash = json.loads((out / "dashboard.json").read_text())
+    summ = dash["summary"][0]
+    plog_f = out / "paper_log.json"
+    plog = paper.load(plog_f)
+    if cmd == "paper-open":
+        if summ["session"] != "pre":
+            print(f"dashboard.json is from a '{summ['session']}' run; run `canslim run --session pre` first")
+            return 1
+        pre_f = out / f"{summ['asof']}-pre.json"
+        pre = json.loads(pre_f.read_text()) if pre_f.exists() else None
+        e = paper.open_day(plog, dash, pre)
+        paper.save(plog_f, plog)
+        refresh_tracking(out)
+        print(f"logged {len(e['predictions'])} predictions and {len(e['plans'])} paper plans for {e['date']} "
+              f"at {e['logged_at'][:19]}Z (before open: {e['logged_before_open']})")
+        return 0
+    if cmd == "paper-grade":
+        from zoneinfo import ZoneInfo  # noqa: PLC0415
+
+        day = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+        e = next((d for d in plog["days"] if d["date"] == day), None)
+        ib = fetch_many(list(INDEXES))
+        idx = {n: analyze_index(ib[s], n) for s, n in INDEXES.items()}
+        regime_close = combine(list(idx.values()))
+        syms = sorted({i["symbol"] for i in (e["ideas"] if e else [])}
+                      | {p["ticker"] for p in plog["positions"] if p["status"] == "open"})
+        bars_t = fetch_many(syms, period="6mo") if syms else {}
+        if e is not None:
+            paper.grade_day(plog, day, regime_close.value, regime_close in LONG_OK, idx, bars_t)
+        paper.grade_positions(plog, bars_t)
+        paper.save(plog_f, plog)
+        refresh_tracking(out)
+        st = paper.stats(plog)
+        if e is None:
+            print(f"no morning entry for {day} (morning run missed); open positions graded")
+        else:
+            print(f"{day}: {e['score']['correct']}/{e['score']['graded']} predictions correct; "
+                  f"equity ${st['equity']:,.2f} ({st['return_pct']:+.2f}%), {st['open_positions']} open")
+        for p in (e or {}).get("predictions", []):
+            if p["correct"] is False:
+                print(f"  wrong: {p['text']} (predicted {p['predicted']}, actual {p['actual']})")
+        return 0
+    if cmd == "scan-review":
+        print("Funnel:")
+        for f in dash.get("scan_funnel", []):
+            print(f"  {f['count']:>6,}  {f['step']}")
+        print("Volume breakouts today (>= 1.4x, new 25-day closing high) not on the lists:")
+        for m in dash.get("scan_misses", []):
+            flag = "  ENGINE ISSUE" if m["engine_issue"] else ""
+            print(f"  {m['symbol']:6} {m['change_pct']:+.1f}% {m['vol_ratio']:.1f}x RS {m['rs']}: {m['why_not_listed']}{flag}")
+        if not dash.get("scan_misses"):
+            print("  none (or this dashboard.json is not from a post-market run)")
+        return 0
+    if cmd == "handoff":
+        f = write_handoff(out, dash, plog)
+        print(f)
+        return 0
+    return 1
+
+
+def write_handoff(out: Path, dash: dict[str, Any], plog: dict[str, Any]) -> Path:
+    """Draft of tomorrow's handoff from the latest data; the agent adds its notes below it."""
+    from canslim import paper, shadow  # noqa: PLC0415
+
+    summ = dash["summary"][0]
+    st = paper.stats(plog)
+    last = max(plog["days"], key=lambda d: d["date"]) if plog["days"] else None
+    L = [f"# CAN SLIM handoff - written after the {summ['asof']} close", "",
+         f"**Market:** {summ['regime']} (longs allowed: {summ['long_allowed']}). Stance: {summ['stance']}", ""]
+    for m in dash.get("market", []):
+        L.append(f"- {m['index']}: {m['close']:,.2f} ({m['change_pct']:+.2f}%), distribution days {m['distribution_days']}, "
+                 f"line in the sand {m.get('line_in_sand') or 'n/a'}{', events: ' + m['events_today'] if m.get('events_today') else ''}")
+    ev = (dash.get("events") or [{}])[0]
+    L += [f"- Next FOMC: {ev.get('next_fomc') or 'n/a'} ({ev.get('fomc_in_days')} days); flags: {ev.get('flags') or 'none'}", "",
+          "## Tomorrow's triggers (buy only on a close in the zone on >= 1.4x volume, and only if every rule passes)"]
+    trig = [x for x in dash.get("ideas", []) if x["list"] in ("buy", "watch")]
+    for x in trig:
+        L.append(f"- {x['symbol']} ({x['list']}): pivot {x['pivot']}, zone to {x['buy_zone_top']}, volume >= {x['volume_needed']:,}, stop {x['stop']}")
+    for x in dash.get("ranking", [])[:5]:
+        L.append(f"- watch only: {x['symbol']} pivot {x['entry_low']} (fails: {x['verdict']}), volume >= {x['trigger_volume']:,}")
+    if not trig and not dash.get("ranking"):
+        L.append("- none")
+    L += ["", "## Paper portfolio",
+          f"Equity ${st['equity']:,.2f} ({st['return_pct']:+.2f}%), {st['open_positions']} open, accuracy to date "
+          f"{st['prediction_accuracy_pct'] if st['prediction_accuracy_pct'] is not None else 'n/a'}%."]
+    for p in plog["positions"]:
+        if p["status"] == "open":
+            L.append(f"- {p['ticker']}: entry {p['entry']}, stop {p['stop']} (max {p['stop_max']}), target {p['target1']}, last {p.get('last')}")
+    if last:
+        sc = last.get("score") or {}
+        L += ["", f"## Last graded day ({last['date']}): {sc.get('correct', '-')}/{sc.get('graded', '-')} predictions correct"]
+        L += [f"- wrong: {p['text']} (predicted {p['predicted']}, actual {p['actual']})" for p in last["predictions"] if p["correct"] is False]
+    misses = dash.get("scan_misses", [])
+    if misses:
+        L += ["", "## Scan review"]
+        L += [f"- {m['symbol']}: {m['why_not_listed']}{' (ENGINE ISSUE)' if m['engine_issue'] else ''}" for m in misses[:8]]
+    imp = json.loads((out / "improvements.json").read_text()) if (out / "improvements.json").exists() else []
+    today_imp = [i for i in imp if i.get("date") == datetime.now(UTC).date().isoformat()]
+    L += ["", "## Today's improvement"] + ([f"- {i['item']} -> {i['fix']} ({i['status']})" for i in today_imp] or ["- none recorded"])
+    pend = [p for p in shadow.load(out / "shadow.json").get("proposals", []) if p.get("status") == "testing"]
+    L += ["", "## Waiting for your approval"] + ([f"- test version {p['id']}: {p['description']}" for p in pend] or ["- nothing"])
+    L += ["", "## Agent notes", "", "_(the post-close session adds data problems and anything the morning run must check)_", ""]
+    text = "\n".join(L)
+    (out / "HANDOFF.md").write_text(text)
+    hd = out / "handoffs"
+    hd.mkdir(exist_ok=True)
+    f = hd / f"{summ['asof']}.md"
+    f.write_text(text)
+    return out / "HANDOFF.md"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m canslim")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -500,6 +670,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--portfolio", type=float, default=100_000.0, help="account value for share counts")
     r.add_argument("--max-fundamentals", type=int, default=60)
     r.add_argument("--no-ibd", action="store_true", help="skip the IBD daily-show cross-check")
+    r.add_argument("--shadow", action="store_true",
+                   help="run the test version (reports/canslim/shadow.json) into reports/canslim/shadow/")
     t = sub.add_parser("ibd", help="list recent IBD shows; optionally transcribe them")
     t.add_argument("--episodes", type=int, default=1)
     t.add_argument("--transcribe", action="store_true", help="needs faster-whisper + ffmpeg")
@@ -525,7 +697,13 @@ def main(argv: list[str] | None = None) -> int:
     dd = sub.add_parser("dashboard-diff", help="did any number change between two dashboard.json files?")
     dd.add_argument("before", type=Path)
     dd.add_argument("after", type=Path)
+    sub.add_parser("paper-open", help="log today's predictions and paper plans (run after the pre-market scan, before the open)")
+    sub.add_parser("paper-grade", help="grade today's predictions and paper trades (run after the post-market scan)")
+    sub.add_parser("scan-review", help="print the scan funnel and today's missed volume breakouts")
+    sub.add_parser("handoff", help="write HANDOFF.md (and handoffs/<date>.md) for tomorrow's morning run")
     a = ap.parse_args(argv)
+    if a.cmd in ("paper-open", "paper-grade", "scan-review", "handoff"):
+        return _tracking_cmd(a.cmd)
     if a.cmd == "restore-tracking":
         from canslim.dashboard import restore_tracking  # noqa: PLC0415
 
@@ -599,6 +777,21 @@ def main(argv: list[str] | None = None) -> int:
             if a.transcribe:
                 print("   transcript:", transcribe(ep, ROOT / "data" / "canslim" / "ibd"))
         return 0
-    res = run(a.session, a.universe, a.out, a.portfolio, a.max_fundamentals, use_ibd=not a.no_ibd)
+    out_dir = a.out
+    if a.shadow:
+        from canslim import shadow  # noqa: PLC0415
+
+        changes = shadow.active_changes(shadow.load(a.out / "shadow.json"))
+        if not changes:
+            print("no test version is active (reports/canslim/shadow.json has no 'testing' proposal)")
+            return 0
+        print("test version:", "; ".join(shadow.apply(changes)))
+        out_dir = a.out / "shadow"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for f in ("model.json", "backtest.json"):
+            src = a.out / f
+            if src.exists() and not (out_dir / f).exists():
+                (out_dir / f).write_text(src.read_text())
+    res = run(a.session, a.universe, out_dir, a.portfolio, a.max_fundamentals, use_ibd=not a.no_ibd)
     print(Path(res["markdown_path"]).read_text())
     return 0
