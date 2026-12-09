@@ -176,7 +176,7 @@ def ibd_focus(edgar: EdgarClient, n: int = 5) -> list[dict[str, Any]]:
 
 
 def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: float,
-        max_fund: int = 60, use_ibd: bool = True) -> dict[str, Any]:
+        max_fund: int = 250, use_ibd: bool = True) -> dict[str, Any]:
     """``universe_file=None`` scans the whole market (default)."""
     started = datetime.now(UTC)
     edgar = EdgarClient(CACHE)
@@ -668,7 +668,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="ticker file; default = whole NYSE/Nasdaq market")
     r.add_argument("--out", type=Path, default=DEFAULT_OUT)
     r.add_argument("--portfolio", type=float, default=100_000.0, help="account value for share counts")
-    r.add_argument("--max-fundamentals", type=int, default=60)
+    r.add_argument("--max-fundamentals", type=int, default=250)
     r.add_argument("--no-ibd", action="store_true", help="skip the IBD daily-show cross-check")
     r.add_argument("--shadow", action="store_true",
                    help="run the test version (reports/canslim/shadow.json) into reports/canslim/shadow/")

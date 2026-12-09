@@ -8,5 +8,14 @@
   "status": "live",
   "numbers_changed": true,
   "backtest": "rules (uptrend & RS>=80): PF 1.43 -> 1.46, avg +1.73% -> +1.85%; cup-with-handle signals 586 -> 633"
+ },
+ {
+  "date": "2026-12-08",
+  "item": "Coverage gap: only the top 60 chart candidates by RS had earnings checked; 55 of 115 qualifying charts on 12/08 were never scored",
+  "rule": "Every stock with a proper base, RS >= 80 and near a buy zone must be checked against C and A",
+  "fix": "Earnings are now checked for up to 250 candidates (all of them on 12/08); full-coverage rerun of 12/08 still finds 0 passing (93 fail C, 15 fail A, 10 unverified)",
+  "pr": "direct (interactive session)",
+  "status": "live",
+  "numbers_changed": false
  }
 ]
