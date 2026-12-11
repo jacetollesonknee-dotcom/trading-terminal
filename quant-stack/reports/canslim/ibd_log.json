@@ -34,5 +34,75 @@
   ],
   "engine_status": "Confirmed Uptrend",
   "market_agree": null
+ },
+ {
+  "date": "2026-12-10",
+  "ibd_status": "Confirmed uptrend (rally not ended per the show; FTD low undercut; 20-40% exposure; Big Picture pending)",
+  "market_reason": "FTD/distribution count",
+  "stocks": [
+   {
+    "ticker": "CHYM",
+    "ibd_call": "not actionable",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": true
+   },
+   {
+    "ticker": "CDNA",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": true
+   },
+   {
+    "ticker": "BMRN",
+    "ibd_call": null,
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": null
+   },
+   {
+    "ticker": "NSIT",
+    "ibd_call": null,
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": null
+   },
+   {
+    "ticker": "QSR",
+    "ibd_call": null,
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": null
+   },
+   {
+    "ticker": "LSCC",
+    "engine_verdict": null,
+    "engine_reason": null,
+    "suggested_reason": null,
+    "ibd_call": "watch",
+    "agree": null
+   },
+   {
+    "ticker": "COST",
+    "engine_verdict": null,
+    "engine_reason": null,
+    "suggested_reason": null,
+    "ibd_call": "watch",
+    "agree": null
+   }
+  ],
+  "engine_status": "Uptrend Under Pressure",
+  "market_agree": false
  }
 ]

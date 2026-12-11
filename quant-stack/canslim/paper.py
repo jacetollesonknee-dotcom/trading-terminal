@@ -135,8 +135,13 @@ def grade_day(log: dict[str, Any], day: str, regime_close: str, long_ok: bool,
         elif p["id"].startswith("dd:"):
             s = idx.get(p["id"][3:])
             if s is not None and s.asof.isoformat() == day:
-                p["actual"] = "yes" if "DISTRIBUTION_DAY" in s.events_today else "no"
-                p["correct"] = p["actual"] == p["predicted"]
+                if getattr(s, "volume_provisional", False):
+                    # Same-day index volume is not final; settle_pending_dd grades it next run.
+                    p["actual"] = "pending (index volume not final)"
+                    p["correct"] = None
+                else:
+                    p["actual"] = "yes" if "DISTRIBUTION_DAY" in s.events_today else "no"
+                    p["correct"] = p["actual"] == p["predicted"]
         elif p["id"].startswith("trig:"):
             sym = p["id"][5:]
             i = next(x for x in e["ideas"] if x["symbol"] == sym)
@@ -172,12 +177,45 @@ def grade_day(log: dict[str, Any], day: str, regime_close: str, long_ok: bool,
                                      "target2": round(px * 1.25, 2), "status": "open", "exit_date": None, "exit": None,
                                      "ret_pct": None, "pnl": None, "outcome": None, "last": round(px, 2)})
             pl["status"] = f"filled {sh} sh at {px:.2f} (paper)"
-    graded = [p for p in e["predictions"] if p["correct"] is not None]
-    e["score"] = {"correct": sum(p["correct"] for p in graded), "graded": len(graded),
-                  "pct": round(100 * sum(p["correct"] for p in graded) / len(graded), 1) if graded else None}
+    _score(e)
     e["graded"] = True
     e["regime_close"] = regime_close
     return e
+
+
+def _score(e: dict[str, Any]) -> None:
+    graded = [p for p in e["predictions"] if p["correct"] is not None]
+    e["score"] = {"correct": sum(p["correct"] for p in graded), "graded": len(graded),
+                  "pct": round(100 * sum(p["correct"] for p in graded) / len(graded), 1) if graded else None}
+
+
+def settle_pending_dd(log: dict[str, Any], index_bars: dict[str, Bars], now: datetime | None = None) -> int:
+    """Grade distribution-day predictions left pending on provisional volume, once ``now`` is
+    past the point where that session's index volume is final (``index_bars``: {index name:
+    daily bars from a fresh fetch})."""
+    from canslim.market import analyze_index, index_volume_provisional  # noqa: PLC0415
+
+    now = now or datetime.now(UTC)
+    n = 0
+    for e in log["days"]:
+        changed = False
+        for p in e["predictions"]:
+            if not (p["id"].startswith("dd:") and p["correct"] is None
+                    and str(p.get("actual") or "").startswith("pending")):
+                continue
+            b = index_bars.get(p["id"][3:])
+            k = next((j for j, d in enumerate(b.dates) if d.isoformat() == e["date"]), None) if b else None
+            if b is None or k is None or index_volume_provisional(b.dates[k], now):
+                continue
+            st = analyze_index(b.upto(k + 1), p["id"][3:])
+            p["actual"] = "yes" if "DISTRIBUTION_DAY" in st.events_today else "no"
+            p["correct"] = p["actual"] == p["predicted"]
+            p["settled_later"] = True
+            changed = True
+            n += 1
+        if changed:
+            _score(e)
+    return n
 
 
 def grade_positions(log: dict[str, Any], bars: dict[str, Bars]) -> None:

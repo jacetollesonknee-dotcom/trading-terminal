@@ -7,6 +7,10 @@ from history (no hidden state).
 Rules (documented so the operator can audit them):
 
 * **Distribution day**: close down >= 0.2% on volume above the prior session.
+  Same-day index volume from Yahoo is not final after the close (the post run saw
+  -40% vs prior where the final was -2%), so on a provisional last bar a qualifying
+  down day is ``DISTRIBUTION_DAY_PENDING`` (and a qualifying up day on day 4+ is
+  ``FOLLOW_THROUGH_DAY_PENDING``): undecided, settled by the next run's final volume.
   Expires after 25 sessions, or once the index closes 5% above that day's close.
 * **Uptrend -> Under Pressure**: >= 5 active distribution days.
 * **Uptrend/Under Pressure -> Correction**: close >= 10% below the uptrend's peak
@@ -33,7 +37,7 @@ A follow-through on EITHER the Nasdaq or the S&P 500 confirms the uptrend
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from enum import StrEnum
 
 import numpy as np
@@ -98,13 +102,22 @@ class IndexStatus:
     power_trend: bool
     events_today: list[str] = field(default_factory=list)
     line_in_sand: float | None = None
+    volume_provisional: bool = False
 
     @property
     def dd_count(self) -> int:
         return len(self.distribution_dates)
 
 
-def analyze_index(bars: Bars, name: str) -> IndexStatus:
+def index_volume_provisional(bar_date: date, now: datetime) -> bool:
+    """True while the session's index volume may still be revised: the bar is dated
+    today in New York. The next morning's run sees the final figure."""
+    from zoneinfo import ZoneInfo  # noqa: PLC0415
+
+    return bar_date >= now.astimezone(ZoneInfo("America/New_York")).date()
+
+
+def analyze_index(bars: Bars, name: str, volume_provisional: bool = False) -> IndexStatus:
     c, h, lo, v = bars.close, bars.high, bars.low, bars.volume
     n = len(c)
     if n < 230:
@@ -130,7 +143,10 @@ def analyze_index(bars: Bars, name: str) -> IndexStatus:
         chg = c[i] / c[i - 1] - 1.0
         # expire distribution days
         dds = [j for j in dds if i - j < DD_EXPIRY_SESSIONS and c[i] < c[j] * (1 + DD_EXPIRY_RALLY)]
-        if chg <= DD_THRESHOLD and v[i] > v[i - 1]:
+        vol_unknown = volume_provisional and i == n - 1
+        if chg <= DD_THRESHOLD and vol_unknown:
+            events.append("DISTRIBUTION_DAY_PENDING")
+        elif chg <= DD_THRESHOLD and v[i] > v[i - 1]:
             dds.append(i)
             events.append("DISTRIBUTION_DAY")
 
@@ -169,10 +185,13 @@ def analyze_index(bars: Bars, name: str) -> IndexStatus:
             if day1 is not None:
                 day_num = i - day1 + 1
                 half_day = bool(np.isfinite(v50[i - 1]) and v[i] < HALF_DAY_VOL * v50[i - 1])
-                classic = chg >= FTD_MIN_GAIN and v[i] > v[i - 1]
+                # Partial volume can neither confirm a classic FTD nor pass for a half-day.
+                if vol_unknown and day_num >= FTD_MIN_DAY and chg >= min(FTD_MIN_GAIN, SPIRIT_MIN_GAIN):
+                    events.append("FOLLOW_THROUGH_DAY_PENDING")
+                classic = chg >= FTD_MIN_GAIN and v[i] > v[i - 1] and not vol_unknown
                 # IBD "follow-through in spirit": a holiday-shortened session can't
                 # match a full session's volume; IBD has accepted a strong gain there.
-                spirit = half_day and chg >= SPIRIT_MIN_GAIN
+                spirit = half_day and chg >= SPIRIT_MIN_GAIN and not vol_unknown
                 if day_num >= FTD_MIN_DAY and (classic or spirit):
                     events.append("FOLLOW_THROUGH_DAY" if classic else "FOLLOW_THROUGH_DAY_IN_SPIRIT")
                     state = "UP"
@@ -249,6 +268,7 @@ def analyze_index(bars: Bars, name: str) -> IndexStatus:
         power_trend=power,
         events_today=events,
         line_in_sand=ftd_line if state in ("UP", "PRESS") else None,
+        volume_provisional=volume_provisional,
     )
 
 

@@ -17,5 +17,15 @@
   "pr": "direct (interactive session)",
   "status": "live",
   "numbers_changed": false
+ },
+ {
+  "date": "2026-12-10",
+  "item": "Post-close runs judged distribution days/FTDs on Yahoo's incomplete same-day index volume (12/08 post read S&P -40.5% vs prior, final -2.4%; 12/10 read -39% on a -2.9% day IBD called higher-volume)",
+  "rule": "Distribution day = close down >= 0.2% on volume above the prior session (FTD: day 4+, >= 1.25% on higher volume)",
+  "fix": "Same-day index bars are volume_provisional until the next morning: DD/FTD on that bar are PENDING (neither counted nor cleared) and settle on final volume; paper-grade leaves DD predictions pending and settles them later; 4 regression tests on real 12/10 bars",
+  "pr": "live",
+  "status": "live",
+  "numbers_changed": false,
+  "backtest": "unchanged by construction (historical bars final; flag defaults off)"
  }
 ]

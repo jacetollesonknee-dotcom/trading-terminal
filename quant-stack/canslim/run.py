@@ -31,7 +31,15 @@ from canslim.features import setup_features
 from canslim.fundamentals import AlphaVantageEPS, EdgarClient, Fundamentals
 from canslim.indicators import ibd_style_rs_raw, percentile_ranks, ud_grade, up_down_volume_ratio
 from canslim.macro import build as build_macro
-from canslim.market import LONG_OK, SHORT_OK, IndexStatus, Regime, analyze_index, combine
+from canslim.market import (
+    LONG_OK,
+    SHORT_OK,
+    IndexStatus,
+    Regime,
+    analyze_index,
+    combine,
+    index_volume_provisional,
+)
 from canslim.meta_store import update_sic
 from canslim.model import calibrated as model_calibrated
 from canslim.model import load as load_model
@@ -213,7 +221,12 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
     for s, b in list(idx_bars.items()):
         k = sum(1 for d in b.dates if d <= asof)
         idx_bars[s] = b.upto(k)
-    idx = [analyze_index(idx_bars[s], n) for s, n in INDEXES.items()]
+    # After the close Yahoo's same-day index volume is still incomplete: volume-dependent
+    # calls on today's bar (distribution day, FTD) stay pending until the next run.
+    run_now = datetime.now(UTC)
+    idx = [analyze_index(idx_bars[s], n, volume_provisional=session == "post"
+                         and index_volume_provisional(idx_bars[s].dates[-1], run_now))
+           for s, n in INDEXES.items()]
     regime = combine(idx)
     bench = idx_bars["^GSPC"]
     macro = build_macro(asof)
@@ -570,8 +583,13 @@ def _tracking_cmd(cmd: str) -> int:
         day = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
         e = next((d for d in plog["days"] if d["date"] == day), None)
         ib = fetch_many(list(INDEXES))
-        idx = {n: analyze_index(ib[s], n) for s, n in INDEXES.items()}
+        now_utc = datetime.now(UTC)
+        idx = {n: analyze_index(ib[s], n, volume_provisional=index_volume_provisional(ib[s].dates[-1], now_utc))
+               for s, n in INDEXES.items()}
         regime_close = combine(list(idx.values()))
+        settled = paper.settle_pending_dd(plog, {n: ib[s] for s, n in INDEXES.items()}, now_utc)
+        if settled:
+            print(f"settled {settled} distribution-day prediction(s) from earlier sessions on final volume")
         syms = sorted({i["symbol"] for i in (e["ideas"] if e else [])}
                       | {p["ticker"] for p in plog["positions"] if p["status"] == "open"})
         bars_t = fetch_many(syms, period="6mo") if syms else {}

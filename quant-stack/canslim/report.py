@@ -99,7 +99,7 @@ def render_markdown(r: dict[str, Any]) -> str:
     for s in r["indexes"]:
         arrows = lambda up: "↑" if up else "↓"  # noqa: E731
         L.append(
-            f"| {s.name} | {s.close:,.2f} | {_f(s.change_pct, 2, True)} | {_f(s.volume_vs_prior_pct, 0, True)} | "
+            f"| {s.name} | {s.close:,.2f} | {_f(s.change_pct, 2, True)} | {_f(s.volume_vs_prior_pct, 0, True)}{' (provisional)' if getattr(s, 'volume_provisional', False) else ''} | "
             f"{s.ema21:,.0f}{arrows(s.ema21_rising)} | {s.sma50:,.0f}{arrows(s.sma50_rising)} | {s.sma200:,.0f}{arrows(s.sma200_rising)} | "
             f"{'ideal' if s.ideal_stack else 'no'} | {s.dd_count} | {s.drawdown_pct:.1f}% | {s.rally_day or '-'} | "
             f"{s.ftd_date or '-'} |"
