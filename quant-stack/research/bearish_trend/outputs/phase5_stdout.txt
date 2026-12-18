@@ -1,0 +1,43 @@
+             window                                         strategy   CAGR  ann_vol  Sharpe_excess  Sortino_excess  max_drawdown  Calmar  avg_gross_exposure  time_in_market  exposure_adj_excess_return
+     main_2015_2026                                       BuyHold_EW  0.376    0.359          1.010           1.006        -0.541   0.695               1.000           1.000                       0.363
+     main_2015_2026                                      BuyHold_SPY  0.130    0.177          0.659           0.626        -0.337   0.384               1.000           1.000                       0.116
+     main_2015_2026                     ShortOnly|BASE_A_cross_exitA -0.059    0.109         -0.704          -0.715        -0.546  -0.109               0.273           0.725                      -0.282
+     main_2015_2026                      LongCash|BASE_A_cross_exitA  0.242    0.227          0.975           0.976        -0.351   0.690               0.668           0.910                       0.332
+     main_2015_2026                     LongShort|BASE_A_cross_exitA  0.066    0.226          0.304           0.299        -0.384   0.173               0.980           1.000                       0.070
+     main_2015_2026 ShortOnly|SELECTED_B5uncond_exitB_rvol1.2_ext1.5 -0.014    0.055         -0.624          -0.648        -0.193  -0.074               0.105           0.476                      -0.329
+     main_2015_2026  LongCash|SELECTED_B5uncond_exitB_rvol1.2_ext1.5  0.344    0.328          0.999           1.012        -0.494   0.696               0.888           1.000                       0.369
+     main_2015_2026 LongShort|SELECTED_B5uncond_exitB_rvol1.2_ext1.5  0.272    0.321          0.843           0.853        -0.555   0.490               0.984           1.000                       0.275
+     main_2015_2026             ShortOnly|SPEC_B5bear_exitE_F1F2F3F4  0.010    0.029         -0.385          -0.388        -0.065   0.152               0.025           0.191                      -0.455
+     main_2015_2026              LongCash|SPEC_B5bear_exitE_F1F2F3F4  0.326    0.317          0.981           0.968        -0.472   0.689               0.954           0.999                       0.326
+     main_2015_2026             LongShort|SPEC_B5bear_exitE_F1F2F3F4  0.262    0.312          0.835           0.796        -0.478   0.548               0.997           1.000                       0.261
+     main_2015_2026                      ShortOnly|DEF_A_cross_exitB -0.022    0.083         -0.489          -0.514        -0.302  -0.074               0.149           0.523                      -0.273
+     main_2015_2026                       LongCash|DEF_A_cross_exitB  0.335    0.284          1.084           1.081        -0.454   0.737               0.814           0.994                       0.379
+     main_2015_2026                      LongShort|DEF_A_cross_exitB  0.242    0.287          0.826           0.821        -0.563   0.430               0.977           1.000                       0.243
+               test                                       BuyHold_EW  0.409    0.282          1.200           1.242        -0.285   1.436               1.000           1.000                       0.338
+               test                                      BuyHold_SPY  0.191    0.155          0.918           0.906        -0.188   1.020               1.000           1.000                       0.142
+               test                     ShortOnly|BASE_A_cross_exitA -0.057    0.100         -0.989          -1.001        -0.242  -0.235               0.261           0.740                      -0.380
+               test                      LongCash|BASE_A_cross_exitA  0.223    0.175          0.983           1.052        -0.173   1.291               0.676           0.943                       0.254
+               test                     LongShort|BASE_A_cross_exitA  0.029    0.195          0.014           0.015        -0.313   0.094               0.992           1.000                       0.003
+               test ShortOnly|SELECTED_B5uncond_exitB_rvol1.2_ext1.5  0.003    0.045         -0.923          -0.906        -0.088   0.034               0.090           0.407                      -0.459
+               test  LongCash|SELECTED_B5uncond_exitB_rvol1.2_ext1.5  0.313    0.250          1.036           1.082        -0.264   1.185               0.908           1.000                       0.286
+               test LongShort|SELECTED_B5uncond_exitB_rvol1.2_ext1.5  0.216    0.231          0.768           0.799        -0.310   0.697               0.995           1.000                       0.178
+               test             ShortOnly|SPEC_B5bear_exitE_F1F2F3F4  0.030    0.022         -0.700          -0.668        -0.027   1.100               0.018           0.173                      -0.845
+               test              LongCash|SPEC_B5bear_exitE_F1F2F3F4  0.356    0.260          1.130           1.163        -0.314   1.133               0.964           1.000                       0.305
+               test             LongShort|SPEC_B5bear_exitE_F1F2F3F4  0.297    0.264          0.949           0.952        -0.363   0.819               0.998           1.000                       0.251
+               test                      ShortOnly|DEF_A_cross_exitB -0.009    0.071         -0.726          -0.754        -0.100  -0.090               0.134           0.514                      -0.388
+               test                       LongCash|DEF_A_cross_exitB  0.300    0.210          1.143           1.185        -0.211   1.418               0.832           1.000                       0.288
+               test                      LongShort|DEF_A_cross_exitB  0.174    0.199          0.679           0.724        -0.265   0.657               0.990           1.000                       0.136
+presample_2007_2014                                       BuyHold_EW  0.184    0.274          0.726           0.718        -0.610   0.302               1.000           1.000                       0.199
+presample_2007_2014                                      BuyHold_SPY  0.070    0.222          0.381           0.359        -0.552   0.127               1.000           1.000                       0.085
+presample_2007_2014                     ShortOnly|BASE_A_cross_exitA -0.044    0.086         -0.575          -0.576        -0.456  -0.097               0.260           0.799                      -0.189
+presample_2007_2014                      LongCash|BASE_A_cross_exitA  0.125    0.162          0.758           0.746        -0.272   0.459               0.636           0.897                       0.193
+presample_2007_2014                     LongShort|BASE_A_cross_exitA  0.044    0.171          0.293           0.299        -0.317   0.140               0.953           1.000                       0.053
+presample_2007_2014 ShortOnly|SELECTED_B5uncond_exitB_rvol1.2_ext1.5  0.007    0.052          0.018           0.019        -0.177   0.042               0.120           0.601                       0.008
+presample_2007_2014  LongCash|SELECTED_B5uncond_exitB_rvol1.2_ext1.5  0.189    0.205          0.909           0.902        -0.367   0.515               0.836           0.997                       0.223
+presample_2007_2014 LongShort|SELECTED_B5uncond_exitB_rvol1.2_ext1.5  0.174    0.190          0.897           0.893        -0.294   0.590               0.970           1.000                       0.176
+presample_2007_2014             ShortOnly|SPEC_B5bear_exitE_F1F2F3F4  0.004    0.023         -0.158          -0.157        -0.094   0.040               0.029           0.281                      -0.128
+presample_2007_2014              LongCash|SPEC_B5bear_exitE_F1F2F3F4  0.144    0.240          0.648           0.626        -0.579   0.248               0.941           1.000                       0.165
+presample_2007_2014             LongShort|SPEC_B5bear_exitE_F1F2F3F4  0.101    0.226          0.504           0.478        -0.606   0.166               0.997           1.000                       0.114
+presample_2007_2014                      ShortOnly|DEF_A_cross_exitB -0.010    0.066         -0.234          -0.240        -0.267  -0.037               0.166           0.661                      -0.093
+presample_2007_2014                       LongCash|DEF_A_cross_exitB  0.188    0.194          0.947           0.947        -0.329   0.571               0.763           0.986                       0.241
+presample_2007_2014                      LongShort|DEF_A_cross_exitB  0.162    0.189          0.849           0.866        -0.215   0.754               0.962           1.000                       0.167
