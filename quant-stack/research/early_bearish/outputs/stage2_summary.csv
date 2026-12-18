@@ -1,0 +1,23 @@
+,0
+train_tests,356
+train_p<0.05_bearish,2
+train_p>0.95_bullish(reversal),42
+train_expected_each_side_under_null,17.8
+train_share_excess<0,0.343
+valid_p<0.05_bearish,10
+valid_p>0.95_bullish(reversal),16
+valid_expected_each_side_under_null,17.8
+valid_share_excess<0,0.531
+test_p<0.05_bearish,6
+test_p>0.95_bullish(reversal),15
+test_expected_each_side_under_null,17.8
+test_share_excess<0,0.486
+presample_p<0.05_bearish,18
+presample_p>0.95_bullish(reversal),18
+presample_expected_each_side_under_null,17.8
+presample_share_excess<0,0.57
+configs_negative_in_all_4_periods,30
+expected_all4_under_coinflip,22.2
+WF_oos_events,505
+WF_oos_mean_excess_atr,-0.0117
+WF_oos_ci90,"(np.float64(-0.1387), np.float64(0.1167))"

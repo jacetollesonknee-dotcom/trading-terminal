@@ -1,0 +1,16 @@
+year,tests,selected,selected_list
+2012,324,0,
+2013,324,0,
+2014,328,0,
+2015,328,5,S1_ema21_slope_neg_while>sma50|ALL|h1; S1_ema21_slope_neg_while>sma50|PRE_CROSS|h1; S1_close_x<ema21|ALL|h1; S1_close_x<ema21|PRE_CROSS|h1; S3_rel20d_vsSPY_bottomQ|PRE_CROSS|h10
+2016,336,0,
+2017,336,0,
+2018,336,0,
+2019,336,0,
+2020,336,0,
+2021,336,0,
+2022,344,0,
+2023,344,0,
+2024,344,0,
+2025,352,0,
+2026,352,0,

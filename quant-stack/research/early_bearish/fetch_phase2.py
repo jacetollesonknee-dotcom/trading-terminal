@@ -38,10 +38,10 @@ def fred(sid):
     return d.dropna()
 
 def main(constituents: bool):
-    for sid in ["BAA10Y", "VIXCLS", "VXVCLS", "VXNCLS", "VXAPLCLS", "VXAZNCLS", "VXGOGCLS"]:
+    for sid in ([] if constituents else ["BAA10Y", "VIXCLS", "VXVCLS", "VXNCLS", "VXAPLCLS", "VXAZNCLS", "VXGOGCLS"]):
         fred(sid).to_csv(D / f"FRED_{sid}.csv", index=False); print("FRED", sid)
     with YahooClient(timeout_s=30) as c:
-        for s in ["RSP", "HYG", "LQD", "IEF", "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY", "^VIX3M", "^VXN"]:
+        for s in ([] if constituents else ["RSP", "HYG", "LQD", "IEF", "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY", "^VIX3M", "^VXN"]):
             df = yahoo(c, s); df.to_csv(D / f"{s.replace('^', '')}.csv", index=False)
             print(s, len(df), df.date.min().date()); time.sleep(1.0)
         if not constituents:
@@ -49,15 +49,11 @@ def main(constituents: bool):
         html = httpx.get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", timeout=60,
                          headers={"User-Agent": "quant-stack-research/0.1 (research script)"}).text
         t = pd.read_html(io.StringIO(html))
-        cur, chg = t[0], t[1]
+        cur = t[0]
         cur.to_csv(D / "sp500_current_wikipedia.csv", index=False)
-        chg.columns = ["_".join([str(x) for x in col if "Unnamed" not in str(x)]) if isinstance(col, tuple) else col for col in chg.columns]
-        chg.to_csv(D / "sp500_changes_wikipedia.csv", index=False)
-        syms = set(cur["Symbol"].astype(str))
-        rem_col = [c_ for c_ in chg.columns if c_.lower().startswith("removed") and "ticker" in c_.lower()][0]
-        add_col = [c_ for c_ in chg.columns if c_.lower().startswith("added") and "ticker" in c_.lower()][0]
-        syms |= set(chg[rem_col].dropna().astype(str)) | set(chg[add_col].dropna().astype(str))
-        syms = sorted(s.strip().replace(".", "-") for s in syms if s.strip() and s.strip() != "nan")
+        # NOTE: the dated changes table is no longer on this page (checked 2026-12-18), so removed
+        # members cannot be reconstructed: breadth from current members is SURVIVORSHIP-BIASED.
+        syms = sorted(str(s).strip().replace(".", "-") for s in cur["Symbol"])
         print("constituent symbols to fetch:", len(syms))
         ok, miss = 0, []
         for s in syms:
