@@ -69,3 +69,19 @@ historical IV and would be excluded rather than proxied.
   SPY 5-day return < 0; VIX/VIX3M crosses above 1.0; Baa-Treasury spread (BAA10Y, lagged 1 day) up
   >= 15 bp over 20 sessions; HYG/IEF ratio crosses below its 50-day SMA; % of 9 SPDR sector ETFs
   above 50-day SMA crosses below 50%; RSP/SPY ratio crosses below its 50-day SMA.
+
+---
+## Addendum A — confirmatory replication (written after Stage 1–2, BEFORE running it)
+Stage 1–2 result: no signal passed the pre-registered criteria. One family was sign-consistent across all 4
+periods at h = 20 without individual significance: N-day relative weakness vs SPY (bottom quintile of
+trailing-252-day distribution). Because this observation was made after looking at the data, it is
+treated as a NEW hypothesis and tested once on data not used to generate it:
+* Universe: the 495 current S&P 500 members other than the 8 study tickers (survivorship-biased;
+  the bias favours rebounds of past losers, i.e. works AGAINST this hypothesis).
+* Signals: onset of rel_N (N = 5, 10, 20) <= trailing-252-day 20th percentile (shifted 1 day), vs SPY.
+* Outcome: constituents have close/volume only, so entry = CLOSE of t+1 (conservative vs t+1 open);
+  fwd_h = C[t+1+h]/C[t+1] - 1, h = 5, 10, 20; normalised by 20-day stdev of daily returns at t.
+  Excess vs the stock's own mean over the same period. Only days on/after the Wikipedia 'Date added'.
+* Test: month-clustered bootstrap, one-sided. PASS = excess < 0 with p < 0.05 at h = 20 for N = 20 in
+  BOTH 2015–2020 and 2021–2026, plus same sign in 2007–2014. Holm correction over the 3 N values.
+* Also reported: raw mean forward return (a short needs it negative after costs, not just excess).
