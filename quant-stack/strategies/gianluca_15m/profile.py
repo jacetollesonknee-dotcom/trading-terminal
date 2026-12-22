@@ -75,7 +75,10 @@ def _session_kernel(lo_row, hi_row, vol, grp, n_groups, n_rows, va_pct):
 
 
 def developing_profiles(
-    src: pd.DataFrame, bars15: pd.DataFrame, va_pct: float = 0.70, tick: float = TICK,
+    src: pd.DataFrame,
+    bars15: pd.DataFrame,
+    va_pct: float = 0.70,
+    tick: float = TICK,
     rule: str = "15min",
 ) -> pd.DataFrame:
     """Developing POC/VAL/VAH at the close of every 15-minute bar in `bars15`.

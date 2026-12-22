@@ -42,8 +42,10 @@ class MCfg:
     commission_pts: float = 0.225
 
     def key(self) -> str:
-        return (f"{self.side}|{self.tf}|size={self.size}|filt={self.filt}|cva={int(self.candle_va)}"
-                f"|min={self.min_ticks}t|slip={self.slip_ticks:g}")
+        return (
+            f"{self.side}|{self.tf}|size={self.size}|filt={self.filt}|cva={int(self.candle_va)}"
+            f"|min={self.min_ticks}t|slip={self.slip_ticks:g}"
+        )
 
 
 @njit(cache=True)
@@ -66,7 +68,7 @@ def _bar_va_kernel(grp, lo_t, hi_t, vol, n_bars, va_pct):
         for k in range(i, j):
             a = lo_t[k] - lo
             b = hi_t[k] - lo
-            hist[a:b + 1] += vol[k] / (b - a + 1)
+            hist[a : b + 1] += vol[k] / (b - a + 1)
         _, a, b = _value_area(hist, va_pct)
         val[g] = (lo + a) * 0.25
         vah[g] = (lo + b) * 0.25
@@ -84,7 +86,9 @@ def bar_value_areas(src: pd.DataFrame, bars: pd.DataFrame, rule: str) -> tuple[n
         np.round(src["low"].to_numpy()[ok] / TICK).astype(np.int64),
         np.round(src["high"].to_numpy()[ok] / TICK).astype(np.int64),
         src["volume"].to_numpy()[ok].astype(np.float64),
-        len(bars), 0.70)
+        len(bars),
+        0.70,
+    )
 
 
 class MMarket:
@@ -157,13 +161,25 @@ def run_m(mm: MMarket, cfg: MCfg, threshold: bool = True) -> list[dict]:
         tgt = entry + side * cfg.target_r * risk
         j, raw, why = _simulate_exit(m, i0, side, stop, tgt, sess[t])
         fill = raw if why == "target" else raw - side * slip
-        rows.append({"signal_ts": b.index[t], "session": sess[t], "entry_ts": m.src_ts[i0],
-                     "exit_ts": m.src_ts[min(j, len(m.src_ts) - 1)], "entry": entry,
-                     "stop": stop, "target": tgt, "exit": fill, "exit_reason": why,
-                     "risk_pts": risk, "size1": size[t - 1], "size2": size[t],
-                     "R_gross": (fill - entry) * side / risk,
-                     "R_net": ((fill - entry) * side - cfg.commission_pts) / risk,
-                     "segment": mm.label})
+        rows.append(
+            {
+                "signal_ts": b.index[t],
+                "session": sess[t],
+                "entry_ts": m.src_ts[i0],
+                "exit_ts": m.src_ts[min(j, len(m.src_ts) - 1)],
+                "entry": entry,
+                "stop": stop,
+                "target": tgt,
+                "exit": fill,
+                "exit_reason": why,
+                "risk_pts": risk,
+                "size1": size[t - 1],
+                "size2": size[t],
+                "R_gross": (fill - entry) * side / risk,
+                "R_net": ((fill - entry) * side - cfg.commission_pts) / risk,
+                "segment": mm.label,
+            }
+        )
         busy = m.src_ts[min(j, len(m.src_ts) - 1)]
     return rows
 
@@ -181,12 +197,15 @@ def _work(args):
 
 def summarize_periods(tr: pd.DataFrame):
     out = []
-    for per, g in (("all", tr), ("IS", tr[tr.session < CUT] if len(tr) else tr),
-                   ("OOS", tr[tr.session >= CUT] if len(tr) else tr)):
+    for per, g in (
+        ("all", tr),
+        ("IS", tr[tr.session < CUT] if len(tr) else tr),
+        ("OOS", tr[tr.session >= CUT] if len(tr) else tr),
+    ):
         s = M.summarize(g)
         if len(g) > 100:
             r = np.sort(g["R_net"].to_numpy())[::-1]
-            s["exp_ex_top1pct"] = r[max(1, len(r) // 100):].mean()
+            s["exp_ex_top1pct"] = r[max(1, len(r) // 100) :].mean()
         out.append((per, s))
     return out
 
@@ -198,8 +217,17 @@ def main() -> int:
         MK[tf] = [MMarket(m1[m1["session"].isin(s)], tf, lab) for lab, s in segs.items()]
     print("markets built", flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    grid = [MCfg(side=a, tf=b, size=c, filt=d, candle_va=e) for a, b, c, d, e in itertools.product(
-        ["long", "short"], ["15min", "5min"], ["body", "range"], ["none", "struct", "va_a", "va_b"], [False, True])]
+    axes = (
+        ["long", "short"],
+        ["15min", "5min"],
+        ["body", "range"],
+        ["none", "struct", "va_a", "va_b"],
+        [False, True],
+    )
+    grid = [
+        MCfg(side=a, tf=b, size=c, filt=d, candle_va=e)
+        for a, b, c, d, e in itertools.product(*axes)
+    ]
     jobs = [(g, True) for g in grid]
     jobs += [(g, False) for g in grid if g.filt == "none" and not g.candle_va]  # benchmark
     jobs += [(replace(g, slip_ticks=2.0), True) for g in grid]  # cost stress
@@ -214,8 +242,11 @@ def main() -> int:
             trades.append(tr.assign(config=cfg.key()))
     pd.DataFrame(summ).to_csv(OUT / "summary.csv", index=False)
     pd.concat(trades).to_csv(OUT / "trades.csv.gz", index=False)
-    (OUT / "meta.json").write_text(json.dumps({"cut": str(CUT.date()), "n_configs": len(grid),
-                                               "segments": len(segs)}, indent=2))
+    (OUT / "meta.json").write_text(
+        json.dumps(
+            {"cut": str(CUT.date()), "n_configs": len(grid), "segments": len(segs)}, indent=2
+        )
+    )
     print("done", flush=True)
     return 0
 
