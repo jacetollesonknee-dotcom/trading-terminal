@@ -718,6 +718,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("paper-open", help="log today's predictions and paper plans (run after the pre-market scan, before the open)")
     sub.add_parser("paper-grade", help="grade today's predictions and paper trades (run after the post-market scan)")
     sub.add_parser("scan-review", help="print the scan funnel and today's missed volume breakouts")
+    sub.add_parser("strategy-stats", help="recompute the per-rule return statistics from backtest_trades.json")
     sub.add_parser("handoff", help="write HANDOFF.md (and handoffs/<date>.md) for tomorrow's morning run")
     a = ap.parse_args(argv)
     if a.cmd in ("paper-open", "paper-grade", "scan-review", "handoff"):
@@ -726,6 +727,12 @@ def main(argv: list[str] | None = None) -> int:
         from canslim.dashboard import restore_tracking  # noqa: PLC0415
 
         print(json.dumps(restore_tracking(a.src, DEFAULT_OUT)))
+        return 0
+    if a.cmd == "strategy-stats":
+        from canslim import strategy_stats  # noqa: PLC0415
+
+        d = strategy_stats.write(DEFAULT_OUT)
+        print(json.dumps(d["strategy_stacks"] if d else None, indent=1))
         return 0
     if a.cmd == "dashboard-rebuild":
         from canslim.dashboard import refresh_tracking  # noqa: PLC0415
@@ -783,8 +790,18 @@ def main(argv: list[str] | None = None) -> int:
             model = train(res["trades"])
             model["generated_at"] = res["generated_at"]
             (a.out / "model.json").write_text(json.dumps(model, indent=1))
+        # every trade, compact, with point-in-time C and A, for the per-rule statistics
+        from canslim import pit, strategy_stats  # noqa: PLC0415
+
+        all_trades = _jsonable(res["trades"])
+        try:
+            print("point-in-time fundamentals:", pit.enrich(all_trades, EdgarClient(CACHE)), file=sys.stderr)
+        except Exception as e:  # the price statistics still stand without C and A
+            print(f"point-in-time fundamentals unavailable: {e}", file=sys.stderr)
+        (a.out / "backtest_trades.json").write_text(json.dumps(all_trades, separators=(",", ":")))
         res["trades"] = res["trades"][-300:]
         (a.out / "backtest.json").write_text(json.dumps(_jsonable(res), indent=1))
+        strategy_stats.write(a.out)
         print(json.dumps({"full": res["summary"], "2022_on": res["summary_2022_on"], "params": res["params"]}, indent=1))
         return 0
     if a.cmd == "ibd":

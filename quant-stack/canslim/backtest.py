@@ -50,6 +50,10 @@ class Trade:
     ret_oneil: float = 0.0         # O'Neil exit variant (8-week hold rule)
     outcome_oneil: str = ""
     feats: dict[str, float] | None = None
+    bench_ret: float = 0.0         # S&P 500 over the same entry-to-exit window
+    above50: bool = False          # close above the 50-day average on the breakout day
+    above200: bool = False         # close above the 200-day average on the breakout day
+    ret_fill: float = 0.0          # as ``ret``, but a stop that gaps below -7% fills at the open
 
 
 def regime_by_date(idx_bars: list[Bars], start: int) -> dict[date, bool]:
@@ -107,14 +111,14 @@ def simulate(b: Bars, i: int) -> tuple[int, float, str, float]:
 def simulate_oneil(b: Bars, i: int) -> tuple[float, str]:
     """O'Neil's sell rules: -7% stop; take +20-25% profits, EXCEPT a stock that gains
     20% within 3 weeks of the breakout is held for 8 weeks (then a stop at breakeven).
-    Otherwise exit after 60 sessions."""
+    Otherwise exit after 60 sessions. A stop that gaps down fills at that day's open."""
     entry = b.close[i]
     fast = None
     end = min(len(b) - 1, i + HOLD)
     for j in range(i + 1, end + 1):
         if fast is None:
             if b.low[j] <= entry * (1 - STOP):
-                return -STOP, "stop"
+                return float(min(-STOP, b.open[j] / entry - 1)), "stop"  # a gap down fills at the open
             if b.high[j] >= entry * (1 + TARGET):
                 if j - i <= 15:
                     fast = j  # 8-week hold rule kicks in
@@ -122,7 +126,7 @@ def simulate_oneil(b: Bars, i: int) -> tuple[float, str]:
                     return TARGET, "target"
         else:
             if b.low[j] <= entry:
-                return 0.0, "breakeven stop (8-wk hold)"
+                return float(min(0.0, b.open[j] / entry - 1)), "breakeven stop (8-wk hold)"
             if j - i >= 40:
                 return float(b.close[j] / entry - 1), "8-week hold"
     return float(b.close[end] / entry - 1), "time" if fast is None else "8-week hold"
@@ -136,6 +140,7 @@ def run_backtest(bars: dict[str, Bars], liquid: list[str], idx_bars: list[Bars],
     rsd = rs_by_date(bars, dates)
     test_dates = set(dates[start - 1 :])
     trades: list[Trade] = []
+    bench_pos = {d: k for k, d in enumerate(bench.dates)}
     for s in liquid:
         b = bars[s]
         v50 = sma(b.volume, 50)
@@ -156,8 +161,12 @@ def run_backtest(bars: dict[str, Bars], liquid: list[str], idx_bars: list[Bars],
             rs_i = rsd.get(d, {}).get(s, 0)
             mk = regime.get(d, False)
             feats = setup_features(b, bench, i, base, rs_i, vr, mk)
+            s50, s200 = sma(b.close[: i + 1], 50)[-1], sma(b.close[: i + 1], 200)[-1]
             trades.append(Trade(s, d, float(b.close[i]), b.dates[j], r, how, base.kind, vr, rs_i, mk,
-                                j - i, mfe, r2, how2, feats))
+                                j - i, mfe, r2, how2, feats, _bench_ret(bench_pos, bench, d, b.dates[j]),
+                                bool(np.isfinite(s50) and b.close[i] > s50),
+                                bool(np.isfinite(s200) and b.close[i] > s200),
+                                _gap_fill(b, i, j, r, how)))
     return {"params": {"stop": STOP, "target": TARGET, "hold_days": HOLD, "window_days": window,
                        "from": str(dates[start - 1]), "to": str(dates[-1]), "stocks": len(liquid)},
             "summary": summarize(trades),
@@ -167,6 +176,21 @@ def run_backtest(bars: dict[str, Bars], liquid: list[str], idx_bars: list[Bars],
                         "no point-in-time fundamentals: C, A, I not tested",
                         "no slippage/commissions; stop assumed filled at -7%",
                         "recent signals may still be open (exit = latest close)"]}
+
+
+def _gap_fill(b: Bars, i: int, j: int, r: float, how: str) -> float:
+    """Realistic stop fill: if the stock opens below the stop, the sale happens at the open."""
+    if how != "stop":
+        return r
+    return float(min(-STOP, b.open[j] / b.close[i] - 1))
+
+
+def _bench_ret(pos: dict[date, int], bench: Bars, d0: date, d1: date) -> float:
+    """Benchmark close-to-close return between two sessions (0 if either date is missing)."""
+    a, z = pos.get(d0), pos.get(d1)
+    if a is None or z is None:
+        return 0.0
+    return float(bench.close[z] / bench.close[a] - 1)
 
 
 def _stats(ts: list[Trade]) -> dict[str, Any]:

@@ -170,9 +170,20 @@ def write(r: dict[str, Any], out_dir: Path) -> Path:
     hist_f.write_text(json.dumps(hist, indent=0))
     data["history"] = hist
     data.update(paper_and_shadow(out_dir))
+    data.update(strategy_tables(out_dir))
     f = out_dir / "dashboard.json"
     f.write_text(json.dumps(data, default=str, separators=(",", ":")))
     return f
+
+
+STRATEGY_KEYS = ("strategy_rules", "strategy_stacks", "strategy_buckets", "strategy_meta")
+
+
+def strategy_tables(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
+    """Per-rule backtest statistics (written by ``canslim backtest`` / ``strategy-stats``)."""
+    f = out_dir / "strategy_stats.json"
+    d = json.loads(f.read_text()) if f.exists() else {}
+    return {k: list(d.get(k) or []) for k in STRATEGY_KEYS}
 
 
 def paper_and_shadow(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
@@ -216,6 +227,7 @@ def refresh_tracking(out_dir: Path) -> Path:
     f = out_dir / "dashboard.json"
     data = json.loads(f.read_text())
     data.update(paper_and_shadow(out_dir))
+    data.update(strategy_tables(out_dir))
     rows = ledger.load(out_dir / "ledger.json")
     log = ibd_log.load(out_dir / "ibd_log.json")
     imp_f = out_dir / "improvements.json"

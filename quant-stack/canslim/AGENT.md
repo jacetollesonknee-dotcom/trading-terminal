@@ -70,6 +70,10 @@ direction is authoritative unless you find a data error.
      (the url every dataset pointed to before this run).
    - Read `data/users/me/check` and `runs` with ArtifactData. If a query failed, say so in the final message.
    - Do not change `files/index.html` or the dataset definitions; this run only swaps the data file.
+   - The page's "What each rule returned" section reads the `strategy_*` tables, which `dashboard.json` takes from
+     `reports/canslim/strategy_stats.json`. `canslim backtest` rewrites that file (point-in-time C and A from SEC
+     filing dates, realistic stop fills, cluster-bootstrap intervals); `canslim strategy-stats` recomputes it from
+     `backtest_trades.json` without refetching prices.
 4. **Commit and push.**
    - `git add reports/canslim && git commit -m "CAN SLIM <session> report <date>"`
    - `git push origin claude/can-slim-analysis-35n8ul`
