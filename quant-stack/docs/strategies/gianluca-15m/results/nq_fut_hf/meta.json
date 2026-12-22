@@ -1,0 +1,10 @@
+{
+  "dataset": "nq_fut_hf",
+  "n_markets": 43,
+  "first_session": "2015-01-02",
+  "last_session": "2025-07-25",
+  "n_sessions": 2308,
+  "oos_from_session": "2022-05-20",
+  "is_frac": 0.7,
+  "n_configs_tested": 768
+}

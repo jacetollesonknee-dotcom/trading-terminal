@@ -1,0 +1,4 @@
+period,sessions,total_return_pct,cagr_pct,max_dd_pct,note
+all,2265,407.36820306658956,16.63923403412275,-31.69837936965667,"within-segment price return only; excludes expiry windows, roll gaps, overnight gap into each segment's first session; no costs"
+IS,1585,183.78346835146942,15.208370486896406,-31.33694158717907,"within-segment price return only; excludes expiry windows, roll gaps, overnight gap into each segment's first session; no costs"
+OOS,679,79.69703375790012,20.286426683355387,-25.377875222110102,"within-segment price return only; excludes expiry windows, roll gaps, overnight gap into each segment's first session; no costs"

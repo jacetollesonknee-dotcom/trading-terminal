@@ -1,0 +1,10 @@
+{
+  "dataset": "nq_fut_firstrate",
+  "n_markets": 1,
+  "first_session": "2026-09-14",
+  "last_session": "2026-12-10",
+  "n_sessions": 64,
+  "oos_from_session": "2026-11-13",
+  "is_frac": 0.7,
+  "n_configs_tested": 768
+}
