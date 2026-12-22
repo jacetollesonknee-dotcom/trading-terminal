@@ -26,7 +26,7 @@ from canslim import ledger as ledger_mod
 from canslim.adjusted_eps import AdjustedEPS, build_profile
 from canslim.bars import Bars
 from canslim.dashboard import write as write_dashboard
-from canslim.data import fetch_extended_quote, fetch_many
+from canslim.data import drop_open_session, fetch_extended_quote, fetch_many
 from canslim.features import setup_features
 from canslim.fundamentals import AlphaVantageEPS, EdgarClient, Fundamentals
 from canslim.indicators import ibd_style_rs_raw, percentile_ranks, ud_grade, up_down_volume_ratio
@@ -701,6 +701,7 @@ def main(argv: list[str] | None = None) -> int:
     t = sub.add_parser("ibd", help="list recent IBD shows; optionally transcribe them")
     t.add_argument("--episodes", type=int, default=1)
     t.add_argument("--transcribe", action="store_true", help="needs faster-whisper + ffmpeg")
+    t.add_argument("--weekly", action="store_true", help="the weekly Investing With IBD show instead of the daily one")
     bt = sub.add_parser("backtest", help="walk-forward backtest of the breakout rules (5y data)")
     bt.add_argument("--out", type=Path, default=DEFAULT_OUT)
     bt.add_argument("--window", type=int, default=2250, help="test window in sessions")
@@ -785,12 +786,12 @@ def main(argv: list[str] | None = None) -> int:
         from canslim.backtest import run_backtest  # noqa: PLC0415
 
         tick = sec_listed(CACHE)
-        bars5 = fetch_many(tick, period=a.period)
+        bars5 = drop_open_session(fetch_many(tick, period=a.period))
         # every stock with enough history; liquidity and price are judged on each day inside the test
         rank5 = {s: b for s, b in bars5.items() if len(b) >= 120}
         known = load_sic()  # companies only: no commodity, currency, crypto or index funds
         liq5 = [s for s, b in rank5.items() if len(b) > 261 and not is_fund(s, known)]
-        ib = fetch_many(list(INDEXES), period=a.period)
+        ib = drop_open_session(fetch_many(list(INDEXES), period=a.period))
         sink: dict[str, Any] = {}
         res = _jsonable(run_backtest(rank5, liq5, [ib[s] for s in INDEXES], window=a.window, sink=sink))
         res["generated_at"] = datetime.now(UTC).isoformat()
@@ -828,11 +829,14 @@ def main(argv: list[str] | None = None) -> int:
         from canslim import finder  # noqa: PLC0415
 
         finder.enrich(all_trades, rank5, ib["^IXIC"])
-        from canslim import conviction, playbook  # noqa: PLC0415
+        from canslim import conviction, markets, playbook  # noqa: PLC0415
 
         conviction.enrich(all_trades, rank5, ib["^GSPC"], sink["rs"], load_sic())
         cv = conviction.build(all_trades, rank5, ib["^GSPC"], _date.fromisoformat(res["params"]["from"]))
         (a.out / "conviction.json").write_text(json.dumps(cv, indent=1))
+        days = markets.enrich(all_trades, ib["^GSPC"])
+        (a.out / "markets.json").write_text(json.dumps(markets.build(
+            all_trades, days, _date.fromisoformat(res["params"]["from"])), indent=1))
         (a.out / "playbook.json").write_text(json.dumps(playbook.build(all_trades), indent=1))
         (a.out / "finder.json").write_text(json.dumps(finder.build(all_trades), indent=1))
         for t in all_trades:  # the committed file keeps only the features the statistics read
@@ -844,12 +848,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"full": res["summary"], "2022_on": res["summary_2022_on"], "params": res["params"]}, indent=1))
         return 0
     if a.cmd == "ibd":
-        from canslim.ibd_feed import fetch_episodes, transcribe  # noqa: PLC0415
+        from canslim.ibd_feed import WEEKLY_URL, fetch_episodes, transcribe  # noqa: PLC0415
 
-        for ep in fetch_episodes(a.episodes):
+        for ep in fetch_episodes(a.episodes, url=WEEKLY_URL if a.weekly else None):
             print(f"{ep.day}  {ep.title}")
             if a.transcribe:
-                print("   transcript:", transcribe(ep, ROOT / "data" / "canslim" / "ibd"))
+                print("   transcript:", transcribe(ep, ROOT / "data" / "canslim" / ("ibd_weekly" if a.weekly else "ibd")))
         return 0
     out_dir = a.out
     if a.shadow:

@@ -1,0 +1,85 @@
+{
+ "lessons": [
+  {
+   "id": "index-line",
+   "market": "weak",
+   "title": "Let the index set your size",
+   "lesson": "Do little while the index is under its 21-day line, and stay limited under the 50-day and 200-day. Add as each line is won back.",
+   "ours": "Agrees. Leaders bought in a confirmed uptrend averaged +0.3% a trade with the S&P 500 above its 50-day line and -2.6% under it.",
+   "dates": "nearly every show; clearest Nov 23, Dec 11 and Dec 21"
+  },
+  {
+   "id": "pullback",
+   "market": "pullback",
+   "title": "In a pullback, buy little by little",
+   "lesson": "Add in small pieces so one bad day cannot sink you. Look for leaders holding their 50-day (10-week) line.",
+   "ours": "Partly agrees. New breakouts bought in a pullback averaged -2.7% (129 trades). We have not tested buying the bounce off the 50-day line.",
+   "dates": "Dec 2, 9, 16 and 21"
+  },
+  {
+   "id": "follow-through",
+   "market": "recovery",
+   "title": "A follow-through day means start small",
+   "lesson": "It is permission to buy a little, not proof. The hosts say more than half fail, so step back if the index closes below that day's low.",
+   "ours": "Not tested on its own. The scanner uses the same signal to turn its market call on, and heavy selling to turn it off.",
+   "dates": "Nov 23, 27 and 30; Dec 4, 8 to 11, 14 to 18"
+  },
+  {
+   "id": "press-strength",
+   "market": "strong",
+   "title": "Press when trades are working",
+   "lesson": "The big money is made in a smooth uptrend, when setups multiply and each trade pays for the next one.",
+   "ours": "Agrees. By the rules, leaders bought in a strong market averaged +0.2% a trade, against -2.4% in a weak one.",
+   "dates": "Nov 23 and 27; Dec 4, 11 and 16"
+  },
+  {
+   "id": "rs-line",
+   "market": null,
+   "title": "Find what refuses to fall",
+   "lesson": "A relative strength line at a new high while the chart is still building a base often marks the next leader.",
+   "ours": "Slight help in our test: +0.3% a trade with a new high (471 trades), -0.2% for all leaders.",
+   "dates": "every daily show Nov 23 to Dec 7, most since"
+  },
+  {
+   "id": "volume",
+   "market": null,
+   "title": "Volume matters less than the book says",
+   "lesson": "Several hosts accept a breakout on light volume if buyers show up later. One ignores volume completely.",
+   "ours": "Fits. Breakouts on very heavy volume (2.5 times normal) averaged -0.7% (368 trades), against -0.2% for all leaders. We still require 1.4 times, as O'Neil taught.",
+   "dates": "Nov 27; Dec 2, 11 and 17"
+  },
+  {
+   "id": "winners",
+   "market": null,
+   "title": "A few big winners make the year",
+   "lesson": "Being right half the time is normal. What counts is how much you make when right against how much you lose when wrong. Hold a stock that jumps 20% within three weeks.",
+   "ours": "Small edge only. O'Neil's hold-the-fast-winners exit averaged -0.2% a trade, against -0.3% for always selling at +20%.",
+   "dates": "Nov 18 (weekly); Dec 17 and 18"
+  },
+  {
+   "id": "size",
+   "market": null,
+   "title": "Bet bigger, but on small risk",
+   "lesson": "The guests risk about 0.1% to 2.5% of the account on a trade and build up as it works. Nobody advises risking anything near 50% on one trade.",
+   "ours": "Agrees. Our position sizes stop at 12% of the account, with no more than 1% at risk on a trade.",
+   "dates": "Nov 18, Dec 2 and 16 (weekly); Dec 4 and 18"
+  },
+  {
+   "id": "rates",
+   "market": "falling",
+   "title": "Follow the market, not the Fed",
+   "lesson": "The Fed raised rates on Dec 9 and the hosts treated it as already priced in. Watch how stocks react, not the news.",
+   "ours": "Agrees: the direction of rates made almost no difference to leaders. Leaders averaged -0.2% a trade with falling rates and -0.2% with rising rates.",
+   "dates": "Dec 4, 9, 11 and 14"
+  }
+ ],
+ "meta": [
+  {
+   "daily": 20,
+   "weekly": 4,
+   "from": "Nov 18",
+   "to": "Dec 21",
+   "asof": "2026-12-21"
+  }
+ ]
+}

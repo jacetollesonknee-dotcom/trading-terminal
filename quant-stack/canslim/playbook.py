@@ -76,6 +76,17 @@ def _distinct(found: list[tuple[float, Any]], n: int) -> list[Any]:
     return out
 
 
+def best_in(trades: list[T], n: int = 3) -> tuple[list[T], int]:
+    """The best distinct setups inside one set of trades (say, one type of market), and how many were tried."""
+    if not trades:
+        return [], 0
+    r = np.array([t["exits"]["h8"] for t in trades])
+    early = np.array([str(t["entry_date"]) < SPLIT for t in trades])
+    cs = candidates(trades)
+    found = [(float(r[x[3]].mean()), x) for x in cs if passes(r[x[3]], early[x[3]])]
+    return [row(x[0], x[1], x[2], [t for t, k in zip(trades, x[3], strict=True) if k]) for x in _distinct(found, n)], len(cs)
+
+
 def build(trades: list[T]) -> dict[str, list[T]]:
     empty: dict[str, list[T]] = {"setup_top": [], "setup_patterns": [], "setup_sectors": [], "setup_meta": []}
     if not trades:

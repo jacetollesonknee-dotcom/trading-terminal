@@ -196,9 +196,12 @@ def strategy_tables(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
 
 
 def finder_tables(out_dir: Path, ranking: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
-    from canslim import conviction, finder, playbook  # noqa: PLC0415
+    from canslim import conviction, finder, markets, playbook  # noqa: PLC0415
 
-    return finder.tables(out_dir, ranking) | conviction.tables(out_dir) | playbook.tables(out_dir)
+    f = out_dir / "ibd_lessons.json"  # short paraphrased summaries of IBD's shows, never transcript text
+    ls = json.loads(f.read_text()) if f.exists() else {}
+    return (finder.tables(out_dir, ranking) | conviction.tables(out_dir) | playbook.tables(out_dir) | markets.tables(out_dir)
+            | {"ibd_lessons": ls.get("lessons", []), "ibd_lessons_meta": ls.get("meta", [])})
 
 
 def paper_and_shadow(out_dir: Path) -> dict[str, list[dict[str, Any]]]:

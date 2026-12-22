@@ -24,6 +24,10 @@ direction is authoritative unless you find a data error.
 2b. **Listen to IBD's own daily show.** This is *Stock Market Today*, the same show IBD posts on YouTube.
    - `pip install -q faster-whisper` (ffmpeg is preinstalled), then `uv run python -m canslim ibd --episodes 1 --transcribe`.
      The transcript lands in `data/canslim/ibd/` (gitignored; IBD's copyrighted content is never committed).
+   - On the first run after a new weekly show (*Investing With IBD*, usually Wednesday), also run
+     `uv run python -m canslim ibd --weekly --episodes 1 --transcribe`.
+   - If a show teaches something new, or changes a lesson, update `reports/canslim/ibd_lessons.json`
+     (short paraphrase, never a quote) and its `meta` dates. The page's "From IBD's shows" section reads it.
    - Read it, and in the report's **IBD cross-check** section add a short paraphrase (no long quotes) of:
      - IBD's market-status call;
      - each stock they featured: buy point, "actionable", "watch" or "not actionable";

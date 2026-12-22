@@ -23,7 +23,8 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-FEED_URL = "https://feeds.simplecast.com/QeVni9a0"  # Stock Market Today With IBD
+FEED_URL = "https://feeds.simplecast.com/QeVni9a0"  # Stock Market Today With IBD (daily)
+WEEKLY_URL = "https://feeds.simplecast.com/WvMU0sL6"  # Investing With IBD (weekly)
 _UA = "quant-stack-canslim/0.1 (podcast client)"
 _STOP = {"inc", "corp", "corporation", "co", "ltd", "holdings", "plc", "the", "group", "company", "sa", "nv", "class", "a"}
 
@@ -71,8 +72,8 @@ def resolve(name: str, sec_titles: dict[str, str]) -> str | None:
     return None
 
 
-def fetch_episodes(n: int = 5, sec_titles: dict[str, str] | None = None) -> list[Episode]:
-    xml = httpx.get(FEED_URL, headers={"User-Agent": _UA}, timeout=30, follow_redirects=True).text
+def fetch_episodes(n: int = 5, sec_titles: dict[str, str] | None = None, url: str | None = None) -> list[Episode]:
+    xml = httpx.get(url or FEED_URL, headers={"User-Agent": _UA}, timeout=30, follow_redirects=True).text
     out: list[Episode] = []
     for item in re.findall(r"<item>(.*?)</item>", xml, re.S)[:n]:
         t = re.search(r"<title>(.*?)</title>", item, re.S)

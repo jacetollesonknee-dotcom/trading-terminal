@@ -31,11 +31,18 @@ def update_sic(edgar: EdgarClient, tickers: list[str], limit: int = 4000) -> dic
     return m
 
 
+_NOTE_ISSUERS = {"BANK OF MONTREAL": "BMO", "BARCLAYS": "BCS", "UBS GROUP": "UBS", "UBS AG": "UBS", "DEUTSCHE BANK": "DB",
+                 "CREDIT SUISSE": "CS", "JPMORGAN CHASE": "JPM", "CITIGROUP": "C", "GOLDMAN SACHS GROUP": "GS",
+                 "MORGAN STANLEY": "MS", "ROYAL BANK OF CANADA": "RY", "HSBC HOLDINGS": "HSBC"}
 _FUND_NAME = re.compile(r"\b(ETF|ETN|FUND)\b", re.IGNORECASE)
 
 
 def is_fund(sym: str, sic: dict[str, list[str]]) -> bool:
     """Funds are not companies: commodity, currency and crypto pools (SIC 6221), and index or
-    closed-end funds, which SEC lists without an industry code."""
+    closed-end funds, which SEC lists without an industry code. SEC files exchange-traded notes
+    (GDXU, FNGU, DGP) under the bank that issues them, so for those banks only their own stock counts."""
     name, _, code = (sic.get(sym) or ["", "", ""])[:3]
+    for issuer, own in _NOTE_ISSUERS.items():
+        if issuer in (name or "").upper():
+            return sym.split("-", maxsplit=1)[0] != own
     return code == "6221" or (not code and bool(_FUND_NAME.search(name or "")))

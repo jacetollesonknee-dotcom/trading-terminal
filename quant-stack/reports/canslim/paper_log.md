@@ -2,6 +2,26 @@
 
 Equity $100,000.00 (+0.00%), cash $100,000.00, 0 open, 0 closed, prediction accuracy 95.7%.
 
+## 2026-12-22 (logged 2026-12-22T13:45Z, before open: True) - score -/-
+- Market status at the close: Confirmed Uptrend: predicted **Confirmed Uptrend**, actual pending
+- Nasdaq Composite closes above its line in the sand 23,585.80: predicted **yes**, actual pending
+- Nasdaq Composite distribution day today: predicted **yes**, actual pending
+- S&P 500 closes above its line in the sand 7,182.78: predicted **yes**, actual pending
+- S&P 500 distribution day today: predicted **no**, actual pending
+- PLTR triggers today (close 213.04-223.69 on >= 1.4x volume): predicted **no trigger**, actual pending
+- HEI triggers today (close 373.89-392.58 on >= 1.4x volume): predicted **no trigger**, actual pending
+- REPL triggers today (close 23.64-24.82 on >= 1.4x volume): predicted **no trigger**, actual pending
+- MAX triggers today (close 14.66-15.39 on >= 1.4x volume): predicted **no trigger**, actual pending
+- RELY triggers today (close 28.10-29.51 on >= 1.4x volume): predicted **no trigger**, actual pending
+- ARQT triggers today (close 34.90-36.65 on >= 1.4x volume): predicted **no trigger**, actual pending
+- LFST triggers today (close 15.40-16.17 on >= 1.4x volume): predicted **no trigger**, actual pending
+- BBIO triggers today (close 93.52-98.20 on >= 1.4x volume): predicted **no trigger**, actual pending
+- UFPT triggers today (close 342.21-359.32 on >= 1.4x volume): predicted **no trigger**, actual pending
+- CRL triggers today (close 379.73-398.72 on >= 1.4x volume): predicted **no trigger**, actual pending
+- PRVA triggers today (close 27.81-29.20 on >= 1.4x volume): predicted **no trigger**, actual pending
+- Paper plan PLTR (STARTER, 18 sh): planned
+- Paper plan HEI (STARTER, 9 sh): planned
+
 ## 2026-12-21 (logged 2026-12-21T13:47Z, before open: True) - score 15/15
 - Market status at the close: Confirmed Uptrend: predicted **Confirmed Uptrend**, actual Confirmed Uptrend ✓
 - Nasdaq Composite closes above its line in the sand 23,585.80: predicted **yes**, actual yes ✓
