@@ -239,7 +239,8 @@ def build(trades: list[T], bars: dict[str, Bars], bench: Bars, start: date) -> d
     x = np.array([t["score"] for t in live], dtype=float)
     y = np.array([t["exits"]["h8"] for t in live])
     return {**kelly(trades), "conv_tiers": rows, "conv_scores": by_score, "conv_accounts": accts,
-            "conv_meta": [{"corr": round(float(np.corrcoef(x, y)[0, 1]), 3) if len(live) > 2 else None, "n": len(live)}]}
+            "conv_meta": [{"corr": round(float(np.corrcoef(x, y)[0, 1]), 3) if len(live) > 2 else None, "n": len(live),
+                           "all_avg": round(100 * float(np.mean([t["exits"]["h8"] for t in trades])), 2), "all_n": len(trades)}]}
 
 
 def tables(out_dir: Path) -> dict[str, list[T]]:

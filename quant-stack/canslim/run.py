@@ -828,11 +828,12 @@ def main(argv: list[str] | None = None) -> int:
         from canslim import finder  # noqa: PLC0415
 
         finder.enrich(all_trades, rank5, ib["^IXIC"])
-        from canslim import conviction  # noqa: PLC0415
+        from canslim import conviction, playbook  # noqa: PLC0415
 
         conviction.enrich(all_trades, rank5, ib["^GSPC"], sink["rs"], load_sic())
         cv = conviction.build(all_trades, rank5, ib["^GSPC"], _date.fromisoformat(res["params"]["from"]))
         (a.out / "conviction.json").write_text(json.dumps(cv, indent=1))
+        (a.out / "playbook.json").write_text(json.dumps(playbook.build(all_trades), indent=1))
         (a.out / "finder.json").write_text(json.dumps(finder.build(all_trades), indent=1))
         for t in all_trades:  # the committed file keeps only the features the statistics read
             t["feats"] = {k: round(float(t["feats"][k]), 4) for k in ("ma_align", "ud", "rs_new_high", "rsi")}
