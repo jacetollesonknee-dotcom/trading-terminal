@@ -1,4 +1,4 @@
-# Momentum scalp ("prop strategy"): test results
+# Trend-following momentum strategy ("prop strategy", formerly labelled "momentum scalp"): results without pyramiding
 
 **Internal research only.** Run on 2026-12-22.
 

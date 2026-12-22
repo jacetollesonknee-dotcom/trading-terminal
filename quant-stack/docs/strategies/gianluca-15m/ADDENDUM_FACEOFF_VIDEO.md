@@ -11,7 +11,7 @@ The rule categories follow `RULEBOOK.md`:
 
 Timestamps are mm:ss in that video.
 
-## 1. This video shows a *different* strategy
+## 1. This video shows a *different* strategy (trend-following momentum with pyramiding; I first mislabelled it a "scalp")
 
 He says so repeatedly:
 - "It's another strategy I need to trade" (3:40);
@@ -20,7 +20,7 @@ He says so repeatedly:
 
 The main strategy (the VA-pullback, engulfing-trigger strategy in `RULEBOOK.md`) was deliberately *not* traded, because a few hours gives too few setups (0:55).
 
-### Momentum scalp ("prop strategy"): rules as stated
+### Trend-following momentum ("prop strategy"): rules as stated
 
 | ID | Rule | Category | Source |
 |---|---|---|---|

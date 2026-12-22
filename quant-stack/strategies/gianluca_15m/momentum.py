@@ -345,6 +345,7 @@ def run_pyr(mm: MMarket, cfg: MCfg, target_mode: str = "combined", max_adds: int
                 "exit": fill,
                 "exit_reason": why,
                 "max_open_risk_R": max_risk,
+                "size_x_initial": float(q.sum() / q[0]),
                 "R_gross": gross,
                 "R_net": gross - float((q * cfg.commission_pts).sum()),
                 "segment": mm.label,
