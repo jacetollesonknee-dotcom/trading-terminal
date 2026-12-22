@@ -527,6 +527,14 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         ledger_mod.save(ledger_f, ledger_rows)
         ibdlog_mod.record_engine_side(ibd_rows, asof.isoformat(), regime.value, ibd_check, long_ok)
         ibdlog_mod.save(ibdlog_f, ibd_rows)
+    try:  # market-gate test versions: recorded beside the live call, never used by it
+        from canslim import gates  # noqa: PLC0415
+
+        gd = gates.daily([idx_bars[s] for s in INDEXES], ibd_rows, session == "post"
+                         and index_volume_provisional(bench.dates[-1], run_now))
+        (out_dir / "gate_days.json").write_text(json.dumps(gd, indent=1))
+    except Exception as e:
+        print(f"[warn] gate test versions not updated: {e}", file=sys.stderr)
     imp_f = out_dir / "improvements.json"
     improvements = json.loads(imp_f.read_text()) if imp_f.exists() else []
 
@@ -816,6 +824,10 @@ def main(argv: list[str] | None = None) -> int:
 
         pf = portfolio.run(all_trades, rank5, ib["^GSPC"], _date.fromisoformat(res["params"]["from"]))
         (a.out / "portfolio.json").write_text(json.dumps(pf, separators=(",", ":")))
+        from canslim import gates  # noqa: PLC0415
+
+        gs = gates.stats(all_trades, rank5, [ib[s] for s in INDEXES], _date.fromisoformat(res["params"]["from"]))
+        (a.out / "gates.json").write_text(json.dumps(gs, indent=1))
         for t in all_trades:  # the committed file keeps only the features the statistics read
             t["feats"] = {k: round(float(t["feats"][k]), 4) for k in ("ma_align", "ud", "rs_new_high", "rsi")}
         (a.out / "backtest_trades.json").write_text(json.dumps(all_trades, separators=(",", ":")))

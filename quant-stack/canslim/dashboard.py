@@ -189,6 +189,9 @@ def strategy_tables(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
     pf = out_dir / "portfolio.json"
     pd = json.loads(pf.read_text()) if pf.exists() else {}
     out.update({k: list(pd.get(k) or []) for k in PORTFOLIO_KEYS})
+    from canslim import gates  # noqa: PLC0415
+
+    out.update(gates.tables(out_dir))
     return out
 
 

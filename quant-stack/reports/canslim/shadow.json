@@ -30,17 +30,32 @@
      "profit_factor": 1.07
     },
     "summary_line": "0.25% -> 0.15% a trade over 9 years; 0.52% -> 0.33% from 2022 on. Closer to IBD, not more profitable"
-   }
+   },
+   "kind": "gate"
   },
   {
    "id": "index-average-ladder",
    "created": "2026-12-22",
-   "status": "idea",
-   "description": "Stay out until the Nasdaq is back above its 21-, 50- and 200-day averages (IBD hosts' most repeated exposure rule). Not coded in the live engine.",
-   "changes": {},
+   "status": "testing",
+   "description": "Buy only when the live market rule allows it AND the Nasdaq closed above its 21-, 50- and 200-day averages (IBD hosts' most repeated exposure rule).",
+   "changes": {
+    "canslim.gates": "ladder"
+   },
    "backtest": {
-    "summary_line": "uptrend + RS 80+: 0.67% a trade with all three (885) vs -0.75% without (361), p = 0.18; account total -35.7% -> -10.4%, S&P 500 +167.5%"
-   }
+    "before": {
+     "n": 1246,
+     "avg_ret": 0.25,
+     "profit_factor": 1.06
+    },
+    "after": {
+     "n": 885,
+     "avg_ret": 0.67,
+     "profit_factor": 1.15
+    },
+    "summary_line": "0.25% -> 0.67% a trade over 9 years (p = 0.18, not proven); simulated account -35.7% -> -10.4% against +167.5% for the S&P 500"
+   },
+   "kind": "gate",
+   "started": "2026-12-22"
   }
  ]
 }

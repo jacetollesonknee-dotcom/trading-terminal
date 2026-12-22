@@ -1,0 +1,240 @@
+{
+ "gate_today": [
+  {
+   "id": "live",
+   "name": "Live rule",
+   "rule": "Confirmed uptrend",
+   "asof": "2026-12-21",
+   "allowed": true,
+   "why": "market in a confirmed uptrend"
+  },
+  {
+   "id": "ftd",
+   "name": "Failed-signal test",
+   "rule": "IBD's reading: a close under the follow-through day's line means wait for a new one",
+   "asof": "2026-12-21",
+   "allowed": true,
+   "why": "a follow-through day is in force"
+  },
+  {
+   "id": "ladder",
+   "name": "Moving-average test",
+   "rule": "Live rule, and the Nasdaq above its 21-, 50- and 200-day averages",
+   "asof": "2026-12-21",
+   "allowed": false,
+   "why": "Nasdaq is below its 200-day average"
+  }
+ ],
+ "gate_days": [
+  {
+   "d": "2026-11-09",
+   "live": false,
+   "ftd": true,
+   "ladder": false,
+   "ibd": null
+  },
+  {
+   "d": "2026-11-10",
+   "live": false,
+   "ftd": true,
+   "ladder": false,
+   "ibd": null
+  },
+  {
+   "d": "2026-11-11",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": null
+  },
+  {
+   "d": "2026-11-12",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": null
+  },
+  {
+   "d": "2026-11-13",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": null
+  },
+  {
+   "d": "2026-11-16",
+   "live": false,
+   "ftd": true,
+   "ladder": false,
+   "ibd": null
+  },
+  {
+   "d": "2026-11-17",
+   "live": false,
+   "ftd": false,
+   "ladder": false,
+   "ibd": null
+  },
+  {
+   "d": "2026-11-18",
+   "live": false,
+   "ftd": false,
+   "ladder": false,
+   "ibd": null
+  },
+  {
+   "d": "2026-11-19",
+   "live": false,
+   "ftd": false,
+   "ladder": false,
+   "ibd": null
+  },
+  {
+   "d": "2026-11-20",
+   "live": false,
+   "ftd": false,
+   "ladder": false,
+   "ibd": null
+  },
+  {
+   "d": "2026-11-23",
+   "live": false,
+   "ftd": false,
+   "ladder": false,
+   "ibd": false
+  },
+  {
+   "d": "2026-11-24",
+   "live": false,
+   "ftd": false,
+   "ladder": false,
+   "ibd": false
+  },
+  {
+   "d": "2026-11-25",
+   "live": false,
+   "ftd": false,
+   "ladder": false,
+   "ibd": false
+  },
+  {
+   "d": "2026-11-27",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-11-30",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-12-01",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-12-02",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-12-03",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-12-04",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-12-07",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-12-08",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-12-09",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-12-10",
+   "live": false,
+   "ftd": false,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-12-11",
+   "live": true,
+   "ftd": false,
+   "ladder": false,
+   "ibd": false
+  },
+  {
+   "d": "2026-12-14",
+   "live": false,
+   "ftd": false,
+   "ladder": false,
+   "ibd": false
+  },
+  {
+   "d": "2026-12-15",
+   "live": false,
+   "ftd": false,
+   "ladder": false,
+   "ibd": false
+  },
+  {
+   "d": "2026-12-16",
+   "live": false,
+   "ftd": true,
+   "ladder": false,
+   "ibd": false
+  },
+  {
+   "d": "2026-12-17",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": false
+  },
+  {
+   "d": "2026-12-18",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  },
+  {
+   "d": "2026-12-21",
+   "live": true,
+   "ftd": true,
+   "ladder": false,
+   "ibd": true
+  }
+ ]
+}

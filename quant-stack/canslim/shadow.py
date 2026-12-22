@@ -29,7 +29,8 @@ def load(path: Path) -> dict[str, Any]:
 def active_changes(doc: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for p in doc.get("proposals", []):
-        if p.get("status") == "testing":
+        # kind "gate" = a market-timing test, tracked daily by canslim.gates without a second scan
+        if p.get("status") == "testing" and p.get("kind") != "gate":
             out.update(p.get("changes", {}))
     return out
 

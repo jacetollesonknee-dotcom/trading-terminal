@@ -83,6 +83,9 @@ both routines.
         `reports/canslim/shadow/` (its own report and ledger). It never changes live calls, live
         ideas, the live ledger or paper trades.
      4. The proposal stays `testing` until the user approves; only then is the code changed.
+   - Market-timing tests (`kind: "gate"` in shadow.json) need no `--shadow` scan: every `run` writes their daily
+     answer to `gate_days.json` and Friday's `backtest` grades them in `gates.json` (`canslim/gates.py`), including
+     `fwd_n`/`fwd_avg`, the breakouts since the test began. Report those; never switch the live rule yourself.
    - Existing test versions: rerun `--shadow` every post-close so their ledger keeps grading.
    - Add exactly one line to `reports/canslim/improvements.json`
      (`date, item, rule, fix, pr: "live" | "test version", status, numbers_changed`).
