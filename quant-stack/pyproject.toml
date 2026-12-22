@@ -103,7 +103,7 @@ ignore = [
 # Research backtest: math-style names (D, L, T, o/h/l/c), magic numbers that are rule
 # constants from RULEBOOK.md, CLI prints, and long single-pass simulation loops.
 "strategies/gianluca_15m/**" = ["N806", "N812", "E741", "PLR2004", "PLR0912", "PLR0915",
-  "PLR0917", "T201", "PLW0603", "PLW2901", "SIM102", "SIM108", "S310"]
+  "PLR0917", "PLR0911", "T201", "PLW0603", "PLW2901", "SIM102", "SIM108", "S310"]
 "tests/unit/test_gianluca_engine.py" = ["N806", "N812", "E741"]
 
 # ── Mypy ──────────────────────────────────────────────────────────────────

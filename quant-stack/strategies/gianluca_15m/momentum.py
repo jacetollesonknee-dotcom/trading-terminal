@@ -114,6 +114,32 @@ class MMarket:
         self.bar_end = (b.index + pd.Timedelta(rule)).to_numpy()
 
 
+def _trigger_ok(mm, cfg, t, o, c, size, mn, side) -> bool:
+    """Initial-entry conditions at the close of bar t (pre-registered rules)."""
+    d1, d2 = np.sign(c[t - 1] - o[t - 1]), np.sign(c[t] - o[t])
+    if not (d1 == side and d2 == side and size[t - 1] >= mn and size[t] >= mn):
+        return False
+    if cfg.filt == "struct" and mm.trend[t] != side:
+        return False
+    if cfg.filt in ("va_a", "va_b"):
+        dv, dh, pv, ph = mm.d_val[t], mm.d_vah[t], mm.p_val[t], mm.p_vah[t]
+        if np.isnan(dv) or np.isnan(pv):
+            return False
+        if cfg.filt == "va_a":  # developing VA entirely beyond previous VA
+            ok = dv > ph if side == 1 else dh < pv
+        else:  # both edges shifted in the trade direction
+            ok = (dh > ph and dv > pv) if side == 1 else (dv < pv and dh < ph)
+        if not ok:
+            return False
+    if cfg.candle_va:
+        if np.isnan(mm.va_lo[t]) or np.isnan(mm.va_lo[t - 1]):
+            return False
+        ok = mm.va_hi[t] < mm.va_lo[t - 1] if side == -1 else mm.va_lo[t] > mm.va_hi[t - 1]
+        if not ok:
+            return False
+    return True
+
+
 def run_m(mm: MMarket, cfg: MCfg, threshold: bool = True) -> list[dict]:
     b = mm.b
     o, h, l, c = (b[x].to_numpy() for x in ("open", "high", "low", "close"))
@@ -129,27 +155,8 @@ def run_m(mm: MMarket, cfg: MCfg, threshold: bool = True) -> list[dict]:
             continue
         if busy is not None and mm.bar_end[t] <= busy:
             continue
-        d1, d2 = np.sign(c[t - 1] - o[t - 1]), np.sign(c[t] - o[t])
-        if not (d1 == side and d2 == side and size[t - 1] >= mn and size[t] >= mn):
+        if not _trigger_ok(mm, cfg, t, o, c, size, mn, side):
             continue
-        if cfg.filt == "struct" and mm.trend[t] != side:
-            continue
-        if cfg.filt in ("va_a", "va_b"):
-            dv, dh, pv, ph = mm.d_val[t], mm.d_vah[t], mm.p_val[t], mm.p_vah[t]
-            if np.isnan(dv) or np.isnan(pv):
-                continue
-            if cfg.filt == "va_a":  # developing VA entirely beyond previous VA
-                ok = dv > ph if side == 1 else dh < pv
-            else:  # both edges shifted in the trade direction
-                ok = (dh > ph and dv > pv) if side == 1 else (dv < pv and dh < ph)
-            if not ok:
-                continue
-        if cfg.candle_va:
-            if np.isnan(mm.va_lo[t]) or np.isnan(mm.va_lo[t - 1]):
-                continue
-            ok = mm.va_hi[t] < mm.va_lo[t - 1] if side == -1 else mm.va_lo[t] > mm.va_hi[t - 1]
-            if not ok:
-                continue
         i0 = np.searchsorted(m.src_ts, mm.bar_end[t])
         if i0 >= len(m.src_ts) or m.src_sess[i0] != sess[t]:
             continue
@@ -251,5 +258,162 @@ def main() -> int:
     return 0
 
 
+# ── Pyramiding (PREREGISTRATION_PYRAMID.md) ─────────────────────────────────
+OUT_PYR = Path("docs/strategies/gianluca-15m/results/pyramid_nq_fut_hf")
+
+
+def run_pyr(mm: MMarket, cfg: MCfg, target_mode: str = "combined", max_adds: int = 10):
+    """Initial unit plus one 1R unit per further valid momentum bar; P&L in initial R."""
+    b = mm.b
+    o, h, l, c = (b[x].to_numpy() for x in ("open", "high", "low", "close"))
+    sess = b["session"].to_numpy()
+    side = 1 if cfg.side == "long" else -1
+    size = np.abs(c - o) if cfg.size == "body" else (h - l)
+    mn = cfg.min_ticks * TICK
+    slip = cfg.slip_ticks * TICK
+    m = mm.fill
+    nsrc, nb = len(m.src_ts), len(b)
+    rows, busy = [], None
+    for t in range(1, nb):
+        if sess[t] != sess[t - 1]:
+            continue
+        if busy is not None and mm.bar_end[t] <= busy:
+            continue
+        if not _trigger_ok(mm, cfg, t, o, c, size, mn, side):
+            continue
+        i0 = np.searchsorted(m.src_ts, mm.bar_end[t])
+        if i0 >= nsrc or m.src_sess[i0] != sess[t]:
+            continue
+        stop = l[t - 1] if side == 1 else h[t - 1]
+        entry = m.src_o[i0] + side * slip
+        risk0 = (entry - stop) * side
+        if risk0 < TICK:
+            continue
+        ent, qty = [entry], [1.0 / risk0]
+        tgt = entry + side * cfg.target_r * risk0
+        max_risk, adds, k, j = 1.0, 0, t + 1, i0
+        exit_px, why = None, None
+        while j < nsrc and m.src_sess[j] == sess[t]:
+            # bars that completed before this minute opened: pyramid on them
+            while k < nb and sess[k] == sess[t] and mm.bar_end[k] <= m.src_ts[j]:
+                if adds < max_adds and np.sign(c[k] - o[k]) == side and size[k] >= mn:
+                    ns = l[k] if side == 1 else h[k]
+                    ns = max(stop, ns) if side == 1 else min(stop, ns)
+                    ae = m.src_o[j] + side * slip
+                    ra = (ae - ns) * side
+                    if ra >= TICK:
+                        ent.append(ae)
+                        qty.append(1.0 / ra)
+                        stop, adds = ns, adds + 1
+                        q = np.array(qty)
+                        e = np.array(ent)
+                        tot_risk = float((q * (e - stop) * side).sum())
+                        max_risk = max(max_risk, tot_risk)
+                        if target_mode == "combined" and tot_risk > 0:
+                            avg = float((q * e).sum() / q.sum())
+                            tgt = avg + side * cfg.target_r * tot_risk / q.sum()
+                k += 1
+            if side == 1:
+                if m.src_l[j] <= stop:
+                    exit_px, why = (min(stop, m.src_o[j]) if j > i0 else stop), "stop"
+                elif m.src_h[j] >= tgt + TICK:
+                    exit_px, why = tgt, "target"
+            elif m.src_h[j] >= stop:
+                exit_px, why = (max(stop, m.src_o[j]) if j > i0 else stop), "stop"
+            elif m.src_l[j] <= tgt - TICK:
+                exit_px, why = tgt, "target"
+            if why is not None:
+                break
+            j += 1
+        if why is None:
+            j -= 1
+            exit_px, why = m.src_c[j], "session_end"
+        fill = exit_px if why == "target" else exit_px - side * slip
+        q, e = np.array(qty), np.array(ent)
+        gross = float((q * (fill - e) * side).sum())
+        rows.append(
+            {
+                "signal_ts": b.index[t],
+                "session": sess[t],
+                "entry_ts": m.src_ts[i0],
+                "exit_ts": m.src_ts[j],
+                "first_entry": entry,
+                "initial_risk_pts": risk0,
+                "adds": adds,
+                "final_stop": stop,
+                "final_target": tgt,
+                "exit": fill,
+                "exit_reason": why,
+                "max_open_risk_R": max_risk,
+                "R_gross": gross,
+                "R_net": gross - float((q * cfg.commission_pts).sum()),
+                "segment": mm.label,
+            }
+        )
+        busy = m.src_ts[j]
+    return rows
+
+
+def _work_pyr(args):
+    cfg, mode = args
+    rows = []
+    for mm in MK[cfg.tf]:
+        rows += run_pyr(mm, cfg, mode) if mode != "none" else run_m(mm, cfg, True)
+    return cfg, mode, pd.DataFrame(rows)
+
+
+def main_pyr() -> int:
+    m1 = D.add_session(D.load_hf_nq(D.Path("data/raw/hf_nq")))
+    segs = D.quarterly_segments(m1["session"].unique())
+    for tf in ("15min", "5min"):
+        MK[tf] = [MMarket(m1[m1["session"].isin(s)], tf, lab) for lab, s in segs.items()]
+    print("markets built", flush=True)
+    OUT_PYR.mkdir(parents=True, exist_ok=True)
+    axes = (
+        ["long", "short"],
+        ["15min", "5min"],
+        ["body", "range"],
+        ["struct", "va_a", "va_b", "none"],
+        [False, True],
+    )
+    base = [
+        MCfg(side=a, tf=b, size=c, filt=d, candle_va=e)
+        for a, b, c, d, e in itertools.product(*axes)
+    ]
+    jobs = [(g, mode) for g in base for mode in ("combined", "original")]
+    jobs += [(replace(g, slip_ticks=2.0), mode) for g in base for mode in ("combined", "original")]
+    jobs += [(g, "none") for g in base]  # like-for-like: same rules, no pyramiding
+    with mp.get_context("fork").Pool(4) as pool:
+        res = pool.map(_work_pyr, jobs, chunksize=1)
+    summ, trades = [], []
+    for cfg, mode, tr in res:
+        for per, st in summarize_periods(tr):
+            extra = {}
+            if len(tr) and "adds" in tr:
+                g = (
+                    tr
+                    if per == "all"
+                    else (tr[tr.session < CUT] if per == "IS" else tr[tr.session >= CUT])
+                )
+                if len(g):
+                    extra = {
+                        "mean_adds": g["adds"].mean(),
+                        "share_with_adds": (g["adds"] > 0).mean(),
+                        "max_adds": int(g["adds"].max()),
+                        "p95_open_risk_R": g["max_open_risk_R"].quantile(0.95),
+                    }
+            summ.append(
+                {"config": cfg.key(), "pyramid": mode, **asdict(cfg), "period": per, **st, **extra}
+            )
+        if cfg.slip_ticks == 1.0 and len(tr):
+            trades.append(tr.assign(config=cfg.key(), pyramid=mode))
+    pd.DataFrame(summ).to_csv(OUT_PYR / "summary.csv", index=False)
+    pd.concat(trades).to_csv(OUT_PYR / "trades.csv.gz", index=False)
+    print("done", flush=True)
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+
+    raise SystemExit(main_pyr() if "--pyramid" in sys.argv else main())
