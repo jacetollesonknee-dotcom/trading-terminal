@@ -114,5 +114,32 @@
   "pr": "audit: lost fixes",
   "status": "live",
   "numbers_changed": false
+ },
+ {
+  "date": "2026-12-22",
+  "item": "Airbnb (dual-class) showed 'earnings unverified, foreign filer?' although it is a US company: SEC's facts file omits EPS reported per share class",
+  "rule": "C and A must be judged on real earnings",
+  "fix": "When EPS is absent, use net income / diluted shares; 3 regression tests",
+  "pr": "IBD 30-day review: dual-class EPS",
+  "status": "live",
+  "numbers_changed": true
+ },
+ {
+  "date": "2026-12-22",
+  "item": "Oil funds (BNO, USO) appeared in the setup ranking",
+  "rule": "CAN SLIM is for companies",
+  "fix": "Commodity pools (SIC 6221) excluded from candidates and ranking",
+  "pr": "IBD 30-day review: funds",
+  "status": "live",
+  "numbers_changed": true
+ },
+ {
+  "date": "2026-12-22",
+  "item": "IBD shows uploaded in the evening were dated a day late (Dec 9 show logged under Dec 10)",
+  "rule": "Compare the same session",
+  "fix": "Show date taken in New York time; Dec 9 stocks moved",
+  "pr": "IBD 30-day review: show date",
+  "status": "live",
+  "numbers_changed": false
  }
 ]

@@ -52,7 +52,9 @@ FTD_MIN_GAIN = 0.0125
 FTD_MIN_DAY = 4
 # Test version only (reports/canslim/shadow.json). Live: a close below the follow-through
 # day's line puts the uptrend under pressure and one close back above it re-opens buying.
-# When True: that close ends the rally, and buying needs a new follow-through day.
+# When True (IBD's reading, stated on its 12/11, 12/14 and 12/18/2026 shows): that close fails the
+# follow-through day and buying needs a new one, but the rally attempt itself, and its day count,
+# run on from the original low until that low is undercut.
 FTD_LINE_ENDS_RALLY = False
 HALF_DAY_VOL = 0.65      # session volume < 65% of 50-day avg ⇒ treat as holiday-shortened
 SPIRIT_MIN_GAIN = 0.015  # gain required for an FTD "in spirit" on a half-day
@@ -140,6 +142,7 @@ def analyze_index(bars: Bars, name: str, volume_provisional: bool = False) -> In
     ftd_i: int | None = None
     ftd_anchor_low: float | None = None
     ftd_line: float | None = None
+    ftd_origin: tuple[int, int | None] = (rally_low_i, None)
     events: list[str] = []
 
     for i in range(start + 1, n):
@@ -159,9 +162,13 @@ def analyze_index(bars: Bars, name: str, volume_provisional: bool = False) -> In
                 peak_i = i
             dd_from_peak = 1 - c[i] / c[peak_i]
             failed_ftd = ftd_anchor_low is not None and lo[i] < ftd_anchor_low
-            if FTD_LINE_ENDS_RALLY and ftd_line is not None and c[i] < ftd_line:
-                failed_ftd = True
-            if failed_ftd or dd_from_peak >= CORRECTION_DRAWDOWN or (
+            line_fail = FTD_LINE_ENDS_RALLY and not failed_ftd and ftd_line is not None and c[i] < ftd_line
+            if line_fail:
+                events += ["FTD_LINE_IN_SAND_BROKEN", "FTD_FAILED"]
+                state = "CORR"
+                rally_low_i, day1 = ftd_origin
+                ftd_i = ftd_anchor_low = ftd_line = None
+            elif failed_ftd or dd_from_peak >= CORRECTION_DRAWDOWN or (
                 len(dds) >= CORRECTION_DD and c[i] < s50[i]
             ):
                 events.append("FTD_FAILED" if failed_ftd else "UPTREND_ENDED")
@@ -201,6 +208,7 @@ def analyze_index(bars: Bars, name: str, volume_provisional: bool = False) -> In
                 if day_num >= FTD_MIN_DAY and (classic or spirit):
                     events.append("FOLLOW_THROUGH_DAY" if classic else "FOLLOW_THROUGH_DAY_IN_SPIRIT")
                     state = "UP"
+                    ftd_origin = (rally_low_i, day1)
                     dds = []
                     peak_i = i
                     ftd_i = i

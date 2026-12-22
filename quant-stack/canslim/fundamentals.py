@@ -60,10 +60,12 @@ class Fundamentals:
     adj_annual_growth: list[float | None] = field(default_factory=list)
 
     adj_source: str = ""
+    eps_derived: bool = False
 
     @property
     def eps_basis(self) -> str:
-        return f"adjusted ({self.adj_source})" if self.adj_q_eps_yoy else "GAAP"
+        return f"adjusted ({self.adj_source})" if self.adj_q_eps_yoy else (
+            "GAAP, net income / diluted shares" if self.eps_derived else "GAAP")
 
     @property
     def latest_eps_yoy(self) -> float | None:
@@ -176,7 +178,7 @@ class EdgarClient:
         f.name, f.industry, f.sic = self.profile(symbol)
         try:
             raw = self._cached_json(
-                f"facts_{cik}", _FACTS_URL.format(cik=cik), self.facts_ttl, slim=_slim_facts,
+                f"facts2_{cik}", _FACTS_URL.format(cik=cik), self.facts_ttl, slim=_slim_facts,
             )
         except Exception as e:
             f.error = f"EDGAR facts unavailable: {e}"
@@ -184,6 +186,9 @@ class EdgarClient:
         gaap = raw.get("facts", {}).get("us-gaap", {})
         eps_q, eps_y = _series(gaap, EPS_TAGS, "USD/shares")
         rev_q, _ = _series(gaap, REV_TAGS, "USD")
+        if not eps_q:  # dual-class filers tag EPS per class, which this file omits
+            eps_q, eps_y = _derived_eps(gaap)
+            f.eps_derived = bool(eps_q)
         if not eps_q:
             f.error = "no quarterly EPS in XBRL (foreign filer?)"
             return f
@@ -203,7 +208,9 @@ class EdgarClient:
         return f
 
 
-_KEEP = (*EPS_TAGS, *REV_TAGS, "NetIncomeLoss", "StockholdersEquity")
+NI_COMMON = ("NetIncomeLossAvailableToCommonStockholdersDiluted", "NetIncomeLoss")
+DILUTED = "WeightedAverageNumberOfDilutedSharesOutstanding"
+_KEEP = (*EPS_TAGS, *REV_TAGS, *NI_COMMON, DILUTED, "StockholdersEquity")
 
 
 def _slim_facts(raw: dict[str, Any]) -> dict[str, Any]:
@@ -248,6 +255,18 @@ def _series(
             miss = next(k for k in range(1, 5) if (yr, k) not in q)
             q[(yr, miss)] = round(tot - sum(q[h] for h in have), 4)
     return q, y
+
+
+def _derived_eps(gaap: dict[str, Any]) -> tuple[dict[tuple[int, int], float], dict[int, float]]:
+    """EPS = net income to common / diluted shares, for each period where both are reported."""
+    shares = _frames(gaap, DILUTED, "shares")
+    income: dict[str, float] = {}
+    for tag in NI_COMMON:
+        for fr, v in _frames(gaap, tag, "USD").items():
+            income.setdefault(fr, v)
+    items = [{"frame": fr, "filed": "", "val": round(income[fr] / n, 4)}
+             for fr, n in shares.items() if n > 0 and fr in income]
+    return _series({"EPS": {"units": {"USD/shares": items}}}, ("EPS",), "USD/shares")
 
 
 def _roe(gaap: dict[str, Any]) -> float | None:

@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import httpx
 
@@ -37,7 +38,8 @@ class Episode:
 
     @property
     def day(self) -> date:
-        return self.published.date()
+        # the show follows the New York close; a late upload is already tomorrow in UTC
+        return self.published.astimezone(ZoneInfo("America/New_York")).date()
 
 
 def _norm(s: str) -> list[str]:

@@ -5,12 +5,14 @@ from __future__ import annotations
 
 import json
 from datetime import date, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import numpy as np
 
 from canslim import dashboard, market, paper, run
 from canslim.bars import Bars
+from canslim.ibd_feed import Episode
 
 
 def _day(d: str, correct: bool | None) -> dict:
@@ -53,7 +55,7 @@ def test_ibd_log_gets_the_scored_cross_check_not_the_raw_feed() -> None:
 
 def _ftd_then_break() -> Bars:
     c = list(np.linspace(100, 150, 230)) + list(np.linspace(149, 125, 25))      # uptrend, then a correction
-    c += [126, 126.5, 127, 130, 131, 132, 126.5, 131.5]                          # rally, FTD (+2.4%), break, reclaim
+    c += [126, 126.5, 127, 130, 131, 132, 126.5, 127.5]                          # rally, FTD (+2.4%), break, reclaim
     n = len(c)
     c_ = np.array(c, dtype=float)
     v = np.full(n, 1e9)
@@ -71,3 +73,13 @@ def test_line_in_sand_break_is_pressure_live_and_correction_in_the_test_version(
     monkeypatch.setattr(market, "FTD_LINE_ENDS_RALLY", True)
     assert market.analyze_index(b.upto(len(b) - 1), "X").state not in market.LONG_OK
     assert market.analyze_index(b, "X").state not in market.LONG_OK             # needs a new follow-through day
+    c, v = np.append(b.close, 130.0), np.append(b.volume, 3e9)                  # +2% on higher volume, day 4+ of the SAME rally
+    b2 = Bars("X", [*b.dates, b.dates[-1] + timedelta(days=1)], c, c + 0.2, c - 0.2, c, v)
+    after = market.analyze_index(b2, "X")
+    assert after.state in market.LONG_OK and "FOLLOW_THROUGH_DAY" in after.events_today
+
+
+def test_late_evening_show_keeps_its_new_york_date() -> None:
+    late = Episode(parsedate_to_datetime("Thu, 10 Dec 2026 00:15:00 +0000"), "Fed day", "u")
+    assert late.day == date(2026, 12, 9)
+    assert Episode(parsedate_to_datetime("Thu, 10 Dec 2026 22:40:00 +0000"), "t", "u").day == date(2026, 12, 10)

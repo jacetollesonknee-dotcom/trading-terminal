@@ -1,39 +1,752 @@
 [
  {
+  "date": "2026-11-23",
+  "ibd_status": "Market in correction (show: rally attempt, waiting for a follow-through day)",
+  "market_reason": null,
+  "engine_status": "Market in Correction",
+  "stocks": [
+   {
+    "ticker": "FLYW",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "AXGN",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "KNSA",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
+ },
+ {
+  "date": "2026-11-24",
+  "ibd_status": "Market in correction (show: rally attempt, waiting for a follow-through day)",
+  "market_reason": null,
+  "engine_status": "Market in Correction",
+  "stocks": [
+   {
+    "ticker": "TGT",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "ETON",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "TENB",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "XBI",
+    "ibd_call": "early entry",
+    "reason": "base read",
+    "engine_verdict": "no",
+    "engine_reason": "ETF",
+    "suggested_reason": "base read",
+    "agree": false
+   },
+   {
+    "ticker": "XRT",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
+ },
+ {
+  "date": "2026-11-25",
+  "ibd_status": "Market in correction (show: rally attempt, waiting for a follow-through day)",
+  "market_reason": null,
+  "engine_status": "Market in Correction",
+  "stocks": [
+   {
+    "ticker": "CHYM",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "CDNA",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "FROG",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "XBI",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "XRT",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "XHB",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "XLF",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
+ },
+ {
+  "date": "2026-11-27",
+  "ibd_status": "Confirmed uptrend (show: follow-through day in effect; label not stated on air)",
+  "market_reason": null,
+  "engine_status": "Confirmed Uptrend",
+  "stocks": [
+   {
+    "ticker": "FIGS",
+    "ibd_call": "early entry",
+    "reason": "GAAP vs adjusted EPS",
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": false
+   },
+   {
+    "ticker": "CROX",
+    "ibd_call": "early entry",
+    "reason": "base read",
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, stated in release))",
+    "suggested_reason": "base read",
+    "agree": false
+   },
+   {
+    "ticker": "NTSK",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "XHB",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "ITB",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
+ },
+ {
+  "date": "2026-11-30",
+  "ibd_status": "Confirmed uptrend (show: follow-through day in effect; label not stated on air)",
+  "market_reason": null,
+  "engine_status": "Confirmed Uptrend",
+  "stocks": [
+   {
+    "ticker": "PANW",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "HAS",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "VCTR",
+    "ibd_call": "early entry",
+    "reason": "GAAP vs adjusted EPS",
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": false
+   },
+   {
+    "ticker": "HACK",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "S",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "NTSK",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-01",
+  "ibd_status": "Confirmed uptrend (show: follow-through day in effect; label not stated on air)",
+  "market_reason": null,
+  "engine_status": "Confirmed Uptrend",
+  "stocks": [
+   {
+    "ticker": "VIK",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "ELF",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "APH",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, stated in release))",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "PLTR",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-02",
+  "ibd_status": "Confirmed uptrend (show: follow-through day in effect; label not stated on air)",
+  "market_reason": null,
+  "engine_status": "Confirmed Uptrend",
+  "stocks": [
+   {
+    "ticker": "EXEL",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago release))",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "HEI",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails L (RS proxy 76 / RS line)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": true
+   },
+   {
+    "ticker": "TMO",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "AMGN",
+    "ibd_call": "early entry",
+    "reason": "GAAP vs adjusted EPS",
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": false
+   },
+   {
+    "ticker": "XLV",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "ETF",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "SNOW",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "NTSK",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "HACK",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "FIVE",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-03",
+  "ibd_status": "Confirmed uptrend (show: follow-through day in effect; label not stated on air)",
+  "market_reason": null,
+  "engine_status": "Confirmed Uptrend",
+  "stocks": [
+   {
+    "ticker": "CRWD",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column (split 1:4)))",
+    "suggested_reason": "other",
+    "agree": true
+   },
+   {
+    "ticker": "ANT",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no data / too new",
+    "suggested_reason": "other",
+    "agree": true
+   },
+   {
+    "ticker": "CHYM",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": true
+   },
+   {
+    "ticker": "S",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "DOCU",
+    "ibd_call": "early entry",
+    "reason": "other",
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "other",
+    "agree": false
+   },
+   {
+    "ticker": "ULTA",
+    "ibd_call": "early entry",
+    "reason": "GAAP vs adjusted EPS",
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": false
+   },
+   {
+    "ticker": "BUG",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "ETF",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "CIBR",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "ETF",
+    "suggested_reason": "other",
+    "agree": true
+   },
+   {
+    "ticker": "SMH",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "APH",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-04",
+  "ibd_status": "Confirmed uptrend (show: follow-through day in effect; label not stated on air)",
+  "market_reason": null,
+  "engine_status": "Confirmed Uptrend",
+  "stocks": [
+   {
+    "ticker": "TPC",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, stated in release))",
+    "suggested_reason": "other",
+    "agree": true
+   },
+   {
+    "ticker": "FROG",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "IBB",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "PEJ",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "RSPH",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-07",
+  "ibd_status": "Confirmed uptrend (show: follow-through day in effect; label not stated on air)",
+  "market_reason": null,
+  "engine_status": "Confirmed Uptrend",
+  "stocks": [
+   {
+    "ticker": "ABNB",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "earnings unverified (no SEC quarterly EPS - foreign filer?) - verify C/A before buying",
+    "suggested_reason": "other",
+    "agree": true
+   },
+   {
+    "ticker": "CBOE",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "other",
+    "agree": true
+   },
+   {
+    "ticker": "HST",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": true
+   },
+   {
+    "ticker": "TMO",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "PEJ",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
+ },
+ {
   "date": "2026-12-08",
-  "ibd_status": null,
+  "ibd_status": "Confirmed uptrend (show: follow-through day in effect; label not stated on air)",
   "market_reason": null,
   "stocks": [
    {
     "ticker": "ANT",
-    "ibd_call": null,
+    "ibd_call": "buyable now",
     "reason": null,
     "engine_verdict": "no",
-    "engine_reason": "no price data",
-    "suggested_reason": "data error",
-    "agree": null
+    "engine_reason": "no data / too new",
+    "suggested_reason": "other",
+    "agree": true
    },
    {
     "ticker": "OKTA",
-    "ibd_call": null,
+    "ibd_call": "buyable now",
     "reason": null,
     "engine_verdict": "no",
-    "engine_reason": "no price data",
-    "suggested_reason": "data error",
-    "agree": null
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "other",
+    "agree": true
    },
    {
     "ticker": "MAR",
-    "ibd_call": null,
+    "ibd_call": "buyable now",
     "reason": null,
     "engine_verdict": "no",
-    "engine_reason": "no price data",
-    "suggested_reason": "data error",
-    "agree": null
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago release))",
+    "suggested_reason": "other",
+    "agree": true
+   },
+   {
+    "ticker": "IGV",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "PLTR",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "RSP",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
    }
   ],
   "engine_status": "Confirmed Uptrend",
-  "market_agree": null
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-09",
+  "ibd_status": "Confirmed uptrend (show: follow-through day in effect; label not stated on air)",
+  "market_reason": null,
+  "engine_status": "Confirmed Uptrend",
+  "stocks": [
+   {
+    "ticker": "BMRN",
+    "ibd_call": "early entry",
+    "reason": "other",
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "other",
+    "agree": false
+   },
+   {
+    "ticker": "NSIT",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "QSR",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "other",
+    "agree": true
+   },
+   {
+    "ticker": "CMG",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "CRWD",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
+  "backfilled": "2026-12-22 from the show transcript",
+  "market_agree": true
  },
  {
   "date": "2026-12-10",
@@ -59,33 +772,6 @@
     "agree": true
    },
    {
-    "ticker": "BMRN",
-    "ibd_call": null,
-    "reason": null,
-    "engine_verdict": "no",
-    "engine_reason": "no price data",
-    "suggested_reason": "data error",
-    "agree": null
-   },
-   {
-    "ticker": "NSIT",
-    "ibd_call": null,
-    "reason": null,
-    "engine_verdict": "no",
-    "engine_reason": "no price data",
-    "suggested_reason": "data error",
-    "agree": null
-   },
-   {
-    "ticker": "QSR",
-    "ibd_call": null,
-    "reason": null,
-    "engine_verdict": "no",
-    "engine_reason": "no price data",
-    "suggested_reason": "data error",
-    "agree": null
-   },
-   {
     "ticker": "LSCC",
     "engine_verdict": null,
     "engine_reason": null,
@@ -100,6 +786,15 @@
     "suggested_reason": null,
     "ibd_call": "watch",
     "agree": null
+   },
+   {
+    "ticker": "XLV",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
    }
   ],
   "engine_status": "Uptrend Under Pressure",
@@ -112,30 +807,30 @@
   "stocks": [
    {
     "ticker": "META",
-    "engine_verdict": null,
-    "engine_reason": null,
-    "suggested_reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
     "ibd_call": "early entry",
     "reason": "early entry",
-    "agree": null
+    "agree": false
    },
    {
     "ticker": "LSCC",
-    "engine_verdict": null,
-    "engine_reason": null,
-    "suggested_reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, stated in release))",
+    "suggested_reason": "other",
     "ibd_call": "actionable (small, risky)",
     "reason": "base read",
-    "agree": null
+    "agree": false
    },
    {
     "ticker": "PSMT",
-    "engine_verdict": null,
-    "engine_reason": null,
-    "suggested_reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
     "ibd_call": "actionable (trade only)",
     "reason": "other",
-    "agree": null
+    "agree": false
    }
   ],
   "engine_status": "Confirmed Uptrend",
@@ -207,6 +902,33 @@
     "engine_reason": "no price data",
     "suggested_reason": "data error",
     "agree": true
+   },
+   {
+    "ticker": "CDNA",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "CIBR",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "NET",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
    }
   ],
   "engine_status": "Uptrend Under Pressure",
@@ -214,11 +936,84 @@
  },
  {
   "date": "2026-12-16",
-  "ibd_status": null,
+  "ibd_status": "Market in correction (show: still a downtrend, exposure 0-20%, though the Nasdaq had another follow-through day)",
   "market_reason": null,
-  "stocks": [],
+  "stocks": [
+   {
+    "ticker": "FFIV",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "other",
+    "agree": true
+   },
+   {
+    "ticker": "A",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago release))",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "EXEL",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago release))",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "IBB",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "ETF",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "XBI",
+    "ibd_call": "buyable now",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "ETF",
+    "suggested_reason": "base read",
+    "agree": true
+   },
+   {
+    "ticker": "SMH",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "MU",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "WDC",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   }
+  ],
   "engine_status": "Uptrend Under Pressure",
-  "market_agree": null
+  "market_agree": false
  },
  {
   "date": "2026-12-17",
@@ -230,8 +1025,8 @@
     "ibd_call": "actionable (cup-with-handle breakout, near top of buy zone)",
     "reason": "base read",
     "engine_verdict": "no",
-    "engine_reason": "no price data",
-    "suggested_reason": "data error",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, stated in release))",
+    "suggested_reason": "other",
     "agree": false
    },
    {
@@ -239,8 +1034,8 @@
     "ibd_call": "buy (Leaderboard add on trendline clear, light volume)",
     "reason": "early entry",
     "engine_verdict": "no",
-    "engine_reason": "no price data",
-    "suggested_reason": "data error",
+    "engine_reason": "only 4 strong alignments",
+    "suggested_reason": "base read",
     "agree": false
    },
    {
@@ -248,9 +1043,27 @@
     "ibd_call": "buy (breakout to all-time high past ~212, wide-and-loose base)",
     "reason": "other",
     "engine_verdict": "no",
-    "engine_reason": "no price data",
-    "suggested_reason": "data error",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": "other",
     "agree": false
+   },
+   {
+    "ticker": "ALAB",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "MU",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": null,
+    "suggested_reason": null,
+    "agree": true
    }
   ],
   "engine_status": "Confirmed Uptrend",
@@ -258,11 +1071,21 @@
  },
  {
   "date": "2026-12-18",
-  "ibd_status": null,
+  "ibd_status": "Confirmed uptrend (show: Dec 16 was the follow-through day for both indexes; weak position)",
   "market_reason": null,
-  "stocks": [],
+  "stocks": [
+   {
+    "ticker": "RBRK",
+    "ibd_call": "early entry",
+    "reason": "other",
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago release))",
+    "suggested_reason": "other",
+    "agree": false
+   }
+  ],
   "engine_status": "Confirmed Uptrend",
-  "market_agree": null
+  "market_agree": true
  },
  {
   "date": "2026-12-21",

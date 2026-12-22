@@ -116,6 +116,11 @@ def _model_summary(model: dict[str, Any] | None) -> dict[str, Any] | None:
     return {k: model.get(k) for k in ("trained_on", "base_rate_pct", "validation", "drivers")}
 
 
+def is_fund(sym: str, sic: dict[str, list[str]]) -> bool:
+    """Commodity and currency pools (SIC 6221: USO, BNO, gold and crypto trusts) are not companies."""
+    return (sic.get(sym) or ["", "", ""])[2] == "6221"
+
+
 def apply_release_eps(f: Fundamentals, adj: AdjustedEPS, cik: int | None) -> None:
     """Fill adjusted EPS growth from the company's own earnings releases (SEC 8-K/6-K Ex-99)."""
     if cik is None:
@@ -272,7 +277,7 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
 
         long_c = [
             s for s, t in techs.items()
-            if t.status in LONG_STATUSES and rs[s] >= 80 and t.base is not None
+            if not is_fund(s, sic) and t.status in LONG_STATUSES and rs[s] >= 80 and t.base is not None
             and (t.status != "IN_BASE" or t.close >= t.base.pivot * 0.90)
         ]
         long_c.sort(key=lambda s: -rs[s])
@@ -281,7 +286,7 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         odds: dict[str, Odds] = {}
         if model is not None:
             for s, t in techs.items():
-                if t.base is None or t.status not in RANK_STATUSES or rs[s] < 70:
+                if is_fund(s, sic) or t.base is None or t.status not in RANK_STATUSES or rs[s] < 70:
                     continue
                 if t.status == "IN_BASE" and t.close < t.base.pivot * 0.90:
                     continue
