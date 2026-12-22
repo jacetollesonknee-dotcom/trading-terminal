@@ -183,7 +183,28 @@ def strategy_tables(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
     """Per-rule backtest statistics (written by ``canslim backtest`` / ``strategy-stats``)."""
     f = out_dir / "strategy_stats.json"
     d = json.loads(f.read_text()) if f.exists() else {}
-    return {k: list(d.get(k) or []) for k in STRATEGY_KEYS}
+    out = {k: list(d.get(k) or []) for k in STRATEGY_KEYS}
+    out["bt_trades"] = trade_rows(out_dir)
+    return out
+
+
+def trade_rows(out_dir: Path) -> list[dict[str, Any]]:
+    """Every backtest trade, compact, for the page's strategy lab (returns in percent)."""
+    f = out_dir / "backtest_trades.json"
+    if not f.exists():
+        return []
+    rows = []
+    for t in json.loads(f.read_text()):
+        ft = t.get("feats") or {}
+        c = t.get("c_pass")
+        rows.append({
+            "d": str(t["entry_date"]), "x": str(t["exit_date"]), "s": t["symbol"],
+            "r": round(100 * float(t["ret_fill"]), 2), "b": round(100 * float(t.get("bench_ret") or 0.0), 2),
+            "m": int(bool(t["market_ok"])), "rs": int(t["rs"]),
+            "a": int(bool(t.get("above50") and t.get("above200"))), "u": int(float(ft.get("ud", 0.0)) >= 1.2),
+            "c": None if c is None else int(bool(c)), "k": t["base"], "o": t["outcome"], "n": int(t["days"]),
+        })
+    return sorted(rows, key=lambda r: (r["x"], r["d"], r["s"]))
 
 
 def paper_and_shadow(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
