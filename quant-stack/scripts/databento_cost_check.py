@@ -82,17 +82,34 @@ def main() -> int:
                 b = client.metadata.get_billable_size(**q)
                 c = client.metadata.get_cost(**q)
                 tot_n, tot_b, tot_c = tot_n + n, tot_b + b, tot_c + c
-                rows.append(dict(set=set_name, schema=schema, start=s, end=e,
-                                 records=n, billable_bytes=b, cost_usd=c))
-                print(f"{set_name:7s} {schema:9s} {s}..{e}  records={n:>13,}  "
-                      f"GB={b / 1e9:8.3f}  ${c:10,.2f}")
-            print(f"{set_name:7s} {schema:9s} TOTAL {args.years}y            "
-                  f"records={int(tot_n):>13,}  GB={tot_b / 1e9:8.3f}  ${tot_c:10,.2f}\n")
+                rows.append(
+                    {
+                        "set": set_name,
+                        "schema": schema,
+                        "start": s,
+                        "end": e,
+                        "records": n,
+                        "billable_bytes": b,
+                        "cost_usd": c,
+                    }
+                )
+                print(
+                    f"{set_name:7s} {schema:9s} {s}..{e}  records={n:>13,}  "
+                    f"GB={b / 1e9:8.3f}  ${c:10,.2f}"
+                )
+            print(
+                f"{set_name:7s} {schema:9s} TOTAL {args.years}y            "
+                f"records={int(tot_n):>13,}  GB={tot_b / 1e9:8.3f}  ${tot_c:10,.2f}\n"
+            )
 
     if args.json:
         with open(args.json, "w") as fh:
-            json.dump({"unit_prices_historical": hist, "dataset_range": rng, "rows": rows},
-                      fh, indent=2, default=str)
+            json.dump(
+                {"unit_prices_historical": hist, "dataset_range": rng, "rows": rows},
+                fh,
+                indent=2,
+                default=str,
+            )
         print(f"wrote {args.json}")
     return 0
 
