@@ -79,7 +79,9 @@ direction is authoritative unless you find a data error.
    - `git push origin claude/can-slim-analysis-35n8ul`
    - If the push is rejected, `git pull --rebase` and retry, up to 4 times.
    On Fridays' post-market run, refresh the backtest before step 2:
-   `uv run python -m canslim backtest` (about 2 minutes; the next scan picks it up).
+   `uv run python -m canslim backtest` (10 years, about 10 minutes: run it in the background; the next scan picks it up).
+   Stocks are selected point-in-time and `portfolio.json` holds the account simulation. Never go back to
+   filtering by today's price or volume: that favours past winners and overstated returns until 2026-12-22.
 5. **Final message** (this becomes the phone notification), at most 9 lines; the last line is always the link:
    - the regime;
    - the alerts;

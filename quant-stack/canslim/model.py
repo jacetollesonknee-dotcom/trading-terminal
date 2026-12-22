@@ -29,7 +29,7 @@ def _xy(trades: list[dict[str, Any]]) -> tuple[np.ndarray, np.ndarray, np.ndarra
     rows = [t for t in trades if t.get("feats")]
     x = np.array([[t["feats"][f] for f in FEATURES] for t in rows], dtype=float)
     y = np.array([1.0 if t["outcome"] == TARGET_HIT else 0.0 for t in rows])
-    r = np.array([t["ret"] for t in rows])
+    r = np.array([t.get("ret_fill", t["ret"]) for t in rows])
     r2 = np.array([t.get("ret_oneil", t["ret"]) for t in rows])
     return x, y, r, r2
 

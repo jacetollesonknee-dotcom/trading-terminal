@@ -176,6 +176,7 @@ def write(r: dict[str, Any], out_dir: Path) -> Path:
     return f
 
 
+PORTFOLIO_KEYS = ("portfolio_stats", "portfolio_curve", "portfolio_years", "portfolio_meta")
 STRATEGY_KEYS = ("strategy_rules", "strategy_stacks", "strategy_buckets", "strategy_meta")
 
 
@@ -185,6 +186,9 @@ def strategy_tables(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
     d = json.loads(f.read_text()) if f.exists() else {}
     out = {k: list(d.get(k) or []) for k in STRATEGY_KEYS}
     out["bt_trades"] = trade_rows(out_dir)
+    pf = out_dir / "portfolio.json"
+    pd = json.loads(pf.read_text()) if pf.exists() else {}
+    out.update({k: list(pd.get(k) or []) for k in PORTFOLIO_KEYS})
     return out
 
 
@@ -203,7 +207,7 @@ def trade_rows(out_dir: Path) -> list[dict[str, Any]]:
         c = t.get("c_pass")
         rows.append({
             "d": str(t["entry_date"]), "x": str(t["exit_date"]), "s": t["symbol"],
-            "r": round(100 * float(t["ret_fill"]), 2), "b": round(100 * float(t.get("bench_ret") or 0.0), 2),
+            "r": round(100 * float(t["ret_fill"]), 2), "q": round(100 * float(t.get("ret_next", t["ret_fill"])), 2), "b": round(100 * float(t.get("bench_ret") or 0.0), 2),
             "m": int(bool(t["market_ok"])), "rs": int(t["rs"]),
             "a": int(bool(t.get("above50") and t.get("above200"))), "u": int(float(ft.get("ud", 0.0)) >= 1.2),
             "c": None if c is None else int(bool(c)), "k": t["base"], "o": t["outcome"], "n": int(t["days"]),
@@ -244,7 +248,9 @@ def paper_and_shadow(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
             if x["status"] == "testing":
                 x["shadow_record"] = (f"{rec['issued']} issued, {rec['triggered']} triggered, hit rate "
                                       f"{rec['hit_rate_pct'] if rec['hit_rate_pct'] is not None else 'n/a'}%")
-    return {"predictions": preds, "paper_stats": pstats, "paper_positions": pos, "paper_plans": plans, "shadow": sh}
+    # paper_log_raw: the full log, so a run whose predecessor could not push can restore it
+    return {"predictions": preds, "paper_stats": pstats, "paper_positions": pos, "paper_plans": plans, "shadow": sh,
+            "paper_log_raw": log}
 
 
 def refresh_tracking(out_dir: Path) -> Path:
@@ -318,4 +324,42 @@ def restore_tracking(src: Path, out_dir: Path) -> dict[str, int]:
     imp += [x for x in d.get("improvements") or [] if (x.get("date"), x.get("pr")) not in seen]
     imp_f.write_text(json.dumps(imp, indent=1))
     counts["improvements"] = len(imp)
+    raw = d.get("paper_log_raw")
+    if isinstance(raw, dict) and raw.get("days"):
+        from canslim import paper  # noqa: PLC0415
+
+        f = out_dir / "paper_log.json"
+        merged = merge_paper(paper.load(f), raw)
+        paper.save(f, merged)
+        counts["paper_days"] = len(merged["days"])
     return counts
+
+
+def merge_paper(mine: dict[str, Any], theirs: dict[str, Any]) -> dict[str, Any]:
+    """Union of two paper logs: per day the copy with more graded predictions wins, and the
+    account and positions come from whichever log has progressed further. Nothing is deleted."""
+    def graded(day: dict[str, Any]) -> int:
+        return sum(p.get("correct") is not None for p in day.get("predictions", []))
+
+    def progress(log: dict[str, Any]) -> tuple[Any, ...]:
+        ps = log.get("positions", [])
+        return (sum(p.get("status") == "closed" for p in ps), len(ps),
+                max((x["date"] for x in log.get("days", []) if graded(x)), default=""))
+
+    days = {x["date"]: x for x in mine.get("days", [])}
+    for x in theirs.get("days", []):
+        if x["date"] not in days or graded(x) > graded(days[x["date"]]):
+            days[x["date"]] = x
+    lead = theirs if progress(theirs) > progress(mine) else mine
+    other = mine if lead is theirs else theirs
+    have = {(p["ticker"], p["opened"]) for p in lead.get("positions", [])}
+    extra = [p for p in other.get("positions", []) if (p["ticker"], p["opened"]) not in have]
+    if extra:  # never silently drop a trade; cash can't be reconciled across two diverged accounts
+        import sys  # noqa: PLC0415
+
+        print(  # noqa: T201
+            f"[warn] paper log: {len(extra)} position(s) only in the other copy, kept for review", file=sys.stderr)
+    out = {**lead, "days": [days[k] for k in sorted(days)]}
+    if extra:
+        out["unreconciled_positions"] = extra
+    return out

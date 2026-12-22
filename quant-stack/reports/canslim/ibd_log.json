@@ -104,5 +104,200 @@
   ],
   "engine_status": "Uptrend Under Pressure",
   "market_agree": false
+ },
+ {
+  "date": "2026-12-11",
+  "ibd_status": "Market in correction (FTDs failed; line in the sand broken 12/10; waiting for a new FTD)",
+  "market_reason": "FTD/distribution count",
+  "stocks": [
+   {
+    "ticker": "META",
+    "engine_verdict": null,
+    "engine_reason": null,
+    "suggested_reason": null,
+    "ibd_call": "early entry",
+    "reason": "early entry",
+    "agree": null
+   },
+   {
+    "ticker": "LSCC",
+    "engine_verdict": null,
+    "engine_reason": null,
+    "suggested_reason": null,
+    "ibd_call": "actionable (small, risky)",
+    "reason": "base read",
+    "agree": null
+   },
+   {
+    "ticker": "PSMT",
+    "engine_verdict": null,
+    "engine_reason": null,
+    "suggested_reason": null,
+    "ibd_call": "actionable (trade only)",
+    "reason": "other",
+    "agree": null
+   }
+  ],
+  "engine_status": "Confirmed Uptrend",
+  "market_agree": false
+ },
+ {
+  "date": "2026-12-14",
+  "ibd_status": "Uptrend under pressure (show: FTD on the ropes, rally not dead unless 11/20 lows are undercut; wants a new FTD; label not stated on air)",
+  "market_reason": null,
+  "stocks": [
+   {
+    "ticker": "BIIB",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": true
+   },
+   {
+    "ticker": "BB",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": true
+   },
+   {
+    "ticker": "BJRI",
+    "engine_verdict": null,
+    "engine_reason": null,
+    "suggested_reason": null,
+    "ibd_call": "watch",
+    "agree": null
+   }
+  ],
+  "engine_status": "Uptrend Under Pressure",
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-15",
+  "ibd_status": "Market in correction (show: FTDs on Nasdaq and S&P already failed; S&P rally attempt from Nov lows hanging by a thread; Dow undercut Nov lows; label not stated on air)",
+  "market_reason": "FTD/distribution count",
+  "stocks": [
+   {
+    "ticker": "FTNT",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": true
+   },
+   {
+    "ticker": "HNGE",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": true
+   },
+   {
+    "ticker": "VIK",
+    "ibd_call": "watch",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": true
+   }
+  ],
+  "engine_status": "Uptrend Under Pressure",
+  "market_agree": false
+ },
+ {
+  "date": "2026-12-16",
+  "ibd_status": null,
+  "market_reason": null,
+  "stocks": [],
+  "engine_status": "Uptrend Under Pressure",
+  "market_agree": null
+ },
+ {
+  "date": "2026-12-17",
+  "ibd_status": "Market in correction (show: awaiting a follow-through from the new rally; today's +4.1% Nasdaq could qualify if final volume beats 12/16; Leaderboard ~50% invested, scaling in; label not stated on air)",
+  "market_reason": "FTD/distribution count",
+  "stocks": [
+   {
+    "ticker": "EXTR",
+    "ibd_call": "actionable (cup-with-handle breakout, near top of buy zone)",
+    "reason": "base read",
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": false
+   },
+   {
+    "ticker": "PLTR",
+    "ibd_call": "buy (Leaderboard add on trendline clear, light volume)",
+    "reason": "early entry",
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": false
+   },
+   {
+    "ticker": "ANET",
+    "ibd_call": "buy (breakout to all-time high past ~212, wide-and-loose base)",
+    "reason": "other",
+    "engine_verdict": "no",
+    "engine_reason": "no price data",
+    "suggested_reason": "data error",
+    "agree": false
+   }
+  ],
+  "engine_status": "Confirmed Uptrend",
+  "market_agree": false
+ },
+ {
+  "date": "2026-12-18",
+  "ibd_status": null,
+  "market_reason": null,
+  "stocks": [],
+  "engine_status": "Confirmed Uptrend",
+  "market_agree": null
+ },
+ {
+  "date": "2026-12-21",
+  "ibd_status": "Confirmed uptrend (40-60% suggested exposure)",
+  "market_reason": null,
+  "stocks": [
+   {
+    "ticker": "TPC",
+    "ibd_call": "watch (breakout attempt, closed off highs)",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, stated in release))",
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "SPOT",
+    "ibd_call": "actionable (small position at first 50-day line test)",
+    "reason": "early entry",
+    "engine_verdict": "no",
+    "engine_reason": "earnings unverified (no SEC quarterly EPS - foreign filer?) - verify C/A before buying",
+    "suggested_reason": "base read",
+    "agree": false
+   },
+   {
+    "ticker": "SHOP",
+    "ibd_call": "actionable (cup base, short handle)",
+    "reason": "base read",
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": false
+   }
+  ],
+  "engine_status": "Confirmed Uptrend",
+  "market_agree": true
  }
 ]

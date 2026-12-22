@@ -50,6 +50,10 @@ DD_EXPIRY_SESSIONS = 25
 DD_EXPIRY_RALLY = 0.05
 FTD_MIN_GAIN = 0.0125
 FTD_MIN_DAY = 4
+# Test version only (reports/canslim/shadow.json). Live: a close below the follow-through
+# day's line puts the uptrend under pressure and one close back above it re-opens buying.
+# When True: that close ends the rally, and buying needs a new follow-through day.
+FTD_LINE_ENDS_RALLY = False
 HALF_DAY_VOL = 0.65      # session volume < 65% of 50-day avg ⇒ treat as holiday-shortened
 SPIRIT_MIN_GAIN = 0.015  # gain required for an FTD "in spirit" on a half-day
 UNDER_PRESSURE_DD = 5
@@ -155,6 +159,8 @@ def analyze_index(bars: Bars, name: str, volume_provisional: bool = False) -> In
                 peak_i = i
             dd_from_peak = 1 - c[i] / c[peak_i]
             failed_ftd = ftd_anchor_low is not None and lo[i] < ftd_anchor_low
+            if FTD_LINE_ENDS_RALLY and ftd_line is not None and c[i] < ftd_line:
+                failed_ftd = True
             if failed_ftd or dd_from_peak >= CORRECTION_DRAWDOWN or (
                 len(dds) >= CORRECTION_DD and c[i] < s50[i]
             ):

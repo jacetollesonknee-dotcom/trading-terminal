@@ -10,8 +10,11 @@ For every liquid stock and every session in the test window:
 * trade = buy the close; exit at -7% stop (checked first, conservative) or
   +20% target, else at the close after 60 sessions.
 
-Known biases (stated in the output): survivorship (today's listed, liquid
-names), no point-in-time fundamentals (C/A/I not tested), no slippage/fees.
+Which stocks are tested is decided point-in-time too: price >= $10 and 50-day dollar
+volume >= $10M on the day BEFORE the breakout, and an RS pool of stocks at $2+ that day.
+(Until 2026-12-21 the filter used today's price and volume, which favours past winners.)
+
+Known biases (stated in the output): survivorship (delisted companies are missing).
 """
 
 from __future__ import annotations
@@ -28,7 +31,9 @@ from canslim.bars import Bars
 from canslim.features import setup_features
 from canslim.indicators import sma
 from canslim.market import LONG_OK, analyze_index, combine
+from canslim.portfolio import COST
 from canslim.technicals import BREAKOUT_VOL, BUY_ZONE, find_base
+from canslim.universe import MIN_DOLLAR_VOL, MIN_PRICE, MIN_RS_PRICE
 
 STOP, TARGET, HOLD = 0.07, 0.20, 60
 
@@ -53,6 +58,8 @@ class Trade:
     bench_ret: float = 0.0         # S&P 500 over the same entry-to-exit window
     above50: bool = False          # close above the 50-day average on the breakout day
     above200: bool = False         # close above the 200-day average on the breakout day
+    pivot: float = 0.0
+    ret_next: float = 0.0          # bought at the NEXT open, gap fills, 0.1% cost per side
     ret_fill: float = 0.0          # as ``ret``, but a stop that gaps below -7% fills at the open
 
 
@@ -73,7 +80,7 @@ def rs_by_date(bars: dict[str, Bars], dates: list[date]) -> dict[date, dict[str,
     for r, s in enumerate(syms):
         b = bars[s]
         for d, c in zip(b.dates, b.close, strict=True):
-            if d in pos:
+            if d in pos and c >= MIN_RS_PRICE:
                 m[r, pos[d]] = c
 
     def ret(lag: int) -> np.ndarray:
@@ -144,11 +151,14 @@ def run_backtest(bars: dict[str, Bars], liquid: list[str], idx_bars: list[Bars],
     for s in liquid:
         b = bars[s]
         v50 = sma(b.volume, 50)
+        dv50 = sma(b.close * b.volume, 50)
         last_exit = -1
         for i in range(260, len(b) - 1):
             d = b.dates[i]
             if d not in test_dates or i <= last_exit:
                 continue
+            if not (b.close[i - 1] >= MIN_PRICE and dv50[i - 1] >= MIN_DOLLAR_VOL):
+                continue  # liquid on the day before, not merely today
             if not (b.close[i] > b.close[i - 1] and np.isfinite(v50[i - 1]) and b.volume[i] >= BREAKOUT_VOL * v50[i - 1]):
                 continue
             base = find_base(b, i - 1)
@@ -166,15 +176,16 @@ def run_backtest(bars: dict[str, Bars], liquid: list[str], idx_bars: list[Bars],
                                 j - i, mfe, r2, how2, feats, _bench_ret(bench_pos, bench, d, b.dates[j]),
                                 bool(np.isfinite(s50) and b.close[i] > s50),
                                 bool(np.isfinite(s200) and b.close[i] > s200),
+                                float(base.pivot), _next_open(b, i),
                                 _gap_fill(b, i, j, r, how)))
     return {"params": {"stop": STOP, "target": TARGET, "hold_days": HOLD, "window_days": window,
-                       "from": str(dates[start - 1]), "to": str(dates[-1]), "stocks": len(liquid)},
+                       "from": str(dates[start - 1]), "to": str(dates[-1]), "stocks": len(liquid),
+                       "universe": "point-in-time"},
             "summary": summarize(trades),
             "summary_2022_on": summarize([t for t in trades if t.entry_date >= date(2022, 1, 1)]),
             "trades": [asdict(t) for t in trades],
-            "caveats": ["survivorship bias (today's listed, liquid stocks)",
-                        "no point-in-time fundamentals: C, A, I not tested",
-                        "no slippage/commissions; stop assumed filled at -7%",
+            "caveats": ["survivorship: companies since delisted are missing",
+                        "per-trade returns before costs; the portfolio test includes them",
                         "recent signals may still be open (exit = latest close)"]}
 
 
@@ -183,6 +194,22 @@ def _gap_fill(b: Bars, i: int, j: int, r: float, how: str) -> float:
     if how != "stop":
         return r
     return float(min(-STOP, b.open[j] / b.close[i] - 1))
+
+
+def _next_open(b: Bars, i: int) -> float:
+    """The same exits when the stock is bought at the next session's open, after costs."""
+    e = float(b.open[i + 1])
+    out = None
+    for j in range(i + 1, min(len(b), i + 1 + HOLD)):
+        if b.low[j] <= e * (1 - STOP):
+            out = min(float(b.open[j]), e * (1 - STOP)) if j > i + 1 else e * (1 - STOP)
+            break
+        if b.high[j] >= e * (1 + TARGET):
+            out = e * (1 + TARGET)
+            break
+    if out is None:
+        out = float(b.close[min(len(b) - 1, i + HOLD)])
+    return out * (1 - COST) / (e * (1 + COST)) - 1
 
 
 def _bench_ret(pos: dict[date, int], bench: Bars, d0: date, d1: date) -> float:

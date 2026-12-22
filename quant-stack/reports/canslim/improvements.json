@@ -27,5 +27,92 @@
   "status": "live",
   "numbers_changed": false,
   "backtest": "unchanged by construction (historical bars final; flag defaults off)"
+ },
+ {
+  "date": "2026-12-11",
+  "item": "restore-tracking restored the ledger and IBD log but not the paper log: the 12/11 morning run logged 15 predictions before the open and uploaded them, but could not push paper_log.json, so paper-grade would have found 'no morning entry' and the day would have gone ungraded",
+  "rule": "Every morning prediction is graded against the completed session (ROUTINES.md post-close 2a)",
+  "fix": "dashboard.json carries the full paper log (paper_log_raw); restore-tracking merges it (days by date, graded beats ungraded; positions by id, closed beats open; cash recomputed) and rebuilds older uploads from the predictions/paper_plans tables; 2 regression tests on the real 12/11 upload",
+  "pr": "live",
+  "status": "live",
+  "numbers_changed": false,
+  "backtest": "unchanged (no signal code touched)"
+ },
+ {
+  "date": "2026-12-14",
+  "item": "restore-tracking ignored the paper log in the dashboard upload (paper_log_raw), and dashboard.json no longer carried it: the 12/11 graded paper day (12/15 after settling) was missing from git, and today's upload would have erased it for good",
+  "rule": "Every morning prediction is graded against the completed session and kept in the paper record; the record must survive runs without git push access",
+  "fix": "dashboard.json carries the full paper log again; restore-tracking merges it (days by date, positions by ticker+open date, the further-graded copy wins, nothing deleted); 3 regression tests on the real 12/11 upload",
+  "pr": "live",
+  "status": "live",
+  "numbers_changed": false,
+  "backtest": "unchanged (no signal code touched)"
+ },
+ {
+  "date": "2026-12-15",
+  "item": "re-land of the 12/14 paper-log restore fix, which never reached git because that run could not push: restore-tracking ignored the dashboard's paper log, so the post-close run had no morning predictions to grade",
+  "rule": "routine: restore tracking history before grading (ROUTINES.md)",
+  "fix": "dashboard.json carries paper_log_raw; restore-tracking merges it by day (further-graded copy wins, never deletes); 3 regression tests on the real 12/15 dashboard data",
+  "pr": "live",
+  "status": "committed 9c86ee1",
+  "numbers_changed": "no signal code: the paper log gets 12/11 (graded 12/15) and 12/15 (11/13) back"
+ },
+ {
+  "date": "2026-12-16",
+  "item": "restore-tracking still ignored the dashboard's paper log (the 12/14 and 12/15 fixes never reached git: scheduled runs cannot push), so the 12/16 morning predictions were missing for grading",
+  "rule": "routine: restore tracking history before grading; every morning prediction is graded against the completed session",
+  "fix": "dashboard.json carries paper_log_raw; restore-tracking merges it (days by date, positions by ticker+open date, further-graded copy wins, nothing deleted); 3 regression tests on the real 12/16 upload",
+  "pr": "live",
+  "status": "committed bca2e6d locally; push denied (repo not in the routine's authorized sources)",
+  "numbers_changed": false,
+  "backtest": "unchanged (no signal code touched)"
+ },
+ {
+  "date": "2026-12-17",
+  "item": "the 12/17 morning paper log (15 predictions, logged 06:38 MT before the open) reached only the dashboard: the run could not push, the upload had no paper_log_raw (the 12/14-12/16 fixes never reached git), and restore-tracking ignored the predictions table, so paper-grade had no entry to grade",
+  "rule": "routine: restore tracking history before grading; every morning prediction is graded against the completed session",
+  "fix": "dashboard.json carries paper_log_raw; restore-tracking merges it (days by date, positions by id, further-graded copy wins, nothing deleted) and rebuilds missing days from the predictions table for older uploads; 2 regression tests on the real 12/17 upload",
+  "pr": "live",
+  "status": "committed 8f88246; push status in the handoff",
+  "numbers_changed": false,
+  "backtest": "unchanged (no signal code touched)"
+ },
+ {
+  "date": "2026-12-18",
+  "item": "restore-tracking dropped the paper log carried in the dashboard upload",
+  "rule": "paper log: morning predictions graded after the close",
+  "fix": "restore_tracking merges paper_log_raw (days by date, graded wins; positions by id, closed wins); regression test test_restore_tracking_restores_the_paper_log; dashboard.json now carries paper_log_raw again (2nd regression test)",
+  "pr": "live",
+  "status": "committed locally; push denied (repo not in the routine's authorized sources) - 5th re-land of the 12/14 fix",
+  "numbers_changed": "12/17 and 12/18 paper days restored and graded (12/17 14/15, 12/18 14/14 + 2 pending); no signal change, no backtest impact"
+ },
+ {
+  "date": "2026-12-21",
+  "item": "The IBD log recorded 'no price data' / 'data error' and a 'no' verdict for every stock IBD featured (TPC, SPOT, SHOP today; every day since 12/08) although the scan had scored them: run() passed the raw podcast feed to the log instead of the scored cross-check",
+  "rule": "The IBD log compares the engine's actual strict-rule verdict and reason with IBD's call (AGENT.md 2c)",
+  "fix": "run() passes the scored cross-check; regression test runs the whole post session offline on TPC's real bars to 12/21",
+  "pr": "live",
+  "status": "committed locally; push denied (repo not in the routine's authorized sources)",
+  "numbers_changed": false,
+  "backtest": "not needed (no signal code touched; ideas, ledger and paper trades unaffected)"
+ },
+ {
+  "date": "2026-12-22",
+  "item": "Backtest chose stocks by today's price and trading volume, over four mostly rising years; that favoured past winners",
+  "rule": "A test may use only what was known on the day",
+  "fix": "Price, volume and RS pool judged on the day before each breakout; window extended to 2018; account simulation with next-open entries and costs added; odds model refitted on the corrected trades",
+  "pr": "audit: backtest selection",
+  "status": "live",
+  "numbers_changed": true,
+  "backtest": "uptrend & RS>=80: +1.63% a trade (2023-26) -> +0.25% (2018-26); account with 8-week hold about -5% a year against +11.6% for the S&P 500"
+ },
+ {
+  "date": "2026-12-22",
+  "item": "Paper log and IBD cross-check fixes made by scheduled runs on 12/11, 12/14-12/18 and 12/21 never reached git",
+  "rule": "History and fixes must survive between runs",
+  "fix": "Re-implemented and pushed with regression tests; ledger (54 rows), IBD log (9 days) and paper log (3 days) restored to git",
+  "pr": "audit: lost fixes",
+  "status": "live",
+  "numbers_changed": false
  }
 ]

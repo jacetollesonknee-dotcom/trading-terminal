@@ -520,7 +520,7 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         ideas += [("ranked", x) for x in ranking if x.symbol not in listed][:10]
         ledger_mod.issue(ledger_rows, asof, regime.value, ideas)
         ledger_mod.save(ledger_f, ledger_rows)
-        ibdlog_mod.record_engine_side(ibd_rows, asof.isoformat(), regime.value, ibd, long_ok)
+        ibdlog_mod.record_engine_side(ibd_rows, asof.isoformat(), regime.value, ibd_check, long_ok)
         ibdlog_mod.save(ibdlog_f, ibd_rows)
     imp_f = out_dir / "improvements.json"
     improvements = json.loads(imp_f.read_text()) if imp_f.exists() else []
@@ -695,8 +695,8 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--transcribe", action="store_true", help="needs faster-whisper + ffmpeg")
     bt = sub.add_parser("backtest", help="walk-forward backtest of the breakout rules (5y data)")
     bt.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    bt.add_argument("--window", type=int, default=1000, help="test window in sessions")
-    bt.add_argument("--period", default="5y", help="price history to fetch (5y default; 10y for threshold reviews)")
+    bt.add_argument("--window", type=int, default=2250, help="test window in sessions")
+    bt.add_argument("--period", default="10y", help="price history to fetch")
     bt.add_argument("--no-model", action="store_true", help="evaluate only; don't refit or overwrite model.json")
     dw = sub.add_parser("dashboard-writes", help="print the ArtifactData batch that points the dashboard at a new upload")
     dw.add_argument("--blob", required=True, help="the /_blob/<id> url the upload returned")
@@ -778,8 +778,9 @@ def main(argv: list[str] | None = None) -> int:
 
         tick = sec_listed(CACHE)
         bars5 = fetch_many(tick, period=a.period)
-        rank5 = {s: b for s, b in bars5.items() if rankable(b)}
-        liq5 = [s for s, b in rank5.items() if is_liquid(b)]
+        # every stock with enough history; liquidity and price are judged on each day inside the test
+        rank5 = {s: b for s, b in bars5.items() if len(b) >= 120}
+        liq5 = [s for s, b in rank5.items() if len(b) > 261]
         ib = fetch_many(list(INDEXES), period=a.period)
         res = _jsonable(run_backtest(rank5, liq5, [ib[s] for s in INDEXES], window=a.window))
         res["generated_at"] = datetime.now(UTC).isoformat()
@@ -804,6 +805,14 @@ def main(argv: list[str] | None = None) -> int:
             print("sector and macro context:", context.load_and_enrich(all_trades), file=sys.stderr)
         except Exception as e:
             print(f"sector and macro context unavailable: {e}", file=sys.stderr)
+        from datetime import date as _date  # noqa: PLC0415
+
+        from canslim import portfolio  # noqa: PLC0415
+
+        pf = portfolio.run(all_trades, rank5, ib["^GSPC"], _date.fromisoformat(res["params"]["from"]))
+        (a.out / "portfolio.json").write_text(json.dumps(pf, separators=(",", ":")))
+        for t in all_trades:  # the committed file keeps only the features the statistics read
+            t["feats"] = {k: round(float(t["feats"][k]), 4) for k in ("ma_align", "ud", "rs_new_high", "rsi")}
         (a.out / "backtest_trades.json").write_text(json.dumps(all_trades, separators=(",", ":")))
         res["trades"] = res["trades"][-300:]
         (a.out / "backtest.json").write_text(json.dumps(_jsonable(res), indent=1))
