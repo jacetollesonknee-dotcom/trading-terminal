@@ -75,7 +75,8 @@ def _session_kernel(lo_row, hi_row, vol, grp, n_groups, n_rows, va_pct):
 
 
 def developing_profiles(
-    src: pd.DataFrame, bars15: pd.DataFrame, va_pct: float = 0.70, tick: float = TICK
+    src: pd.DataFrame, bars15: pd.DataFrame, va_pct: float = 0.70, tick: float = TICK,
+    rule: str = "15min",
 ) -> pd.DataFrame:
     """Developing POC/VAL/VAH at the close of every 15-minute bar in `bars15`.
 
@@ -85,7 +86,7 @@ def developing_profiles(
     """
     res = pd.DataFrame(index=bars15.index, columns=["dev_poc", "dev_val", "dev_vah"], dtype=float)
     finals = {}
-    src = src.assign(b15=src.index.floor("15min"))
+    src = src.assign(b15=src.index.floor(rule))
     pos15 = pd.Series(np.arange(len(bars15)), index=bars15.index)
     for sess, s in src.groupby("session", sort=True):
         s = s[s["volume"] > 0]
