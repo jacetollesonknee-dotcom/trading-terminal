@@ -188,6 +188,10 @@ def strategy_tables(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
     return out
 
 
+def _flag(x: Any) -> int | None:
+    return None if x is None else int(bool(x))
+
+
 def trade_rows(out_dir: Path) -> list[dict[str, Any]]:
     """Every backtest trade, compact, for the page's strategy lab (returns in percent)."""
     f = out_dir / "backtest_trades.json"
@@ -203,6 +207,8 @@ def trade_rows(out_dir: Path) -> list[dict[str, Any]]:
             "m": int(bool(t["market_ok"])), "rs": int(t["rs"]),
             "a": int(bool(t.get("above50") and t.get("above200"))), "u": int(float(ft.get("ud", 0.0)) >= 1.2),
             "c": None if c is None else int(bool(c)), "k": t["base"], "o": t["outcome"], "n": int(t["days"]),
+            "sec": t.get("sector") or "Other", "v": _flag(t.get("vix_calm")), "y": _flag(t.get("rates_falling")),
+            "g": _flag(t.get("spx_above200")),
         })
     return sorted(rows, key=lambda r: (r["x"], r["d"], r["s"]))
 

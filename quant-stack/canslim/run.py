@@ -798,6 +798,12 @@ def main(argv: list[str] | None = None) -> int:
             print("point-in-time fundamentals:", pit.enrich(all_trades, EdgarClient(CACHE)), file=sys.stderr)
         except Exception as e:  # the price statistics still stand without C and A
             print(f"point-in-time fundamentals unavailable: {e}", file=sys.stderr)
+        try:
+            from canslim import context  # noqa: PLC0415
+
+            print("sector and macro context:", context.load_and_enrich(all_trades), file=sys.stderr)
+        except Exception as e:
+            print(f"sector and macro context unavailable: {e}", file=sys.stderr)
         (a.out / "backtest_trades.json").write_text(json.dumps(all_trades, separators=(",", ":")))
         res["trades"] = res["trades"][-300:]
         (a.out / "backtest.json").write_text(json.dumps(_jsonable(res), indent=1))

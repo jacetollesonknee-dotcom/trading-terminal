@@ -128,6 +128,12 @@ RULES: list[tuple[str, str, str, str, Callable[[T], bool | None]]] = [
      lambda t: _f(t, "rs_new_high") == 1.0),
     ("vol25", "S", "Volume 2.5x or more", "Breakout volume 2.5x average or more (1.4x is the minimum to count)",
      lambda t: t["vol_ratio"] >= 2.5),
+    ("vix_calm", "Macro", "VIX under 20", "VIX closed under 20 the session before the breakout (not an O'Neil rule)",
+     lambda t: t.get("vix_calm")),
+    ("rates_falling", "Macro", "10-year yield falling",
+     "10-year Treasury yield lower than 50 sessions earlier (not an O'Neil rule)", lambda t: t.get("rates_falling")),
+    ("spx200", "Macro", "S&P 500 above 200-day", "S&P 500 above its own 200-day average (not an O'Neil rule)",
+     lambda t: t.get("spx_above200")),
 ]
 
 STACKS: list[tuple[str, str, str, Callable[[T], bool | None]]] = [
@@ -149,6 +155,9 @@ BUCKETS: list[tuple[str, str, Callable[[T], str | None]]] = [
     ("rsi", "RSI(14) on the breakout day", lambda t: (
         "RSI 70+" if _f(t, "rsi") >= 70 else "RSI 60-70" if _f(t, "rsi") >= 60 else "RSI below 60")),
     ("year", "Year of the breakout", lambda t: str(t["entry_date"])[:4]),
+    ("sector", "Sector, every breakout", lambda t: t.get("sector")),
+    ("sectorml", "Sector, uptrend + RS 80+",
+     lambda t: t.get("sector") if t["market_ok"] and t["rs"] >= RS_MIN else None),
 ]
 
 
