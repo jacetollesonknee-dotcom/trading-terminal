@@ -139,12 +139,15 @@ def simulate_oneil(b: Bars, i: int) -> tuple[float, str]:
     return float(b.close[end] / entry - 1), "time" if fast is None else "8-week hold"
 
 
-def run_backtest(bars: dict[str, Bars], liquid: list[str], idx_bars: list[Bars], window: int = 250) -> dict[str, Any]:
+def run_backtest(bars: dict[str, Bars], liquid: list[str], idx_bars: list[Bars], window: int = 250,
+                 sink: dict[str, Any] | None = None) -> dict[str, Any]:
     dates = idx_bars[0].dates
     bench = idx_bars[-1]
     start = max(230, len(dates) - window)
     regime = regime_by_date(idx_bars, start)
     rsd = rs_by_date(bars, dates)
+    if sink is not None:
+        sink["rs"] = rsd  # for the signal count in canslim.conviction
     test_dates = set(dates[start - 1 :])
     trades: list[Trade] = []
     bench_pos = {d: k for k, d in enumerate(bench.dates)}

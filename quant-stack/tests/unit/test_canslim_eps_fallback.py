@@ -56,4 +56,6 @@ def test_missing_shares_stays_unverified(tmp_path, monkeypatch) -> None:
 def test_commodity_funds_are_not_stock_candidates() -> None:
     sic = {"USO": ["United States Oil Fund, LP", "Commodity Contracts Brokers & Dealers", "6221"],
            "NVDA": ["NVIDIA CORP", "Semiconductors & Related Devices", "3674"]}
+    sic |= {"SPY": ["SPDR S&P 500 ETF TRUST", "", ""], "MAIN": ["Main Street Capital CORP", "", ""], "NTRS": ["NORTHERN TRUST CORP", "State Commercial Banks", "6022"]}  # noqa: E501
+    assert run.is_fund("SPY", sic) and not run.is_fund("MAIN", sic) and not run.is_fund("NTRS", sic)
     assert run.is_fund("USO", sic) and not run.is_fund("NVDA", sic) and not run.is_fund("NEW", sic)

@@ -171,6 +171,7 @@ def write(r: dict[str, Any], out_dir: Path) -> Path:
     data["history"] = hist
     data.update(paper_and_shadow(out_dir))
     data.update(strategy_tables(out_dir))
+    data.update(finder_tables(out_dir, data.get("ranking") or []))
     f = out_dir / "dashboard.json"
     f.write_text(json.dumps(data, default=str, separators=(",", ":")))
     return f
@@ -185,7 +186,6 @@ def strategy_tables(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
     f = out_dir / "strategy_stats.json"
     d = json.loads(f.read_text()) if f.exists() else {}
     out = {k: list(d.get(k) or []) for k in STRATEGY_KEYS}
-    out["bt_trades"] = trade_rows(out_dir)
     pf = out_dir / "portfolio.json"
     pd = json.loads(pf.read_text()) if pf.exists() else {}
     out.update({k: list(pd.get(k) or []) for k in PORTFOLIO_KEYS})
@@ -195,29 +195,10 @@ def strategy_tables(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
     return out
 
 
-def _flag(x: Any) -> int | None:
-    return None if x is None else int(bool(x))
+def finder_tables(out_dir: Path, ranking: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    from canslim import conviction, finder  # noqa: PLC0415
 
-
-def trade_rows(out_dir: Path) -> list[dict[str, Any]]:
-    """Every backtest trade, compact, for the page's strategy lab (returns in percent)."""
-    f = out_dir / "backtest_trades.json"
-    if not f.exists():
-        return []
-    rows = []
-    for t in json.loads(f.read_text()):
-        ft = t.get("feats") or {}
-        c = t.get("c_pass")
-        rows.append({
-            "d": str(t["entry_date"]), "x": str(t["exit_date"]), "s": t["symbol"],
-            "r": round(100 * float(t["ret_fill"]), 2), "q": round(100 * float(t.get("ret_next", t["ret_fill"])), 2), "b": round(100 * float(t.get("bench_ret") or 0.0), 2),
-            "m": int(bool(t["market_ok"])), "rs": int(t["rs"]),
-            "a": int(bool(t.get("above50") and t.get("above200"))), "u": int(float(ft.get("ud", 0.0)) >= 1.2),
-            "c": None if c is None else int(bool(c)), "k": t["base"], "o": t["outcome"], "n": int(t["days"]),
-            "sec": t.get("sector") or "Other", "v": _flag(t.get("vix_calm")), "y": _flag(t.get("rates_falling")),
-            "g": _flag(t.get("spx_above200")),
-        })
-    return sorted(rows, key=lambda r: (r["x"], r["d"], r["s"]))
+    return finder.tables(out_dir, ranking) | conviction.tables(out_dir)
 
 
 def paper_and_shadow(out_dir: Path) -> dict[str, list[dict[str, Any]]]:
@@ -264,6 +245,7 @@ def refresh_tracking(out_dir: Path) -> Path:
     data = json.loads(f.read_text())
     data.update(paper_and_shadow(out_dir))
     data.update(strategy_tables(out_dir))
+    data.update(finder_tables(out_dir, data.get("ranking") or []))
     rows = ledger.load(out_dir / "ledger.json")
     log = ibd_log.load(out_dir / "ibd_log.json")
     imp_f = out_dir / "improvements.json"

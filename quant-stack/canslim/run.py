@@ -40,7 +40,7 @@ from canslim.market import (
     combine,
     index_volume_provisional,
 )
-from canslim.meta_store import update_sic
+from canslim.meta_store import is_fund, load_sic, update_sic
 from canslim.model import calibrated as model_calibrated
 from canslim.model import load as load_model
 from canslim.model import predict as model_predict
@@ -114,11 +114,6 @@ def _model_summary(model: dict[str, Any] | None) -> dict[str, Any] | None:
     if not model:
         return None
     return {k: model.get(k) for k in ("trained_on", "base_rate_pct", "validation", "drivers")}
-
-
-def is_fund(sym: str, sic: dict[str, list[str]]) -> bool:
-    """Commodity and currency pools (SIC 6221: USO, BNO, gold and crypto trusts) are not companies."""
-    return (sic.get(sym) or ["", "", ""])[2] == "6221"
 
 
 def apply_release_eps(f: Fundamentals, adj: AdjustedEPS, cik: int | None) -> None:
@@ -793,9 +788,11 @@ def main(argv: list[str] | None = None) -> int:
         bars5 = fetch_many(tick, period=a.period)
         # every stock with enough history; liquidity and price are judged on each day inside the test
         rank5 = {s: b for s, b in bars5.items() if len(b) >= 120}
-        liq5 = [s for s, b in rank5.items() if len(b) > 261]
+        known = load_sic()  # companies only: no commodity, currency, crypto or index funds
+        liq5 = [s for s, b in rank5.items() if len(b) > 261 and not is_fund(s, known)]
         ib = fetch_many(list(INDEXES), period=a.period)
-        res = _jsonable(run_backtest(rank5, liq5, [ib[s] for s in INDEXES], window=a.window))
+        sink: dict[str, Any] = {}
+        res = _jsonable(run_backtest(rank5, liq5, [ib[s] for s in INDEXES], window=a.window, sink=sink))
         res["generated_at"] = datetime.now(UTC).isoformat()
         a.out.mkdir(parents=True, exist_ok=True)
         from canslim.model import train  # noqa: PLC0415
@@ -828,6 +825,15 @@ def main(argv: list[str] | None = None) -> int:
 
         gs = gates.stats(all_trades, rank5, [ib[s] for s in INDEXES], _date.fromisoformat(res["params"]["from"]))
         (a.out / "gates.json").write_text(json.dumps(gs, indent=1))
+        from canslim import finder  # noqa: PLC0415
+
+        finder.enrich(all_trades, rank5, ib["^IXIC"])
+        from canslim import conviction  # noqa: PLC0415
+
+        conviction.enrich(all_trades, rank5, ib["^GSPC"], sink["rs"], load_sic())
+        cv = conviction.build(all_trades, rank5, ib["^GSPC"], _date.fromisoformat(res["params"]["from"]))
+        (a.out / "conviction.json").write_text(json.dumps(cv, indent=1))
+        (a.out / "finder.json").write_text(json.dumps(finder.build(all_trades), indent=1))
         for t in all_trades:  # the committed file keeps only the features the statistics read
             t["feats"] = {k: round(float(t["feats"][k]), 4) for k in ("ma_align", "ud", "rs_new_high", "rsi")}
         (a.out / "backtest_trades.json").write_text(json.dumps(all_trades, separators=(",", ":")))

@@ -7,6 +7,7 @@ kept in the repo (public SEC data, tiny) and only missing tickers are fetched.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from canslim.fundamentals import EdgarClient
@@ -28,3 +29,13 @@ def update_sic(edgar: EdgarClient, tickers: list[str], limit: int = 4000) -> dic
         SIC_FILE.parent.mkdir(parents=True, exist_ok=True)
         SIC_FILE.write_text(json.dumps(m, separators=(",", ":"), sort_keys=True))
     return m
+
+
+_FUND_NAME = re.compile(r"\b(ETF|ETN|FUND)\b", re.IGNORECASE)
+
+
+def is_fund(sym: str, sic: dict[str, list[str]]) -> bool:
+    """Funds are not companies: commodity, currency and crypto pools (SIC 6221), and index or
+    closed-end funds, which SEC lists without an industry code."""
+    name, _, code = (sic.get(sym) or ["", "", ""])[:3]
+    return code == "6221" or (not code and bool(_FUND_NAME.search(name or "")))
