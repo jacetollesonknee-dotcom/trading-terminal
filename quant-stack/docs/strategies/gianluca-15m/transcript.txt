@@ -1,0 +1,875 @@
+hapter 1: The ONE Shift That Made a Losing Trader a Champion
+0:000 secondsThis is John Luca, one of the youngest World Cup day trading champions ever. At just 23 years old, he traded in the most
+0:099 secondsprestigious trading competition on the planet up against veterans, full-time professionals, people who've done
+0:1616 secondsnothing but trade for decades. And he didn't just beat them, he made 104%
+0:2323 secondsin a single quarter. And in this episode, he's breaking down his complete championship winning strategy and risk
+0:3131 secondsmodel live in person for the first time ever. And I was always trying to predict
+0:3838 secondsit and I always lost money doing it. So when once I understand this thing, I
+0:4545 secondsstarted becoming profitable and once I understand one more thing, I started to win the trading championship. I became a statistical trader. So I start using
+0:5454 secondsmath to beat the benchmark and to beat the championship. So that's what totally shift my trading. Don't try to
+1:021 minute, 2 secondsunderstand a pattern. Try to find something that you know that works [music] and not by feeling. John Luca has built one of the most sophisticated
+1:101 minute, 10 secondstrading processes I've ever seen. He uses market regimes to define the environment, structure and value areas to frame the setup, then price
+1:181 minute, 18 secondsefficiency and volume to time the exact entry. You see this? So one condition is met.
+1:251 minute, 25 secondsThe break of structure, the break of the value area happen and we have the volume low effort big result.
+1:351 minute, 35 secondsOkay. So we just take the trade here.
+1:381 minute, 38 secondsBut what really caught me off guard was his risk model. I'd never seen anyone approach risk like this before. So in
+1:461 minute, 46 secondsthis case [music] a win tell you something about the next trade because we perfectly know that the market is in trend and our strategy has a positive
+1:561 minute, 56 secondsautocorrelation and perform better in a trending market. Okay, that's so important to understand because once you have this you can squeeze your risk to the maximum level.
+2:062 minutes, 6 secondsAnd that's when I realized John Luca didn't become a world champion because he got better at predicting the market.
+2:122 minutes, 12 secondsHe became one when he stopped trying to predict it at all. He spent years losing, rebuilt the way he thought about
+2:202 minutes, 20 secondstrading from the ground up, and turn that process into a championship winning system. Nothing in this video is financial advice. Everything discussed
+2:282 minutes, 28 secondsis simply the insights of a 23-year-old world champion. Now, let's see what John Luca is made of.
+2:382 minutes, 38 seconds[panting]
+2:402 minutes, 40 secondsGian Luca, you just finished first place in the quarter 2 2026 Robins World Cup trading championship with a 104% return.
+2:522 minutes, 52 secondsYou also finished first place quarter 4 2025 with a 58% return and you're
+2:582 minutes, 58 secondscurrently in first place quarter 3 2026 with a 254% return at just 23 years old. It's
+3:073 minutes, 7 secondsextremely impressive. Now, before you show me the exact strategy you used to do all of this, what's the number one
+3:153 minutes, 15 secondsthing that clicked for you that allowed you to go from a guy just trying to figure all of this out to trading at an elite level like that?
+3:243 minutes, 24 secondsOkay. So, thank you for the greetings.
+3:263 minutes, 26 secondsAnd um I started my career as a trader, as a discretionary trader. I was always
+3:333 minutes, 33 secondstrying to understand why certain move in the market happened and I was always trying to predict it and I always lost
+3:413 minutes, 41 secondsmoney doing it. So when once I understand this thing I started becoming profitable and once I understand one
+3:493 minutes, 49 secondsmore thing I started to win the trading championship. The first thing that switched me that switched my trading was
+3:573 minutes, 57 secondsthat you don't need to understand the market to be a to be a profitable trader. Most traders spend their time
+4:054 minutes, 5 secondsstudying every move of the market trying to understand why a certain thing happened. But the reality is the the
+4:144 minutes, 14 secondsmovement already happened. You're already late. and understanding why will only drain your time and not and it will
+4:224 minutes, 22 secondsnot gain your P&L. So what I did instead was was not trying to understand the
+4:294 minutes, 29 secondsmarket but finding some properties in the market test it and exploit it. So I wasn't searching for a profitable
+4:384 minutes, 38 secondsstrategy. I was searching for certain problem for c for certain properties that I can use in a strategy and
+4:464 minutes, 46 secondsmaximize the return and the first thing and this all combined made me a made me
+4:534 minutes, 53 secondsa mechanical trader. Later on I will show you all the strategy in the next few minutes. I became a statistical
+5:005 minutestrader. So I start using math to beat the benchmark and to to beat the benchmark and to beat the championship.
+5:085 minutes, 8 secondsSo that's what totally shift my trading.
+5:115 minutes, 11 secondsDon't try to understand the market. Try to monetize every time you saw a pattern. Don't try to understand a
+5:185 minutes, 18 secondspattern. Try to find something that you know that works and not by feeling.
+5:245 minutes, 24 secondsBecause I want to be honest with you, the moment you click buy and sell based on a feeling, you're not a trader. you are just a gambler with a Trading View
+5:325 minutes, 32 secondssubscription. That's the reality. Most people don't realize it, but it's the truth. So, try to find something that
+5:395 minutes, 39 secondsyou know that works based on statistical analysis data and exploit it to the maximum return possible. That's what I did.
+5:485 minutes, 48 secondsAnd Gian Luca, just to be clear, Robins World Cup, most prestigious trading championship, you've beaten guys that have been trading for 30, 40 years on
+5:565 minutes, 56 secondsthere. And you're saying that once you let go of the why and stop trying to understand every piece of the market,
+6:046 minutes, 4 secondsyou were actually able to go from struggling to highly successful.
+6:096 minutes, 9 secondsAbsolutely. Yes. Because if you start asking how if you always ask why instead of how I can monetize it, you're not
+6:186 minutes, 18 secondsmaking a strategy. You are taking response of what the market already did.
+6:246 minutes, 24 secondsSo you just you need to switch you need to switch your thought about that and
+6:316 minutes, 31 secondsstart thinking about okay I don't care why the market did this my job is not to predict the market my job my job is not
+6:396 minutes, 39 secondsto understand the market my job is to be on the right side of it okay I don't care why the market did something I
+6:466 minutes, 46 secondsdon't know this is not my job I need to monetize when I can my setup. That's what you actually need to know. Okay.
+6:586 minutes, 58 secondsAnd Gian Luca, just to be clear, do you think if we took almost any struggling retail trader and taught them your
+7:077 minutes, 7 secondsprocess and what clicked for you from start to finish that they could start trading at a at least successful level?
+7:157 minutes, 15 secondsAbsolutely. Yes. I taught my approach to a few friends. They always became immediately profitable because they
+7:227 minutes, 22 secondsswitched the method. They switched all you think about all they switch all they think about the market. And when you
+7:307 minutes, 30 secondsknow that in certain condition you have a positive expectancy. Not taking the trade will leave money on the table.
+7:397 minutes, 39 secondsI'll make easier for you. If I give you a coin and I'll tell I'll tell you try to bet on a coin but you know h it's a
+7:487 minutes, 48 secondscross header or head or tail. Okay. And you know that will land tail 65% of the
+7:577 minutes, 57 secondstime. Okay. Because that's the edge. If the coin you you will bet on it first.
+8:058 minutes, 5 secondsWhat do you think? If 65% of the time it lands tails, assuming a onetoone payoff structure, of course, I'd go with tails.
+8:148 minutes, 14 secondsAnd you will be scared if it lands ends five times in a row. Mhm.
+8:188 minutes, 18 secondsOf course. No, because you know that you have an advantage. Mhm.
+8:218 minutes, 21 secondsOkay. That's what we need to know. When you trade with my appro with my approach, you will know that in certain
+8:298 minutes, 29 secondscondition you have an advantage. That's it. And it's not based because you think so. It's made because the data say so.
+8:378 minutes, 37 secondsAnd it's a way easier. It's a total way easy. It's a total easy way to trade instead of discretionary instead to
+8:468 minutes, 46 secondstrying to understand anything in the market. That's what shifted for me and that's what for me is the holy grain in trading.
+8:558 minutes, 55 secondsAnd you would attribute this again to the success you've had at this level.
+9:009 minutesTotally. because I was an unprofitable trader for more than two year after I switched my approach and I became and I
+9:089 minutes, 8 secondsbecame profitable but I knew that I was just looking for the top of the iceberg.
+9:149 minutes, 14 secondsI knew it can go deeper this kind of knowledge and later on I studied statistical analysis and I became a
+9:219 minutes, 21 secondstrading world champion two times actually maybe hopeful three. Gian Luca, I want to get out of the abstract here
+9:299 minutes, 29 secondsand get on the whiteboard, see exactly what you do, and then we'll get to the chart later. So, when you're ready, I am. Okay.
+Chapter 2: The ONLY Way To Know If Your Strategy is Profitable
+9:369 minutes, 36 secondsOkay. Excellent.
+9:379 minutes, 37 secondsJan Luca, walk me through exactly what you did to come in first place for two trading championships and how you're currently in first place.
+9:479 minutes, 47 secondsYes, of course. So because so before I show you all the framework of the strategy that I use actually in the
+9:549 minutes, 54 secondschampionship, we need to understand some concept of validation of your edge and how you can
+10:0210 minutes, 2 secondsactually optimize your edge for a for a championship for a prof because the
+10:0810 minutes, 8 secondsreality is most people try only to get a better strategy. So they add one concept, they try to fix the weak point,
+10:1710 minutes, 17 secondsbut the result is always the same. They overfeit the edge. When they go live, it's totally different. So we will work
+10:2410 minutes, 24 secondsthrough first how to avoid overfitting and how to do a proper back test in order to understand and trust your data.
+10:3310 minutes, 33 secondsNow, real quick, how important is this validation step from one to 10?
+10:3810 minutes, 38 secondsIt's 10. It's totally 10 because if you don't do that the all thing that you will do later will be only ruled by luck
+10:4810 minutes, 48 secondsand you can have luck for 50 trades for 100 trades but for 10,000 trades luck cannot be an answer. Okay. So we will
+10:5710 minutes, 57 secondswork through the back test part and the most powerful part is not trying to add some concept in the strategy but
+11:0611 minutes, 6 secondschoose the best risk model to monetize to squeeze every return of your strategy. I have to tell the truth on
+11:1411 minutes, 14 secondsyou uh about some of my championship because half of the profit that I made on the championship was made by the
+11:2111 minutes, 21 secondsstrategy. The other half was made by the risk model that I actually use. If I use instead a fixed risk a fixed risk sizing
+11:3111 minutes, 31 secondsmodel, I will always gain half than what I did now.
+11:3511 minutes, 35 secondsOkay, so we will start from the first that is actually overfitting.
+11:4211 minutes, 42 secondsAnd to be clear, what is overfitting for anyone who doesn't know?
+11:4411 minutes, 44 secondsOverfitting is when you made real on the past that fits so perfect that actually work on the past. When you strict your
+11:5411 minutes, 54 secondsrule, when you add so many rules, so many filters on your strategy, the result is
+12:0212 minutes, 2 secondswhen you add so many rules and you never optimize. No, when you add so many rule, you just have a perfect back test.
+12:1212 minutes, 12 secondsYou just have a perfect back test. But a back test doesn't make money.
+12:1712 minutes, 17 secondsYou know, a strategy in a live account makes money. So to be clear, it's like you take a rules, add them to your
+12:2412 minutes, 24 secondsstrategy until you finally get a good back test. Yeah. But it won't repeat in the future.
+12:3012 minutes, 30 secondsNo. Because for doing a back for doing an amazing an amazing back test, you
+12:3712 minutes, 37 secondshave to live what the data tells you that work and eliminate what you love.
+12:4312 minutes, 43 secondsBecause people are so attached to maybe a setup, maybe a certain condition, but you have to be cold about this. You have
+12:5112 minutes, 51 secondsto leave only what does the data tell you that work.
+12:5612 minutes, 56 secondsThat's the first part. And I and the second part will be the win rate. Okay,
+13:0413 minutes, 4 secondswe will tell you what I will tell you why the W rate alone is basically a scam. telling that my strategy has an
+13:1213 minutes, 12 seconds80% win rate means nothing on if the strategy is profitable or not. So what we will use instead I will show you
+13:1913 minutes, 19 secondslater and later on we will talk about the initial risk models that I anticipate to you
+13:2613 minutes, 26 secondsis based on calibration and autocorrelation. It's a big word. I'll ask you about that later.
+13:3413 minutes, 34 secondsNo worries.
+13:3613 minutes, 36 secondsBut first let's start with the first one. I know that you're watching this right now and you have a probably and
+13:4313 minutes, 43 secondsyou probably have a back test that look like this.
+13:4613 minutes, 46 secondsI'm totally sure that one of you that are watching this right now have a back test that sound like this. But the
+13:5313 minutes, 53 secondsreality is is this back test real or is it a fantasy? We have to question that.
+13:5913 minutes, 59 secondsHow we question this. First we should understand where we do our back test.
+14:0514 minutes, 5 secondsLet's assume that we make the rule and make the strategy on the 20
+14:1314 minutes, 13 seconds4 and 2025 market. Okay. What you have to
+14:1914 minutes, 19 secondsdo? You have to do a test auto sample is called this is where you build the strategy.
+14:2714 minutes, 27 secondsSo this is your in sample period. Yeah.
+14:3014 minutes, 30 secondsOkay. And why is this important? because because you have to run your strategy in sample that the market has not seen yet.
+14:3914 minutes, 39 secondsOkay, this is called in sample test. The out of sample means that you have to test the same strategy in the data that
+14:4814 minutes, 48 secondsthe market has not seen yet. So for example in 2026 market if the condition stays and what I mean
+14:5614 minutes, 56 secondswith the condition I don't mean the way rate I mean the share ratio the expectancy all the important metrics that matters that I will explain you
+15:0415 minutes, 4 secondslater if of course they will move okay because our edge is never stable it changes but for example if our
+15:1315 minutes, 13 secondsexpectancy and sharp ratio move around 20% 25% is totally normal okay if moves for more than 50%.
+15:2215 minutes, 22 secondsIt's probably that your edge isn't solid. Okay. And why do you look at the sharp ratio?
+15:2715 minutes, 27 secondsBecause I want to see my return in the report of the draw down. Okay. This is so important because two traders can
+15:3515 minutes, 35 secondsmake the same amount of money but one maybe two traders can make 50%. Okay.
+15:4215 minutes, 42 secondsSame. How do you judge which is the best one? You judge it by the with the share ratio because maybe this trader has a
+15:5115 minutes, 51 secondssolid process. So it went 10% 5% draw down etc etc. Maybe these guys went one
+15:5815 minutes, 58 secondsday 10% profit one day minus 20 the other day plus 30. He has not a solid return.
+16:0516 minutes, 5 secondsSo this can be luck.
+16:0916 minutes, 9 secondsThis cannot. So share preo responds to one question. Does is your age solid or
+16:1716 minutes, 17 secondsyou are just a gambler that had luck because also the variance and the luck is really important. The more sample you
+16:2616 minutes, 26 secondshave on your strategy, the more variance you will have. Okay. And variance what does it mean? That the edge will show
+16:3416 minutes, 34 secondsitself over the variance in the for example if we are a scalper. Okay. We take for example 10,000 trades in a
+16:4216 minutes, 42 secondsyear. Okay. Our viance can be also 100 trade. What does it mean? That our edge isn't solid in the first 10,000 trade.
+16:5016 minutes, 50 secondsIn the first 100 trades, sorry, but it will prove itself after. Mhm.
+16:5516 minutes, 55 secondsOf course, it's not totally always like this, but you can have luck in the first 100 trades.
+17:0117 minutes, 1 secondSo, just to be clear, when you have low sample size, variance and other factors can affect the performance that you see in your back test or even live trading,
+17:1017 minutes, 10 secondsright? It's you can't tell it do I really have an edge or is it just chance variance etc. Right now what what
+17:1817 minutes, 18 secondsspecifically then is a good sharp ratio above 1.5 is still good. Mhm. Okay.
+17:2517 minutes, 25 secondsI would say also 1.4 is still good but below one is not very good. Okay.
+17:3017 minutes, 30 secondsOkay. So we will say just this please continue. Yeah. One of another thing that is so important for the PBO
+17:3817 minutes, 38 secondsthat is the probability back test overfitting is how many variants of the strategy do you actually test because if
+17:4517 minutes, 45 secondswe have a strategy and for example we have a trigger okay we can take an operation here and we test so many variants of this.
+17:5617 minutes, 56 secondsMaybe we test 10 different model of trigger, 10 different model of market structure. For sure we will find
+18:0518 minutes, 5 secondssomething that will have a share ratio above this.
+18:0818 minutes, 8 secondsBut this does not mean that this is real. Okay? Because if you test lots of variants of that sample of that strategy
+18:1718 minutes, 17 secondscan be overfitting itself. Okay? So it's so important to see if your data are stable. So for example expectancy
+18:2718 minutes, 27 secondsand share ratio are solid in the auto sample test. Okay. Because these are just an
+18:3518 minutes, 35 secondsstrategy can be overfitting. This is the response. Okay.
+18:4018 minutes, 40 secondsOkay. We have also other model like chunk optimization. So you can divide your back test in 10 different row for example and see if the model are stable.
+18:5218 minutes, 52 secondsif the if the metrics are stable. But this is actually my favorite one.
+18:5818 minutes, 58 secondsOkay. And you're just saying what to do is you build your strategy on a specific data set. Yeah.
+19:0419 minutes, 4 secondsRight. And you're going to add rules or do whatever and you'll get a good back test. Yeah.
+19:0919 minutes, 9 secondsBecause you would never move forward without a good back test.
+19:1219 minutes, 12 secondsThen you test what you did here out of sample completely new data. Yeah. To see if the strategy is overfit.
+19:2119 minutes, 21 secondsYeah. And obviously if it's overfit then then we have to see what is the problem itself because if it's overfitit and our
+19:2919 minutes, 29 secondsdata are totally different from the back test we don't we didn't have a strategy we just have a dream okay that's the
+19:3719 minutes, 37 secondsreality of that. So we need to change everything about that.
+19:4019 minutes, 40 secondsBut if you actually can get the same result or similar result in the out of sample test we can have a solid edge. It's so
+19:4919 minutes, 49 secondsimportant to not to change the rule here. This is the validation period.
+19:5419 minutes, 54 secondsThis is the testing period. Most people say okay but in 2026 we can have different conditions so I will make new rule. No that's the out of sample test.
+20:0320 minutes, 3 secondsYou cannot okay once you have data you should understand what is really important to check and what is not.
+20:1220 minutes, 12 secondsOkay. I will tell you for the second step about the win rate. So before we move on to win rate though you had mentioned expectancy and sharp ratio.
+20:2320 minutes, 23 secondsYeah.
+20:2320 minutes, 23 secondsNow as we all know there will always be performance degradation going from the in sample to the out of sample right. So
+20:3120 minutes, 31 secondsyou might get a 1.8 sharp ratio which is phenomenal in the in sample that is almost guaranteed going to drop out of sample.
+20:3920 minutes, 39 secondsIt's not guaranteed but it it will probably so in in practice it very much likely will.
+20:4520 minutes, 45 secondsSo, how does somebody know then if they go from what is too bad if it degraded
+20:5220 minutes, 52 secondstoo much out of sample and what isn't too bad? What is still workable?
+20:5620 minutes, 56 secondsToo bad is if the matrix that we have here drop below 50%. Okay.
+21:0321 minutes, 3 secondsOkay. This is a rule because our trading is based on rule. We don't guess anything. I won't tell you I think this
+21:1021 minutes, 10 secondsso you should try to think like me. No, it's not like this. It's real. So for example if I have an expectancy of 0.2
+21:1921 minutes, 19 secondsand this are made in the in sample test and in the out of sample it drops of 50%
+21:2921 minutes, 29 secondsand we will have a degradation of this like or a degradation of 50% the
+21:3621 minutes, 36 secondsstrategy is not solid enough. That's the reality. We will also have a failure test because this is the back test. But
+21:4521 minutes, 45 secondsa back test isn't forever. You need to optimize your strategy and you have to look at the deg of the you have to look at the degradation of each metrics.
+21:5521 minutes, 55 secondsOkay, we have a warning. For example, if the if this drop by 30% is a warning that maybe something is changing, so we
+22:0322 minutes, 3 secondsshould lower the risk or maybe this the matrix is going up. We don't know. We have to check with a failure test that is the end of the protocol.
+22:1322 minutes, 13 secondsOne more thing, Jay, why specifically is 50% the cut off? Because I tested.
+22:1822 minutes, 18 secondsOkay, it's it's always like this the response.
+22:2022 minutes, 20 secondsIt's not a rule, a a defined rule. Okay, I tested with that when the matrix drop
+22:2822 minutes, 28 secondsbelow 50% the strategy is not the same as the same uh is not the same it
+22:3422 minutes, 34 secondschanged. So we should understand how to optimize it. So what we can change or changing the model for example.
+22:4422 minutes, 44 secondsOkay, understood. And last thing for expectancy point two for anyone who doesn't know exactly what this number correlates to. I will explain in the wheel rate. So no worries about that.
+22:5422 minutes, 54 secondsOkay. Mhm. So let's talk now about wheel rate.
+22:5922 minutes, 59 secondsSo let's move on. Do you have any question? Any more question about that? Nope. Let's move on about the wheel rate.
+23:0523 minutes, 5 secondsOkay. I know that you that you are watching this see some videos of guys telling my strategy is amazing because
+23:1323 minutes, 13 secondshas an 80% win rate. But what does it mean we rate itself? As I told you before anything the rate is basically as
+23:2023 minutes, 20 secondscount because the important thing is if my strategy produce money in a large enough sample and it's not based on rate it's based on expectancy.
+23:3723 minutes, 37 secondsSo we will cancel this. We will never analyze our data with this. We will analyze with this. How does expectancy
+23:4423 minutes, 44 secondsworks? It means the returns of money per dollar risked. So for example, if I have
+23:5023 minutes, 50 secondsan expectancy of 0.2, okay, what does it mean? That per dollar that I put in the
+23:5723 minutes, 57 secondsmarket on average, if I look at the target and the stop, I will get $120.
+24:0524 minutes, 5 secondsUh, okay. So what does it mean? If I risk for example $1,000 per trade, my average return will be $1,200.
+24:1824 minutes, 18 secondsSo we should we have to start to analyze this instead of the ree because this tells you if the strategy makes money this not. Okay.
+24:2924 minutes, 29 secondsOnce we are going now that we are going for the actual data of the strategy we
+24:3624 minutes, 36 secondshave to look of the we have to check the risk model. Okay most people say that this strategy has a 0.2 expectancy
+24:4524 minutes, 45 secondsthat's it. It's not totally true because it depend in which state of the marketing the of the market the strategy produce this result. Okay.
+24:5524 minutes, 55 secondsOkay. And we have to introduce the concept of regimes that is so important and it's one of the base model of my
+25:0325 minutes, 3 secondsstrategies that I use in world championship. So before this we will use a 2.5 and we will talk about regimes.
+25:1625 minutes, 16 secondsSo our strategy can have a different performance in every regime of the
+25:2325 minutes, 23 secondsmarket. Personally I codified four and is the low, medium, high and extreme. So
+25:3125 minutes, 31 secondsour result should be filtered in each regime because maybe our expectancy can be
+25:3825 minutes, 38 secondsnegative here, positive here, extremely positive here and extremely negative here.
+25:5125 minutes, 51 secondsin in Gianluca when you say regimes I've never seen regimes classified by low, medium, high, extreme.
+25:5825 minutes, 58 secondsYeah, I did it because I needed to objectify the regime. So this is my personal calibration. We we can say like
+26:0826 minutes, 8 secondsthis and this is what I actually do when I have to look at the market. I say okay in which regimes we are and the only
+26:1726 minutes, 17 secondsthings that matters is of course knowing that this is negative is important but how many sample do we have we will talk
+26:2626 minutes, 26 secondslater about the sample size because it's it's an important really an important part and in this case we know that in
+26:3326 minutes, 33 secondswith the with a high regime so when there is high volatility we have this and this is the best performers Or we can actually objectify regimes.
+26:4426 minutes, 44 secondsYes.
+26:4526 minutes, 45 secondsOkay. Because knowing this for for sure we cannot just use the ATRA because the 8year means the volatility per session.
+26:5626 minutes, 56 secondsOkay. And maybe it's a 30. But what does 30 means? We need to know the 8year percentile.
+27:0327 minutes, 3 secondsATR percentile percentile. Sorry. Okay. Okay. Okay.
+27:1327 minutes, 13 secondsAnd let when I work through this you will understand how objective these are. Okay.
+27:2227 minutes, 22 secondsYeah. Okay.
+27:2227 minutes, 22 secondsThat and then put a Yeah. Yeah. Okay. Great. Okay. Looks amazing.
+27:2827 minutes, 28 secondsYeah. [laughter] So when I walk through this you will understand all these how objective this thing are. You cannot have doubt.
+27:3627 minutes, 36 secondsOkay.
+27:3727 minutes, 37 secondsOkay. That's so important. So we have range. For example, if the ATR percentiles plot from zero
+27:5027 minutes, 50 secondsto 25, this is classified as low. Okay. And yeah, please continue.
+27:5927 minutes, 59 secondsYeah. When it's from 26 to 50, it's classified by medium. When is from 51 75?
+28:0828 minutes, 8 secondsYeah. Yeah. [snorts] I always forgot this. That's right. Is classified Ike.
+28:1528 minutes, 15 secondsWhen is from 76 to 100? It's classified extreme. Okay.
+28:2428 minutes, 24 secondsThis is how easy we can objectify the regs.
+28:2928 minutes, 29 secondsAnd Gian Gian look at how does someone get access to this? It's basically a free indicator. Okay.
+28:3528 minutes, 35 secondsYou can also search with the ATR percentile. The settings are ATR length 14.
+28:4328 minutes, 43 secondsMhm.
+28:4528 minutes, 45 secondsAnd the and the and the percent percentile length 200.
+28:5228 minutes, 52 secondsIt's easy really. You can classify the regime like this. There are also the model, but this is the easiest one. This is free on Trading View.
+29:0029 minutesYeah, totally free. You can just search on it. I will write for you the calibration. So length 14 and 200. This is the calibration that I actually use.
+29:1029 minutes, 10 secondsWhy do you use that those numbers specifically?
+29:1229 minutes, 12 secondsBecause I tested it and [laughter] I saw that this gives me the best result ever. Okay. Okay. And it's not because I think so.
+29:1929 minutes, 19 secondsOkay. It's always because I tested it. It will be always the same response.
+29:2329 minutes, 23 secondsOh yeah. I've interviewed a lot of guys that just say I think so. Go ahead.
+29:2729 minutes, 27 secondsSo h the regimes actually tell you the volatility. Your strategy and your data should be filtered by volatility. And
+29:3529 minutes, 35 secondsfor the next model that I will explain to you that is the meta label, we need to know which is the best regime of our strategy. In this case, we will have
+29:4429 minutes, 44 secondshigh for example. Okay, we have to keep in mind the high regimes. Okay, now we can talk about the risk model
+29:5229 minutes, 52 secondsbecause this is the most important part of the strategy and it's it gets it gets really interesting here
+30:0130 minutes, 1 secondso I can consider so you're ready to move to number three just to be clear then this these are volatility regimes volatility regime and when we see expectancy we're
+30:1030 minutes, 10 secondsmeasuring expectancy for a strategy by each regime so it could do bad and low volatility but great and High volatility.
+30:1930 minutes, 19 secondsTotally sure.
+30:1930 minutes, 19 secondsYou're saying it's important to make this distinction, right?
+30:2230 minutes, 22 secondsYeah. Because every day when you open your chart, you should know in which regions you are. Okay. It's mandatory. Mandatory. Okay.
+Chapter 3: The Risk Model That DOUBLED His Championship Profit
+30:3030 minutes, 30 secondsMand mandatory. Okay. Now, let's talk about the risk model. Okay.
+30:3630 minutes, 36 secondsAs I told you before, you don't need to search for a profitable strategy. You need to search for
+30:4530 minutes, 45 secondsproperties of the market that you can exploit.
+30:4830 minutes, 48 secondsMy strategy run a high positive autocorrelation. What does autocorrelation means? Mhm.
+30:5530 minutes, 55 secondsIf we we flip a coin, we have a 50% chance that it will land head or tail.
+31:0231 minutes, 2 secondsThat's easy. So when you when you throw a coin, for example, there will be 50% chance that it will land head or tail.
+31:1031 minutes, 10 secondsAnd there are they have no influence on the next row itself. It before it lands
+31:1731 minutes, 17 secondstail does not mean that ads that ads is more probably.
+31:2231 minutes, 22 secondsThis is the point. But we are not we are trading in the market and in the market is totally different. We can have three types of autocorrelation.
+31:3231 minutes, 32 secondsZero autocorrelation positive and negative. So zero autocorrelation is really helpful to
+31:4031 minutes, 40 secondsknow because means that your win and your loss are basically random. This does not mean that your strategy is
+31:4931 minutes, 49 secondsunprofitable but you don't have a memory on your strategy. Okay? So you win and
+31:5631 minutes, 56 secondsthe same chance. So when you win there are no advantage on the next trades.
+32:0232 minutes, 2 secondsWhen you have a positive autocorrelation of course I mean I strongly positive. What is strongly positive?
+32:0832 minutes, 8 secondsStrongly it's a range. Okay. Because usually from zero to two is zero autocorrelation.
+32:1432 minutes, 14 secondsFrom three to five is basic autocorrelation. for six to eight is
+32:2332 minutes, 23 secondsstrongly strong autocorrelation from 9 to 10, it's probably overfit.
+32:3232 minutes, 32 secondsIt's really rare to find a strategy that have a positive autocorrelation of 10.
+32:3732 minutes, 37 secondsAnd if you have it, you probably found the holy grail. And so, of course, this is a formula.
+32:4532 minutes, 45 secondsIt's a little bit complicated. I won't go deeper now but you can just put all the your data and the autocorrelation
+32:5332 minutes, 53 secondsyou can also search for a online calculator. Okay. So so you'll show us how to do this later on.
+32:5832 minutes, 58 secondsYeah. Yeah. I will show you how to do on the platform and what and this range of course is the same for the negative.
+33:0533 minutes, 5 secondsThis is basic negative strong negative extreme. Okay.
+33:1033 minutes, 10 secondsWhat does it mean that when I have a positive autocorrelation my wins and loss cluster. Mhm.
+33:1633 minutes, 16 secondsSo for example, when I win a trade, the next one will tend to win. Mhm.
+33:2333 minutes, 23 secondsOkay. The next one the same.
+33:2733 minutes, 27 secondsIf the next one is a loss and I have a strong positive autocorrelation, what I can expect from the next trade that the
+33:3633 minutes, 36 secondsnext trade will be a loss too, etc. and etc. So I need to understand in
+33:4333 minutes, 43 secondswhich trade I have the best edge and the best expectancy. I will show you also later on on the chart where we will draw a chart why this happens.
+33:5233 minutes, 52 secondsAnd we need to understand for the meta label that I will show you later which are the trade with the higher expectancy
+34:0034 minuteson the strategy. And in this case when we have a loss we have a loss we have a loss. When we have a win, the
+34:1034 minutes, 10 secondsnext trade is the highest expectancy trades of the strategy because the out the
+34:1734 minutes, 17 secondsloss the cluster of loss just flipped and we got a win. So we know that in the next trade we have an higher advantage than for example this.
+34:2934 minutes, 29 secondsMhm. Okay. This is so important to understand and I know that this is my best setup based on autocorrelation.
+34:3834 minutes, 38 secondsWe will also rate every setup from one to 10 and we will and we will understand
+34:4734 minutes, 47 secondshow much should we risk in each trade based on the rating.
+34:5234 minutes, 52 secondsSo sorry. [laughter] So you know just to be clear what I think you just said autocorrelation this
+35:0135 minutes, 1 secondis clear right let's say this is 67 down here in our return structure for the system you're saying once autocorrel once the
+35:1035 minutes, 10 secondsloss cluster exhausts and flips to a win this second this second trade that comes
+35:1835 minutes, 18 secondsafter the first win when autocorrelation is strongly positive this is your big trade.
+35:2535 minutes, 25 secondsYeah. Okay, that's that's my big trade. Also, if the autocorrelation is the range, I can still take this as a big trade, but I have to risk a little bit less.
+35:3435 minutes, 34 secondsOkay.
+35:3435 minutes, 34 secondsOkay. And in the negative autocorrelation, that is not the case of my strategy, the situation is opposite is opposite.
+35:4235 minutes, 42 secondsMhm.
+35:4435 minutes, 44 secondsSo the strategy mirror revert. So usually when I take a win, the next trade will be a loser. It's not totally
+35:5235 minutes, 52 secondslike this, but it will be probably We are talking about probabilities.
+35:5735 minutes, 57 secondsThe next trade will probably be a winner. So our loss and win does not cluster but invert. Okay, this is this is not really common.
+36:0636 minutes, 6 secondsIs common maybe in the mean reversion strategies not in the trending strategy.
+36:1036 minutes, 10 secondsI in my career I only had one strategy that was at four of negative autocorrelation but most of my strategy have a positive autocorrelation
+36:1936 minutes, 19 secondsand autocorrelation it is what I search when I actually need to bet a strategy but why this happen because we need to
+36:2836 minutes, 28 secondsunderstand everything okay so maybe we can assume that we have a strategy that works in the trending market okay and we
+36:3736 minutes, 37 secondsare actually in a trending market right now Okay, maybe we take a trade here and we take a win. We close here.
+36:4736 minutes, 47 secondsMhm.
+36:4836 minutes, 48 secondsWe take another trade here, we take a win.
+36:5336 minutes, 53 secondsWhat does it mean that our strategy likes the condition of the market itself in this exact moment? So in this case I
+37:0237 minutes, 2 secondswill win tell you something about the next trade because we perfectly know that the market is in trend and our
+37:0937 minutes, 9 secondsstrategy as a as a positive autocorrelation and perform better in a trending market. Okay, that's so important to understand because once you
+37:1837 minutes, 18 secondshave this you can squeeze your risk to the maximum level. Okay. So for example in the next trade we take a win
+37:2637 minutes, 26 secondsanother win maybe the price revers okay and it start to doing this okay here even if we have
+37:3637 minutes, 36 secondsa positive autocorrelation what does it mean that the market is in a range and we are trading a tra a trending strategy
+37:4337 minutes, 43 secondshere we will probably have loss loss loss because the market does not like the condition of the market in that
+37:5037 minutes, 50 secondsexact moment once Once we understand, once we understand risk, we understand what every
+37:5837 minutes, 58 secondswin and loss mean on our strategy and how much we can squeeze on it.
+38:0338 minutes, 3 secondsBecause I told you that this is actually my best trade, the win after the reversion. But I also need to tell you that when I have this kind of condition
+38:1238 minutes, 12 secondsand I switch to a loss, I won't take this trade. And you won't take this one either.
+38:1838 minutes, 18 secondsThis one, yes, I take. But this is the worst setup of my strategy because the autocorrelation just shift. Okay. So
+38:2738 minutes, 27 secondswhen I need to take when I have a loss, I knew that the probability of the next trade that being a loss is really high.
+38:3538 minutes, 35 secondsOkay.
+38:3638 minutes, 36 secondsBasically you take a loss and that has predictive utility on what the outcome of the next trade will be 100%. So I don't take this trade never.
+38:4538 minutes, 45 secondsOf course, this I take and because I need to wait for the reversion for the actual reversion of the streak. But as I
+38:5438 minutes, 54 secondstold you before, this was the other was the best setup. This is the worst setup.
+38:5838 minutes, 58 secondsI'm personally curious. Why don't you take this one? Why don't you just wait for it to come back to a win?
+39:0239 minutes, 2 secondsBecause this has the as the worst data on my strategy. This is still profitable. Okay. It's the probability
+39:1039 minutes, 10 secondsof this being a loser is still lower than the expectance itself. Okay.
+39:1539 minutes, 15 secondsOkay. So, I still have some kind of advantage here. Here, I don't have any advantage at all. Mhm. Okay. Got it.
+39:2339 minutes, 23 secondsSo, that's what I trade. But if I want to be sure to take all the best setup, I need to I don't need to take this
+39:3239 minutes, 32 secondsbecause of course the advantage that I have here is not the one that I have here. Okay? because this comes after a
+39:3939 minutes, 39 secondswin. This comes after a loser. Okay. So if I want to take reduce my sample size
+39:4539 minutes, 45 secondsand take all the best trade, I should not take I shouldn't take for example this trade. Got it. Okay.
+39:5339 minutes, 53 secondsThere's there's a couple nice things that we could unpack here. So Okay. Yeah. Yeah. So trending market trend following strategy
+40:0140 minutes, 1 secondpositive autocorrelation in the returns of that strategy while you're in a trending market with a trend following strategy. Are you using
+40:1040 minutes, 10 secondsthis though specifically in the returns to basically help you figure out
+40:1740 minutes, 17 secondswith your trend following strategy are we in a trending market or not?
+40:2140 minutes, 21 secondsYeah. Sure. because it's [snorts] totally common that when I tend to win, we are in a trending market.
+40:3040 minutes, 30 secondsOkay.
+40:3040 minutes, 30 secondsWhen I tend to lose, the price start to range. Okay. So, it's totally true what what you said before and it's also
+40:3740 minutes, 37 secondseasier to understand in which in which not regimes but in which trends we are.
+40:4340 minutes, 43 secondsOkay. And knowing this can actually get a better risk model. Okay. So that's is
+40:5040 minutes, 50 secondsthe autocorrelation and that's one part of my risk model. Okay? Because we need
+40:5640 minutes, 56 secondsto know and I will see this I will write this if we have a loss a loss if you
+41:0341 minutes, 3 secondshave a loss then we have to win. This is my trade. Okay this is important for the meta label in the in the other part.
+41:1441 minutes, 14 secondsSo now let's move on with four six with four five six. You have some other question. I got one more.
+41:2241 minutes, 22 secondsSorry guys, don't kill me in the comments. All right. Okay.
+41:2541 minutes, 25 secondsLook, how frequent or common is it that you actually have a strong positive autocorrelation in the returns of a system.
+41:3441 minutes, 34 secondsIt depends if you know what you are searching for in your back test. when I do back test and when I test a strategy
+41:4041 minutes, 40 secondsI as I said you before I search this okay I also I can also I I can also
+41:4841 minutes, 48 secondssacrifice some of my setup some of my entry model but I need to search properties I need to search property of
+41:5641 minutes, 56 secondsthe strategy not the profitability itself because the profitability is stable this you can exploit it okay and one more thing yeah will you
+42:0542 minutes, 5 secondsshow me later because what's going to happen generally with auto correlation, right? It's going to go, oh, it's going to be all over the place here, here, here, all over, you know, over time. Do
+42:1442 minutes, 14 secondsyou have a method that you can show later to know that even while autocorrelation is fluctuating, you're you should stay locked in with the strategy?
+42:2242 minutes, 22 secondsYeah. You mean know how to calculate it?
+42:2442 minutes, 24 secondsWell, yeah, because autocorrelation is always changing, right, based on So, how do you know, let's say you're in a seven and later on you're in a one. Yeah.
+42:3442 minutes, 34 secondsRight. How do you know? Okay, stick with this.
+42:3842 minutes, 38 secondsOkay, you know what I mean?
+42:3942 minutes, 39 secondsYeah. So the calculation I can explain also to you. It it's basically a compare
+42:4642 minutes, 46 secondsof two model conditional and unconditional rate.
+42:5042 minutes, 50 secondsOkay. So your question is all to actually know this number.
+42:5542 minutes, 55 secondsUh yeah. Yeah. The question is you know autocorrelation depending on how far you're looking back or again where you
+43:0243 minutes, 2 secondsare um in the price moves itself you autocorrelation
+43:1043 minutes, 10 secondswill be fluctuating up and down right so how do you how do you know that let's say autocorrelation was a six seven or eight and then it moves down
+43:1843 minutes, 18 secondsnear zero how do you know okay this will come back I should stick with this strategy you know what I mean yeah yeah totally Understand? So we
+43:2743 minutes, 27 secondsbasically use the same concept of of the degradation of itself. Okay.
+43:3243 minutes, 32 secondsSo if we have for example a autocorrelation of eight okay basically I didn't told you but the the
+43:3943 minutes, 39 secondsautocorrelation is the compare of the unconditional rate unconditional win rate that is basically your normal win
+43:4643 minutes, 46 secondsrate and the conditional win rate. The conditional win rate is actually if we have a sequence of win and loss, we
+43:5443 minutes, 54 secondsdon't need riskreward. Let's assume that we have a 40% win rate, normal win rate.
+44:0044 minutesThe CO rate will take in the calculation all the
+44:0844 minutes, 8 secondstrades that came after a loss. So we will see this one.
+44:1844 minutes, 18 secondsWe will say this because it came after a loss. As you can see here, we have a loss.
+44:2444 minutes, 24 secondsThe next trade came before came after a loss. So it it should be taken on our data. This win came after a loss. It
+44:3244 minutes, 32 secondsshould be taken on our data. So in this case we have one two three four five six two out of six. Okay. We just compare
+44:4144 minutes, 41 secondsthe percentage of this and the percentage of this and we will land in one number. Okay.
+44:4544 minutes, 45 secondsOkay. This is how we basically calculate this. Okay.
+44:4844 minutes, 48 secondsAnd uh what we have to understand is the autocorrelation is a little bit different. We don't we use the same
+44:5544 minutes, 55 secondsconcept of degradation. So if our autocorrelation go from eight and it
+45:0145 minutes, 1 seconddegradates itself from 50% it should come to eight to four. Mhm.
+45:0845 minutes, 8 secondsIt's still auto correlation. Okay.
+45:1145 minutes, 11 secondsBut is a less stronger one. So we know how much we should risk. We need to understand that oh this ties into how much you should risk. Yeah, got it.
+45:1945 minutes, 19 secondsWe need to understand that autocorrelation itself it's not the advantage of the strategy. It's a properties of the strategy. So even if
+45:2645 minutes, 26 secondsthis comes back to zero does does not mean that we don't have an edge. Does this mean that we cannot exploit this
+45:3445 minutes, 34 secondsproperty anymore till we have enough sample to validate again? Because maybe in the other 100 traits
+45:4245 minutes, 42 secondsit goes back to five. Okay, we basically needs 100 trades for validate autoorrelation h for revalidate
+45:5045 minutes, 50 secondsautocorrelation and if it comes back to five we know that we have auto correlation again. Got it. Okay. Okay.
+Chapter 4: NEVER Take a Trade Before Asking These 5 Questions
+45:5745 minutes, 57 secondsYeah. Okay. That's it. That's all I got.
+46:0046 minutesWe need to understand two more things be before we move on with the strategy and one is actually
+46:0946 minutes, 9 secondscorrelated to the regimes and the other one is correlated to our trigger. Okay.
+46:1446 minutes, 14 secondsSo the first so in this case is the four is the regime freshness. The last is the price.
+46:2346 minutes, 23 secondsOkay. So let's start with the regime freshness. Okay. We already understood regimes what they are what we are how we
+46:3246 minutes, 32 secondsuse them. But we need to ask one more question. Does this regime is this regime actually changed? Is it old? Is
+46:4246 minutes, 42 secondsit mature? Is it new? Is it what? Okay. So we can actually get this data. Okay.
+46:5046 minutes, 50 secondsAnd why we need this data? because our edge perform better when the edges when the regime is fresh. Okay.
+46:5846 minutes, 58 secondsOkay.
+46:5946 minutes, 59 secondsSo, it's another condition that we need to understand for the rating of our setup.
+47:0547 minutes, 5 secondsOkay. And lastly, the price efficiency that is related to the trigger. But let's understand how we can actually doing this. we need to use a concept
+47:1447 minutes, 14 secondsthat I don't know is if is well known in the trading space but is that the basian
+47:2247 minutes, 22 secondsonline change detection will just measure the freshness of our regimes okay and we need to understand which
+47:3147 minutes, 31 secondswhich are the best performance of our strategy in each range okay it's basically an indicator you can always
+47:3847 minutes, 38 secondsfind this on um on the trading view okay or you can also do the calculation alone because our strategy is not based on
+47:4747 minutes, 47 secondsindicator. You can calculate the 8year percentile by yourself. You cannot calculate this by yourself. It's difficult. It's difficult but you can.
+47:5547 minutes, 55 secondsOkay. So this will is will get our life easier and will tell us with a level the freshness of it regimes.
+48:0448 minutes, 4 secondsOkay. So this is free on trading view. Of course it's all free.
+48:0948 minutes, 9 secondsOkay. So this will plot on our chart some values. Okay. And it's called
+48:1548 minutes, 15 secondslength. We will plot it will plot on our chart a value that is called regime age.
+48:2248 minutes, 22 secondsThis value can go up from zero to 100. Okay.
+48:2648 minutes, 26 secondsI classify this into some range and is fresh. Okay. This I did it by myself. So
+48:3348 minutes, 33 secondsit's not like this always. But for my calibration I need to objectify and give of on this number some kind of range. Okay.
+48:4148 minutes, 41 secondsMhm.
+48:4148 minutes, 41 secondsSo from zero to 30 it will be fresh reg
+48:4648 minutes, 46 secondsfrom 31 to 60 it will be measure. For 61 till 100 it will be old.
+48:5548 minutes, 55 secondsAnd this is going off ATR percentile. It will measure the regime based on ATR percentile. The indicator can do that. Yeah. Yeah. The indicator can do that.
+49:0349 minutes, 3 secondsIt's totally easier. You will find this on trading view. You can just search for this. And uh you have to check for this.
+49:1249 minutes, 12 secondsOkay. Once we have this, we need to respond to the question in which range our strategy perform better.
+49:2249 minutes, 22 secondsMhm.
+49:2249 minutes, 22 secondsThis is the range. Okay. We need to know this also for the actual uh rating.
+49:2849 minutes, 28 secondsOkay. Once we know this, we can go with the last part and then we can go with the model. Okay.
+49:3549 minutes, 35 secondsAnd is there a possibility that the strategy could perform better in an old regime or mature? Yeah, of course it changes. Okay.
+49:4149 minutes, 41 secondsEvery time you go up 100 trades, you should recheck this. Okay. Okay.
+49:4749 minutes, 47 secondsFor your strategy personally, it works best in the fresh for my strategy. I the strategy that I will tell you later is the strategy that I use in the championship. And all of
+49:5649 minutes, 56 secondsthis will higher or lower my risk. For example, if the setup is unmature, it will not get the point of this.
+50:0550 minutes, 5 secondsOkay. So, the setup will be with a with a lower hel for example. This is for your one to 10 rating.
+50:1250 minutes, 12 secondsYeah. This adds a point if it's true.
+50:1550 minutes, 15 secondsYeah. If points also the regimes add points also uh the the autocorrelation adds a point. We will see later.
+50:2350 minutes, 23 secondsExcellent. Excellent. for the price efficiency. What I usually search for is this. Let's assume I'm actually seeing
+50:3250 minutes, 32 secondsmy trigger right now. So, I have a red candle here,
+50:4050 minutes, 40 secondsanother red candle here, and
+50:5150 minutes, 51 secondsa buying candle here. All the previous condition are codified and it's all good. Okay. Uh this is only the trigger.
+51:0251 minutes, 2 secondsWe need to understand a concept that is called price efficiency that compare price and volume. Okay. Let's assume
+51:1151 minutes, 11 secondsthat we have this kind of engulfing. I don't care about the engulfing itself. I care about how much effort it needs to
+51:2151 minutes, 21 secondsproduce this kind of result. For example, here we will have the volume like this strong cell volume.
+51:3351 minutes, 33 secondsOkay, we will have a average. So a simply MA you can put the MA in 20. And
+51:4151 minutes, 41 secondswhat we see that with less effort, okay, for this volume, we got a higher result.
+51:5151 minutes, 51 secondsMhm. That's my actual condition of entry.
+51:5551 minutes, 55 secondsOkay. And this is the concept of price efficiency. So when I search a trigger, I search for this. I have also under
+52:0252 minutes, 2 secondscondition because maybe this is not actually always like this. Maybe in this case I have the volume that are still high.
+52:1152 minutes, 11 secondsSo over the AMA and what I use is looking at this. Maybe we have another candle here
+52:2052 minutes, 20 secondsthat is going up. He did the engulfing of the previous candle and the volume are going lower.
+52:2752 minutes, 27 secondsWhat does it mean that with less volume we are obtaining lots of result? Yep.
+52:3352 minutes, 33 secondsOkay, that's where I enter the candle with stop loss here.
+52:3852 minutes, 38 secondsThis is part of your this is your actual this is my actual strategy.
+52:4152 minutes, 41 secondsOkay, so everybody calm down. So, so um so you're
+52:4752 minutes, 47 secondsactually looking for there to be a disproport basically it's disproportional the result you're
+52:5452 minutes, 54 secondsgetting compared to the effort. You want low effort big result.
+52:5852 minutes, 58 secondsYeah. I want to have a low effort big result. Why? Because that's the condition I tested. Okay. Okay.
+53:0653 minutes, 6 secondsI know. But when I have this kind of condition my expectancy raise. Okay. Okay. This is actually the best setup.
+53:1453 minutes, 14 secondsOkay. And we will call it reducing volume versus low effort. We need to
+53:2353 minutes, 23 secondsname this because one other point of the meta label is is this my best setup based of volume. If is in this case we add a point.
+53:3453 minutes, 34 secondsGot it. Okay. So we will see all the behind part of this. So when we actually
+53:4053 minutes, 40 secondshave to search for this but we we have to understand this kind of concept it's really easy this as I told you before
+53:4853 minutes, 48 secondsthe advantage is not always the strategy okay it's what we use and what we model and how much should we risk in each
+53:5753 minutes, 57 secondssetup Ga just to be clear is this the effort and result is this objectified
+54:0554 minutes, 5 secondsyeah this is totally objectified because if we have an engulfing we need to search for this engulfing okay and we
+54:1354 minutes, 13 secondsneed to have it's not important if we are over the EMA but we need to have
+54:2054 minutes, 20 secondshigher price lower volume okay it's totally objectify also the low effort we need to have a candle that is
+54:2854 minutes, 28 secondsactually that actually made an engulfing of the other one okay and it has to be with a low volume okay so lower than the EMA.
+54:4154 minutes, 41 secondsMhm. Okay, that's what we actually use.
+54:4554 minutes, 45 secondsAs you can see, there are no I think so there are no maybe is this and that's it.
+54:5254 minutes, 52 secondsOkay, got it. So, you can even take the engulfing long. Yeah.
+54:5654 minutes, 56 secondsAs long as it engulfs the previous red and volume went lower.
+55:0155 minutes, 1 secondYeah. And the entry will be on the closure of the candle with stop below that candle. Stop goes at the low of that engulfment.
+55:0855 minutes, 8 secondsAll of that engulfing not of this, of this.
+55:1055 minutes, 10 secondsRight on it. Right on that low. And where's the target? One to two.
+55:1455 minutes, 14 secondsOh, you have an RR rewarder. So, so it's always one to two.
+55:1855 minutes, 18 secondsIs the optimal target. I tried one to one. The expectation was a certain level. I tried one to two was a certain level and I tried 1 to three, one to
+55:2655 minutes, 26 secondsfour, one to five and the best result was 1 to2.
+55:3055 minutes, 30 secondsYou tested it. That's why I already that's that's the reason why. Okay. I was just making sure. I didn't know if there was some hidden agenda. But but the question I will show you when I go
+55:4055 minutes, 40 secondson the actual when I draw the chart that we have some re-entry model it's not finished. Okay. We can continue. This strategy is based on momentum trading.
+55:4855 minutes, 48 secondsOkay. Okay. So we will continue the setup. It's not it's not ended. Okay. Okay.
+55:5555 minutes, 55 secondsSo once we understand this we should understand how we can rate a setup.
+56:0256 minutes, 2 secondsOkay. And the process itself it's called it's okay with this you have so many questions.
+56:0756 minutes, 7 secondsNo no no no no it's yeah I've asked enough [laughter] and it's called meta label. This will
+56:1656 minutes, 16 secondstake five question and we have to point a yes or a no. Okay. So the first
+56:2356 minutes, 23 secondsquestion is is this setup in my best regime?
+56:3156 minutes, 31 secondsSo as I told you before the best regime was I volatility. Maybe the setup is in I volatility. So one point.
+56:3956 minutes, 39 secondsExcellent.
+56:4056 minutes, 40 secondsOkay. The other question is is this the best trade based on autocorrelation? As
+56:4856 minutes, 48 secondsI told you before the best trade was this loss loss win. Got it.
+56:5756 minutes, 57 secondsThis is this trade. Yes or no? Maybe it's yes. Okay.
+57:0357 minutes, 3 secondsThe other is the freshness. So is the best freshness of the regimes. So it's
+57:1057 minutes, 10 secondsin a major regimes, old regimes or I in fresh regimes. Mhm.
+57:1657 minutes, 16 secondsMaybe it's in the fresh one that is the best condition. Okay. So we'll add a point which price efficiency is in a reducing
+57:2557 minutes, 25 secondsvolume or in a low effort. Is in a reducing volume. Yes, we had a point.
+57:3057 minutes, 30 secondsThis is specifically for your strategy though.
+57:3257 minutes, 32 secondsYeah, but you can also use for your for your strategy itself. Yes, that is basically for my strategy. But I will show you how the strategy works. And the
+57:4057 minutes, 40 secondslast the last one is in which session we took it. I didn't mention this because it's really easy in a new year session.
+57:4857 minutes, 48 secondsI higher advantage than London session. Okay.
+57:5157 minutes, 51 secondsSo if the session is the New York, we will add a point based on testing, right? Yeah. Should everyone with any strategy ever be cons
+57:5957 minutes, 59 secondstry try to distinguish where yeah the session is really important because also if we as I told you before we check of the expectancy in each
+58:0858 minutes, 8 secondsregimes we should check in the expectancy in each session.
+58:1258 minutes, 12 secondsSo in this case we will have a five to five. So this is my best setup that I can actually trade on my strategy. So I will allocate more risk.
+58:2358 minutes, 23 secondsGot it? And my risk depends on the Kelly number. And the Kelly number is basically the mathematical perfect risk that you can apply on your strategy. But
+58:3058 minutes, 30 secondsthe full Kelly is always too much for Kelly is absurd. Yeah. Yeah.
+58:3458 minutes, 34 secondsBecause it it it assume that the strategy never changes.
+58:3958 minutes, 39 secondsSo with this condition I won't suggest you a risk because it depends if you're trading prof if you're trading uh some
+58:4758 minutes, 47 secondskind of championship, if you're trading personal account. But what I you what what I use in the championship is that when I have five to five I use
+58:5758 minutes, 57 secondshalf Kelly half kell. Yeah. Really? Yeah. That can still be quite high.
+59:0159 minutes, 1 secondIt can be. I mean Yeah, it can be. Yeah, but it's not totally it's not always like this. Okay. When I have four, I use one a quarter.
+59:1159 minutes, 11 secondsWhen I have three, I use N and two. This is a fifth. Yeah. Okay.
+59:1759 minutes, 17 secondsI use a one six cali. Okay. Okay. This is how we optimize your risk.
+59:2559 minutes, 25 secondsOkay. I'm curious though because you said 55 4 5 3 525. Even if you have two out of five true, you'll still take the trade.
+59:3359 minutes, 33 secondsAbsolutely. No. I have the advantage. So why not? Okay. Got it.
+59:3659 minutes, 36 secondsWhy you shouldn't take the trade if you have the advantage? Y. Okay. Also, if I have one to five, I will take the trade,
+59:4459 minutes, 44 secondsbut I will risk so less on that specific trades. Okay. Okay.
+59:4959 minutes, 49 secondsEver thought about getting into prop trading? Perfect timing. Right now, we have the perfect offer for you. You can grab a futures challenge or crypto
+59:5759 minutes, 57 secondschallenge for just 9 bucks. Links in the description below. Now, [music] back to the video. So, now we can go deep on the strategy.
+Chapter 5: The EXACT Strategy That Won the Robbins World Cup
+1:00:071 hour, 7 secondsWe talk about everything that we need to know. So I can explain in a very good way everything and you can understand it.
+1:00:161 hour, 16 secondsOkay.
+1:00:161 hour, 16 secondsOkay. Do you have any more question or I can cancel? Cancel.
+1:00:201 hour, 20 secondsOkay. So for the strategy you will be very surprised and how easy is this.
+1:00:251 hour, 25 secondsOkay. So first we have to recognize a trending pattern a trending situation.
+1:00:311 hour, 31 secondsOkay. How we objectify it through volume profile. Okay. Okay.
+1:00:371 hour, 37 secondsSo, for example, we have this session and we have a volume profile that is like this. It's not like it.
+1:00:491 hour, 49 secondsOkay. This is the value area. Yep. Okay.
+1:00:551 hour, 55 secondsAnd in this developing volume profile, the value area is higher. So, for example, is
+1:01:031 hour, 1 minute, 3 secondsthis the value area is this. I know it's not the best volume profile that you ever seen, but it's okay.
+1:01:081 hour, 1 minute, 8 secondsAre these session based or Yeah, it's session based is the volume profile. Session based HD in trading view. Okay.
+1:01:141 hour, 1 minute, 14 secondsYou can use in trading view, you can use in order for platform. It doesn't matter with this with the poke with I of Poke.
+1:01:211 hour, 1 minute, 21 secondsWe recognize the structure. You can objectify in a 100% way with this. Okay.
+1:01:281 hour, 1 minute, 28 secondsOkay. We need to wait once the price reach the value area of the previous
+1:01:361 hour, 1 minute, 36 secondssession. So when the price actually came here. Got it?
+1:01:401 hour, 1 minute, 40 secondsOkay. This is where we look and we say okay maybe we can have a trade. Of course the price must be still long. So
+1:01:491 hour, 1 minute, 49 secondsif this is our level that take the long this should not be broken. It must be valid.
+1:01:561 hour, 1 minute, 56 secondsThe lower value.
+1:01:581 hour, 1 minute, 58 secondsThe lower value. Yeah. the the lower point of the of the market structure market structure. Got it.
+1:02:051 hour, 2 minutes, 5 secondsOkay. So, we just need to understand the lowest and the highest point and we need to see when the price comes here. Okay.
+1:02:141 hour, 2 minutes, 14 secondsLet's zoom in. Let's zoom this part.
+1:02:171 hour, 2 minutes, 17 secondsWhen we have this, what we are searching is basically this.
+1:02:241 hour, 2 minutes, 24 secondsSo, this is the range of the value area.
+1:02:291 hour, 2 minutes, 29 secondsThe price comes here back into the value area value area of the previous session.
+1:02:381 hour, 2 minutes, 38 secondsGot it.
+1:02:391 hour, 2 minutes, 39 secondsSo this and after break the level.
+1:02:491 hour, 2 minutes, 49 secondsOkay. when we have the break of the level. Okay, we will just see for the
+1:02:561 hour, 2 minutes, 56 secondsprice efficiency. Okay. Okay. So in this case, what are the volume telling us? The volume maybe are like this.
+1:03:091 hour, 3 minutes, 9 secondsSo we have a confirmation by volume.
+1:03:121 hour, 3 minutes, 12 secondsOkay. And it's basically so simple because every time that we have a trending market, we have to wait till
+1:03:201 hour, 3 minutes, 20 secondsthe strategy till the h the market comes in the value area of the previous session and it's break it.
+1:03:281 hour, 3 minutes, 28 secondsOkay.
+1:03:291 hour, 3 minutes, 29 secondsOkay. When it breaks it, we just need to see if this is actually our trigger by based by volume. Okay.
+1:03:371 hour, 3 minutes, 37 secondsLet's assume that this is our trigger.
+1:03:401 hour, 3 minutes, 40 secondswhat we have to do first we should know how much we can go okay how farther the
+1:03:481 hour, 3 minutes, 48 secondsprice can go. So for example if the this is the high okay and we are
+1:03:551 hour, 3 minutes, 55 secondsanalyzing this situation okay and the we are tra we are taking a trade here we
+1:04:041 hour, 4 minutes, 4 secondsknow that we can take each trade till this level the maximum of this level the market structure high
+1:04:111 hour, 4 minutes, 11 secondsyeah the market structure high I I do have a couple questions yeah don't worry about that so as long as the value area low of the
+1:04:201 hour, 4 minutes, 20 secondsprevious session is not violated. Yeah, this is active.
+1:04:231 hour, 4 minutes, 23 secondsThis is active an active setup that can be taken. If this is broken, yeah, the whole thing is done. Absolutely not.
+1:04:301 hour, 4 minutes, 30 secondsWe need to understand which is the level of the market structure that takes actually the long. Oh yes yes yes.
+1:04:361 hour, 4 minutes, 36 secondsSo as I told you before this is the value IO. Okay. This is the level that actually
+1:04:441 hour, 4 minutes, 44 secondstakes the long we can say from the market structure. Mhm. Yeah.
+1:04:481 hour, 4 minutes, 48 secondsSo I will draw it better. No problem.
+1:04:561 hour, 4 minutes, 56 secondsSo if this is the value area, we just need this. We don't need the poke. And maybe we can assume that the the low the low level lowest level is this.
+1:05:071 hour, 5 minutes, 7 secondsWhen the price comes here gives a specific pattern. Okay. Even if it breaks this level, it does not matter.
+1:05:171 hour, 5 minutes, 17 secondsOkay? Because we have still this level low. But we cannot see every engulfing here.
+1:05:241 hour, 5 minutes, 24 secondsWe need to wait for the engulfing that breaks this level above the high above the value area
+1:05:311 hour, 5 minutes, 31 secondshigh. So this is always taken at a break above the value area high. Absolutely. Yes. Okay.
+1:05:371 hour, 5 minutes, 37 secondsOkay. In this kind of situation, we have to look of the in the volume. Okay. We can see that maybe the situation is this
+1:05:441 hour, 5 minutes, 44 secondsfrom for these three candle we have the AMA of the volume here we have volume here
+1:05:521 hour, 5 minutes, 52 secondsvolume up for from this candle and volume like this from this candle this yeah this isn't your falling volume
+1:06:021 hour, 6 minutes, 2 secondsthough right so so what we have to do we have a double condition because the volume are falling okay
+1:06:081 hour, 6 minutes, 8 secondsand the price is going up and the volume itself it's lower than the EMA. So does it what does it mean that with low effort we are taking I result.
+1:06:211 hour, 6 minutes, 21 secondsMhm. So this is the combination based based. Okay.
+1:06:241 hour, 6 minutes, 24 secondsOkay. So this can be a trigger but we need to understand how we can place the stop how we can place the trade and as I told you before it's basically the same.
+1:06:351 hour, 6 minutes, 35 secondsSo we take the trade here with stop loss here and target one to two
+1:06:421 hour, 6 minutes, 42 secondsthere's how do you define effort though are you doing open to close are you doing low to high the effort just the
+1:06:491 hour, 6 minutes, 49 secondsthe result I apologize the result the result it needs to do the engulfing of this okay it okay
+1:06:561 hour, 6 minutes, 56 secondsso it's totally objective because if you have this kind of volume you have an engulfing of this candle this is the condition of the low effort high result.
+1:07:081 hour, 7 minutes, 8 secondsOkay, if this candle does not have the engulfing of this candle. Okay, let's assume that this candle is lower than
+1:07:161 hour, 7 minutes, 16 secondsthe previous one. This will not be the setup. We have to wait one more candle.
+1:07:211 hour, 7 minutes, 21 secondsBut when you say engulfing, you just mean it opens and takes out the high of the previous the highest week in this case.
+1:07:291 hour, 7 minutes, 29 secondsNot not like a bullish engulfing.
+1:07:301 hour, 7 minutes, 30 secondsNo, no, no. We need to take the highest of week. Yeah.
+1:07:351 hour, 7 minutes, 35 secondsOkay. I can for example this maybe the longest week is here. Got it. Mhm.
+1:07:401 hour, 7 minutes, 40 secondsWe have an engulfing because the body close above that. Okay. Okay.
+1:07:461 hour, 7 minutes, 46 secondsI understand. I just want to make clear one more time then the result the candle size does not matter. It's about taking out the previous high.
+1:07:551 hour, 7 minutes, 55 secondsYeah.
+1:07:551 hour, 7 minutes, 55 secondsThat isn't the result that we're looking for. That's totally right.
+1:07:591 hour, 7 minutes, 59 secondsAnd then effort is just falling volume that matters. The size of the volume matters, not the size of the candle. No, the size of the volume. Got it. That's right. Yep.
+1:08:071 hour, 8 minutes, 7 secondsSo we need we know that in this condition we have an expected movement through this level.
+1:08:161 hour, 8 minutes, 16 secondsSo we are targeting this level. Let's assume that with this operation we take target. Okay. Our price get in and it's
+1:08:231 hour, 8 minutes, 23 secondsmatch the target. We got to but it's not finished yet because we still have space work
+1:08:311 hour, 8 minutes, 31 secondsand maybe we can see that I will do it bigger. So we took the trade here with this stop loss and we took target. Okay.
+1:08:421 hour, 8 minutes, 42 secondsOkay. Maybe in one candle or two. Okay.
+1:08:461 hour, 8 minutes, 46 secondsWhat we can see that the we have still space and we will see for the sec exact
+1:08:541 hour, 8 minutes, 54 secondssame condition of this. So these two candles
+1:09:011 hour, 9 minutes, 1 secondwe have some kind of volume inefficiency.
+1:09:061 hour, 9 minutes, 6 secondsMaybe the volume of this the EMA is this but the volume are still decreasing. Mhm. Above the EMA.
+1:09:141 hour, 9 minutes, 14 secondsYeah. Not not above the EMA because yeah it's still above the EMA but they are decreasing and the price is going up. As you can see we actually made an engulfing again.
+1:09:241 hour, 9 minutes, 24 secondsYeah. So we can take another trade. Really? You scale you you Okay. Okay.
+1:09:281 hour, 9 minutes, 28 secondsHere target one to two. Same trade but it needs to start with the first trade.
+1:09:351 hour, 9 minutes, 35 secondsIf we don't have the first trade that is with the break of the value area high of the previous one, we won't take continuation trade.
+1:09:431 hour, 9 minutes, 43 secondsGot it. So if you don't take this trade at the value area high, this whole thing, no matter how much it chains, it is done. Yeah, totally.
+1:09:501 hour, 9 minutes, 50 secondsThis could be massive profits if the whole thing works. [laughter] Yeah. And it works out like like that.
+1:09:561 hour, 9 minutes, 56 secondsTrade, we should do the meta level check. Is this the best condition of um my volume? Is this the regime freshness?
+1:10:041 hour, 10 minutes, 4 secondsBecause when you take continuation, the regime is mostly the same. The freshness is mostly the same. So you usually take advantage of this. Okay.
+1:10:121 hour, 10 minutes, 12 secondsOkay. It's a momentum strategy. So, we have a low stop loss, low low target.
+1:10:171 hour, 10 minutes, 17 secondsAnd you all do this into the 50inut time frame. Got it.
+1:10:221 hour, 10 minutes, 22 secondsYou don't switch time frame. That's so important. You figured this out from testing. Yeah. Okay.
+1:10:271 hour, 10 minutes, 27 secondsYou analyze and you entry in the same time frame. That's so important because if you change time frame, this will be different.
+1:10:341 hour, 10 minutes, 34 secondsOkay. This will be different.
+1:10:361 hour, 10 minutes, 36 secondsAbsolutely. Yeah. So, so this then you're going to take this all the way up until this market structure high and then it's done.
+1:10:441 hour, 10 minutes, 44 secondsYeah, we need to wait for another session that will return in this kind of value because if the price from here it
+1:10:511 hour, 10 minutes, 51 secondsgoes up the previous previous value area will be this.
+1:10:571 hour, 10 minutes, 57 secondsOkay. And we need to wait that the price will return here.
+1:11:001 hour, 11 minutesJust to be clear though, you might still have a position open while this market structure high gets reclaimed. No, we usually take the last target here.
+1:11:091 hour, 11 minutes, 9 secondsIf you do have a position open, it's all closed right here.
+1:11:121 hour, 11 minutes, 12 secondsEven if the target here is not one to two, we take less. Got it.
+1:11:181 hour, 11 minutes, 18 secondsOkay. So, we can open a trade also with a less riskreward, but we cannot go above this eye. Okay. Okay.
+1:11:251 hour, 11 minutes, 25 secondsGot it. And and then what if on this way down earlier in the move, you took out this market structure low? It's totally invalidated.
+1:11:341 hour, 11 minutes, 34 secondsJust forget the whole thing. Don't even you can choose another asset.
+1:11:391 hour, 11 minutes, 39 secondsWhy specifically though? Why if it takes out this low?
+1:11:431 hour, 11 minutes, 43 secondsBecause if it takes out this low, it returns and it gives you the trigger. That trigger has a negative expectancy. You tested it. Yeah. Okay.
+1:11:511 hour, 11 minutes, 51 secondsOkay.
+1:11:521 hour, 11 minutes, 52 secondsI got to ask. So final question though is a lot of people define market structure highs and lows very differently though.
+1:12:001 hour, 12 minutesYeah.
+1:12:011 hour, 12 minutes, 1 secondNow is this part objectified? Because this is one of the hardest things to objectify.
+1:12:061 hour, 12 minutes, 6 secondsTotally sure it is objectified. It is objectified. So how do you do that?
+1:12:101 hour, 12 minutes, 10 secondsSo I we we have to study a concept valid against not valid candle. We will search for a valid candle. Okay.
+1:12:271 hour, 12 minutes, 27 secondsOkay. We will have this kind of candle.
+1:12:301 hour, 12 minutes, 30 secondsOkay. Because your question is so smart because you actually intend to objectify anything and we objectify this but we didn't objectify this.
+1:12:401 hour, 12 minutes, 40 secondsSo we will call a valid candle a candle that has an higher body sides of the
+1:12:481 hour, 12 minutes, 48 secondshighest of the longest week. Okay. So for example the size of this you can measure on trading view. Okay with a
+1:12:561 hour, 12 minutes, 56 secondsrule and with a magnet. The size of this is four. The size of this is three.
+1:13:011 hour, 13 minutes, 1 secondOkay. So four is above three. So this is a valid candle. This maybe we have three here and six here
+1:13:091 hour, 13 minutes, 9 secondsbased on ATR or no based on just the measurement with the magnet. Ah okay.
+1:13:161 hour, 13 minutes, 16 secondsOkay. With the numbers of tick they moved the number of ticks. Yeah. Okay. Okay. With trading views. Okay.
+1:13:221 hour, 13 minutes, 22 secondsYeah that's easy really. When you have this let's analyze a trend. Okay. you will know that everything is always like this. Okay?
+1:13:331 hour, 13 minutes, 33 secondsEtc., etc. We need to take in this case the valid short candle before the breakout.
+1:13:461 hour, 13 minutes, 46 secondsSo for example, here we have in the I will make it bigger because it will be cleaner.
+1:13:531 hour, 13 minutes, 53 secondsOkay. So we will search for this breakout structure. Okay, we need to
+1:13:591 hour, 13 minutes, 59 secondssearch in the 15inut time frame each short candle before the movement. Okay,
+1:14:081 hour, 14 minutes, 8 secondsso in this case we have a little retracement here.
+1:14:101 hour, 14 minutes, 10 secondsWe will search for one single valid candle short. Okay, the closest to the breakoff structure.
+1:14:191 hour, 14 minutes, 19 secondsSo in this case maybe we have this candle that is I will transfer this that is this
+1:14:281 hour, 14 minutes, 28 secondsas you can see the longest week is higher than the body so it's not valid
+1:14:331 hour, 14 minutes, 33 secondshere instead we have a valid candle so if we zoom in
+1:14:421 hour, 14 minutes, 42 secondswe will have a candle like this okay the body is higher
+1:14:491 hour, 14 minutes, 49 secondsthan the longest week. So this will be my level. That's your market structure low. Yeah. I've never seen anyone do it like this.
+1:14:561 hour, 14 minutes, 56 secondsYou you never seen No. No. I mean, but you need to objectify the concept. Yeah.
+1:15:001 hour, 15 minutesBut the question is if here we don't have a candle valid and here we don't have a candle valid. What we should do? Yeah.
+1:15:081 hour, 15 minutes, 8 secondsWe go here. Okay.
+1:15:101 hour, 15 minutes, 10 secondsOkay. So we search here. For example, we have this kind of the closest can be this and this will be
+1:15:191 hour, 15 minutes, 19 secondsthe the break of structure low. So the break of this means nothing. Got it?
+1:15:261 hour, 15 minutes, 26 secondsBecause we don't have a valid candle here.
+1:15:271 hour, 15 minutes, 27 secondsIf this one is valid, assuming that one is valid. If this one is not valid, we go lower.
+1:15:321 hour, 15 minutes, 32 secondsThere's no exceptions where this doesn't happen. This has to happen, then it's valid. Because you need to objectify the range.
+1:15:391 hour, 15 minutes, 39 secondsThis is my lowest. This is my highest.
+1:15:421 hour, 15 minutes, 42 secondsMaybe we have the breakout structure and here we have the candle valid. Maybe also this candle is valid. Also this
+1:15:511 hour, 15 minutes, 51 secondscandle is valid. But we have to take the closest one to the breakout. Got it.
+1:15:551 hour, 15 minutes, 55 secondsSo maybe the level can be this and once broken the price goes short and the and our validation is still not valid. You do the same thing for highs.
+1:16:031 hour, 16 minutes, 3 secondsYeah, very short. I'll have to code this as an indicator. You I already did it. [laughter] So,
+1:16:111 hour, 16 minutes, 11 secondsso, so then, okay, last thing, everything is objectified here.
+1:16:161 hour, 16 minutes, 16 secondsUm, volume profile, this is sessionbased. Last thing I want to ask, I know right here, this is a really
+1:16:231 hour, 16 minutes, 23 secondsclean example, but I know this can get really messy, right? I mean, you could stay right under the valley area high and, you know, little tiny candle comes
+1:16:321 hour, 16 minutes, 32 secondsabove it, falling volume. There's got to be a something that invalidates the trade here, is there?
+1:16:391 hour, 16 minutes, 39 secondsSo basically when the price comes down
+1:16:451 hour, 16 minutes, 45 secondsdon't break the lowest and go up the trade is always valid. It's it it has a
+1:16:521 hour, 16 minutes, 52 secondspositive expectancy over the last three years of data. The only thing where I don't trade the trade is when there are
+1:17:021 hour, 17 minutes, 2 secondssome some some kind of news NFP, CPI, some kind of news during the trigger. In this case, I prefer not to
+1:17:101 hour, 17 minutes, 10 secondstrade because also one filter that I made is does my strategy perform goods perform good in a day with lots of news.
+1:17:201 hour, 17 minutes, 20 secondsThe result is no. Got it?
+1:17:211 hour, 17 minutes, 21 secondsSo, I usually don't trade. But when you have this you can objectify to the 15-inut time frame
+1:17:281 hour, 17 minutes, 28 secondsyou it will be always always uh
+1:17:361 hour, 17 minutes, 36 secondsalways tradable. One last thing that I have to tell you before is as I told you we have measurement. Okay.
+1:17:441 hour, 17 minutes, 44 secondsThis is not never 63 is 0.6 0.3 0.3 0.4 usually. Okay. Yeah,
+1:17:521 hour, 17 minutes, 52 secondswhen we have to break this level, okay, the price here and here, this distance should be 0.6.
+1:18:031 hour, 18 minutes, 3 secondsOkay, so the movement of ticks from the value area to the closest of the candle
+1:18:131 hour, 18 minutes, 13 secondsfor B valid should be 0.6. If it's 0.4, it's not broken anymore. Okay.
+1:18:201 hour, 18 minutes, 20 secondsOkay. Interesting. So, how much it closes over the value area high 0.6. Yeah.
+1:18:271 hour, 18 minutes, 27 secondsUm in uh sorry, trading views measuring tool. You'll have an example of this. Yeah, for sure. Okay. Just Yeah. Yeah. No worries.
+1:18:351 hour, 18 minutes, 35 secondsOkay. Awesome. So, if it gets small little, you know, crappy candle, this is done.
+1:18:421 hour, 18 minutes, 42 secondsYeah. Because maybe it's 0.4. So, we need to wait the other candle.
+1:18:461 hour, 18 minutes, 46 secondsSo, if it comes back down and then 0.6 is up, it's okay. then you'll take it. It's okay.
+1:18:511 hour, 18 minutes, 51 secondsAnd but if it's 0.4 is just up up up up, you don't take it. No. Even if you miss out on everything.
+1:18:571 hour, 18 minutes, 57 secondsSo that's the only invalidation criteria that Yeah, that's the only validation criteria.
+1:19:021 hour, 19 minutes, 2 secondsAs long as you simultaneously take out the high of the previous candle, close above the value area high on a 0.6.
+1:19:111 hour, 19 minutes, 11 secondsYeah.
+1:19:121 hour, 19 minutes, 12 secondsAnd have falling volume from the current candle to the previous. Yeah. That's the entry.
+1:19:181 hour, 19 minutes, 18 secondsThat's the entry. I will show one setup now. Okay.
+1:19:211 hour, 19 minutes, 21 secondsAnd I will show you the data behind this. Excellent. Please. Yes. Okay. That'll clear up a lot.
+1:19:261 hour, 19 minutes, 26 secondsI'm just kidding. [laughter] Okay. Let's go to the chart.
+Chapter 6: Live on the Chart: REAL NQ Setups and the Backtest Data
+1:19:301 hour, 19 minutes, 30 secondsYeah. Okay. So, let's analyze some setups of this in the practical part. Okay. Let's analyze this setup of NQ.
+1:19:391 hour, 19 minutes, 39 secondsAnd in this case in this session what we can see that the previous session and the this actual session we have a shift
+1:19:471 hour, 19 minutes, 47 secondsof the value area. So we classify this as a as a trending long market. Okay. So
+1:19:561 hour, 19 minutes, 56 secondswhat we have to do is wait.
+1:20:021 hour, 20 minutes, 2 secondsOkay. As you can see in the developing, okay, as you can see in the developing of this session, they are all above.
+1:20:091 hour, 20 minutes, 9 secondsOkay, we should to understand our point of control. And in this case, as I told you before, we need to check the closest
+1:20:181 hour, 20 minutes, 18 secondssell candle valid. How we do this? We have all green candle here. Green, green, green. This is the first candle, red. Okay.
+1:20:291 hour, 20 minutes, 29 secondsBut as you can see the body is lower than the longest week.
+1:20:351 hour, 20 minutes, 35 secondsOkay, you can see it. Yeah, right.
+1:20:371 hour, 20 minutes, 37 secondsOkay, so it's not valid. You we can also measure this. We can take this and this.
+1:20:431 hour, 20 minutes, 43 secondsAnd as you can see the distance between the body is 16. The distance of the week is 56. So 56 is higher than 16. So it's not valid.
+1:20:561 hour, 20 minutes, 56 secondsAfter this we search for the other candle. This candle is not valid too. We can see by I. This candle is not valid
+1:21:051 hour, 21 minutes, 5 secondstoo. We can see by I. This candle not by not valid too. This is the first candle
+1:21:121 hour, 21 minutes, 12 secondsthat is valid because the body is 54 and the longest week is this. Then
+1:21:211 hour, 21 minutes, 21 secondsthis and this probably 30. No, 24.
+1:21:261 hour, 21 minutes, 26 secondsWe have a candle. So, we don't need to go behind this level. Okay. And in this
+1:21:331 hour, 21 minutes, 33 secondscase, we will take the lowest point of this point in general. And in this case is this.
+1:21:431 hour, 21 minutes, 43 secondsWe don't need to check if this candle is valid. We need to take this candle and take the lowest level. So, we don't do this.
+1:21:521 hour, 21 minutes, 52 secondsOkay? But we do this. Okay. So the lowest level. Yeah. Okay. Lowest level that we can actually have.
+1:22:001 hour, 22 minutesBut if you see this is the first candle. We don't need to look at other candles. Okay. Okay. Because we just need one.
+1:22:091 hour, 22 minutes, 9 secondsOkay.
+1:22:101 hour, 22 minutes, 10 secondsBut in this retracement, of course, we will have one. It's probably like this.
+1:22:151 hour, 22 minutes, 15 secondsIt's really uncommon that we'll go down to search for another candle. So, so then if if it was here and sorry,
+1:22:231 hour, 22 minutes, 23 secondsthis is hard to see. If it was here though, yeah, the would this be ineligible because it's just already been traded through?
+1:22:291 hour, 22 minutes, 29 secondsNo, this will be eligible because it's this retracement. This is other retracement. I have to search for a valid candle here.
+1:22:381 hour, 22 minutes, 38 secondsOkay.
+1:22:391 hour, 22 minutes, 39 secondsOkay. So once we have our point of control, we can simply
+1:22:451 hour, 22 minutes, 45 secondswait for the market to to to come in the previous value area. Okay. So in this
+1:22:531 hour, 22 minutes, 53 secondscase the previous value area is this.
+1:23:001 hour, 23 minutesWe will just take this zone and we will take out this. We don't need it.
+1:23:061 hour, 23 minutes, 6 secondsNow we need to wait for the price to come this to come here. Of course we will do our check for the regimes. As
+1:23:141 hour, 23 minutes, 14 secondsyou can see we can see the regime age in this case here is 60 bar. So it should be mature or old. Okay. And let's
+1:23:231 hour, 23 minutes, 23 secondssearch. Let's wait for the market to come here. Not yet. Okay. This is the first.
+1:23:341 hour, 23 minutes, 34 secondsAs you can see the price entered here also with a week is okay and get a
+1:23:411 hour, 23 minutes, 41 secondsreaction now we because it broke also the level it touched and broke this close above
+1:23:481 hour, 23 minutes, 48 secondsthe eye we can see the volume is not confirmed by volume this because the
+1:23:561 hour, 23 minutes, 56 secondsvolume are going up the volume are not lower than the EMA so we don't have the confirmation that we need to enter.
+1:24:051 hour, 24 minutes, 5 secondsOkay. Okay. So, we just wait. We wait.
+1:24:091 hour, 24 minutes, 9 secondsAnd that means it's okay for price to not have closed in the value area.
+1:24:131 hour, 24 minutes, 13 secondsWe can just touch it and if it engulfves and you get the lower volume.
+1:24:171 hour, 24 minutes, 17 secondsYeah. If we took this trade, it it will be a stop loss, but our condition was not met. Okay. So,
+1:24:251 hour, 24 minutes, 25 secondswe totally understand that this wasn't a trade of the strategy. What we can see here that the we don't we don't have any engulfing yet.
+1:24:351 hour, 24 minutes, 35 secondsWe have the first engulfing. We have to search if this engulfing is valid or not because it's not like this look like an
+1:24:431 hour, 24 minutes, 43 secondsengulfing. Is this is an engulfing yes or no. So we measure this as you can see
+1:24:491 hour, 24 minutes, 49 secondsis 24. I told you 0.6 is for forex. Six is for in this case NASDAQ and 24 of
+1:24:571 hour, 24 minutes, 57 secondscourse is above six. So we will take this trade and volume falling.
+1:25:031 hour, 25 minutes, 3 secondsWhy? Because if we see the last two candle they're going up the last two green
+1:25:101 hour, 25 minutes, 10 secondscandle. Okay we have a closure above also this we can measure but if this is
+1:25:171 hour, 25 minutes, 17 seconds24 this will be higher. So it's for sure above six. And what are the volume telling us? That they're going lower.
+1:25:251 hour, 25 minutes, 25 secondsBut we still don't have the break of the level. So it's premature. Okay, it's an
+1:25:321 hour, 25 minutes, 32 secondsint. But we need to break this level. So we have to wait again. Not yet.
+1:25:391 hour, 25 minutes, 39 secondsNot yet. Not yet. Not yet. We just wait. And as you can see, if we took this trade, it
+1:25:481 hour, 25 minutes, 48 secondswould be a stop loss again. but was not met the condition. So, we just wait.
+1:25:561 hour, 25 minutes, 56 secondsAnd now maybe we can have this trade. As you can see, this is not a really beautiful candle. This is a great example. Yeah.
+1:26:041 hour, 26 minutes, 4 secondsYeah. Okay. But we don't care how beautiful it is.
+1:26:081 hour, 26 minutes, 8 secondsWe care it's reached the value. We can just see first we can just zoom in and we can see if the engulfing is six is
+1:26:171 hour, 26 minutes, 17 secondsthree. three is not six. So, we can't take the trade yet. We need to wait.
+1:26:241 hour, 26 minutes, 24 secondsBut we have the break of the level. We can just measure.
+1:26:321 hour, 26 minutes, 32 secondsIt's five. So, not yet. Okay.
+1:26:401 hour, 26 minutes, 40 secondsNot yet.
+1:26:421 hour, 26 minutes, 42 secondsNow, we have the break of the level. We have the engulfing for sure. Of course it's more than six and we have one
+1:26:501 hour, 26 minutes, 50 secondscondition. The volume are going up but they are below the EMA. You see this? So one condition is met.
+1:26:581 hour, 26 minutes, 58 secondsThe break of structure the break of the value area happen and we have the volume low effort big result.
+1:27:081 hour, 27 minutes, 8 secondsOkay. So we just take the trade here.
+1:27:141 hour, 27 minutes, 14 secondsOne thing I want you to clear then obviously is we wanted volume falling but if it's not falling if it's below the EMA is is the other price efficiency.
+1:27:241 hour, 27 minutes, 24 secondsOkay.
+1:27:251 hour, 27 minutes, 25 secondsOkay. What is our target? We are aiming for this. Okay. That's obvious. So we
+1:27:321 hour, 27 minutes, 32 secondswill keep taking trades till this level if we can. So we have an market entry.
+1:27:391 hour, 27 minutes, 39 secondsSo we are already in this trade. The risk reward is one to two.
+1:27:451 hour, 27 minutes, 45 secondsOkay, it's one one to one to two. Let's see what happens here. We just have to wait. What we saw,
+1:27:541 hour, 27 minutes, 54 secondswe took target, we gain true error, but there are no condition of entry because the volume are going up.
+1:28:011 hour, 28 minutes, 1 secondYeah, the candle are going up and the volume are going up. This candle that did engulfing is not below the EMA. So we need to wait. Got it?
+1:28:131 hour, 28 minutes, 13 secondsNo engulfing. So even if we have some condition, we don't have the engulfing. So we need to wait.
+1:28:211 hour, 28 minutes, 21 secondsEngulfing first. Engulfing is this.
+1:28:241 hour, 28 minutes, 24 secondsOkay. You see the engulfing of the previous candle. We can check but is for sure above is 25. It's okay. So we can
+1:28:321 hour, 28 minutes, 32 secondssimply take another trade stop loss here because the volume are below the EMA one
+1:28:401 hour, 28 minutes, 40 secondscondition is met. So we aim for another one to two
+1:28:501 hour, 28 minutes, 50 secondsand we take target with one candle but we cannot take another trade because volume are going up. This level is about
+1:28:581 hour, 28 minutes, 58 secondsto be reached and of course this is high result high effort.
+1:29:041 hour, 29 minutes, 4 secondsSo we just need to wait one more candle and in this case we cannot take trade anymore because even if our condition is met it already reached the eye.
+1:29:131 hour, 29 minutes, 13 secondsGot it? So as you can see the strategy is totally objective and what I'm about to tell you now is how we can measure
+1:29:221 hour, 29 minutes, 22 secondsthe data the data in this platform and will probably leave you speechless because it's for me it's amazing. As you
+1:29:301 hour, 29 minutes, 30 secondscan see here, we have the strategy. We gain 147R in two years and we can see
+1:29:371 hour, 29 minutes, 37 secondsall the metrics below. Okay, for example, the expectancy, the sharp ratio, the payoff, the sortino, everything. As as you can see, this is
+1:29:461 hour, 29 minutes, 46 secondsthe risk that we used and this is the cost that we actually use. This is an appro appro approximation.
+1:29:551 hour, 29 minutes, 55 secondsThis is an approximation of slipage, cost, swap and etc and etc. And as you can see we have the rolling expectancy.
+1:30:041 hour, 30 minutes, 4 secondsWhat does it tell to us that the old track record has a rolling sharp rolling sharp ratio sorry not expectancy that
+1:30:131 hour, 30 minutes, 13 secondsthe whole track record is 2.2 on the rolling 60 trades is 2.05.
+1:30:201 hour, 30 minutes, 20 secondsSo we have a decreasing of 7%. Mhm.
+1:30:231 hour, 30 minutes, 23 secondsOkay. We can see the same thing of the in this case expectancy we have a 0.2 and the average of the 60 trade is 0.17.
+1:30:341 hour, 30 minutes, 34 secondsAnd the cool part is we never talk about prof. Okay. But is this profable in is
+1:30:431 hour, 30 minutes, 43 secondsthis strategy applyable in prof? This is the question. Okay. So what we will do is just take the profform section.
+1:30:531 hour, 30 minutes, 53 secondsAnd uh we will try it on your prof. Hold on everybody. [laughter] Okay.
+1:30:591 hour, 30 minutes, 59 secondsYeah, I know. It's it's amazing. We will see because we didn't talk about that, but profing
+1:31:071 hour, 31 minutes, 7 secondsand trading are two different complete games, right?
+1:31:101 hour, 31 minutes, 10 secondsAnd uh for example, here we have a list of future prof. Tell me which one do you prefer, core or rapid? You just do core.
+1:31:201 hour, 31 minutes, 20 secondsOkay. Let's run a simulation of 200 challenges on your prof to see how many
+1:31:281 hour, 31 minutes, 28 secondswe can pass and how many we can bust based on this data. Who the heck put this in here? What? Who put this in here?
+1:31:351 hour, 31 minutes, 35 secondsMe. [laughter] Come on. You're killing me. Let's see it. Okay.
+1:31:531 hour, 31 minutes, 53 secondsOh, looks very You ever seen an uh EDM festival? Yeah, that's so cool.
+1:32:011 hour, 32 minutes, 1 secondSo, in this case, we will pass 40% of the EV of the E of the evaluation. And what does it mean that in our best
+1:32:101 hour, 32 minutes, 10 secondsscenario, we pass 92 evaluation out of 200 and we lost 108. So, we spend almost
+1:32:201 hour, 32 minutes, 20 seconds$10,000 to gain $184,000 of drill down acquired. Nice. Yeah.
+1:32:261 hour, 32 minutes, 26 secondsAnd in the average scenario, we just um spend the same, but we gain $162,000
+1:32:341 hour, 32 minutes, 34 secondsof draw down acquired in profer challenges in funded, of course. And in the worst scenario, we pass 71 out of 20 out of 200 and we gain 142,000.
+1:32:471 hour, 32 minutes, 47 secondsAnd the interesting part is that this trading strategy is built for championship not for prof.
+1:32:561 hour, 32 minutes, 56 secondsBecause in profform is so important the frequency of execution.
+1:33:021 hour, 33 minutes, 2 secondsThe frequency of execution are more important than the expectance itself because the higher execution you have
+1:33:091 hour, 33 minutes, 9 secondseven with a lower expectancy the more money you can get on challenges and funded accounts. We're gonna have to cut
+1:33:171 hour, 33 minutes, 17 secondsthis part out. [laughter] Listen. Yeah. Listen.
+1:33:211 hour, 33 minutes, 21 secondsDo you have a simulation for when they're actually funded? Yeah. You want to see it? Yeah, please. Absolutely.
+1:33:391 hour, 33 minutes, 39 secondsOkay. So, this is just to get one payout. Yeah. Okay.
+1:33:581 hour, 33 minutes, 58 secondsSo as you can see in the worst scenario we spend 36 $35,000
+1:34:071 hour, 34 minutes, 7 secondsand we gain if all the payouts were of course good like we expected all the rule we can get 600k Okay.
+1:34:151 hour, 34 minutes, 15 secondsOkay. Okay.
+1:34:161 hour, 34 minutes, 16 secondsIn the worst scenario considering if you buy if you get funded 200 times. Yeah. You this is based on 200 times.
+1:34:231 hour, 34 minutes, 23 secondsMost people use proform like okay I'll buy one. Let's see what I got. But in promir you have to use a model. If you
+1:34:321 hour, 34 minutes, 32 secondsuse the same strategy that you use in championship in the promir you are leaving money on the table. That's 100% accurate.
+1:34:391 hour, 34 minutes, 39 secondsJust to be clear G Luca this is 200 times getting funded. Right.
+1:34:431 hour, 34 minutes, 43 secondsSo this ignores the challenge of course because if you see we spend more. Yeah. Yeah. So this is in 200 funded accounts. Okay.
+1:34:511 hour, 34 minutes, 51 secondsOkay. But of course this does not count if for example we break some rule and we don't get paid. Yeah.
+1:34:581 hour, 34 minutes, 58 secondsWe this assume that we are doing everything perfect that we always know that you have to trade manual so you will make some error. But this is what
+1:35:071 hour, 35 minutes, 7 secondsyou've get you've got with the strategy that I actually told you in this episode. That's amazing. Yeah.
+1:35:131 hour, 35 minutes, 13 secondsAnd and and this is the strategy that you use to win all the world championships, beat all the veterans, everything.
+1:35:201 hour, 35 minutes, 20 secondsYeah, it's so easy to understand. But the model itself also we can see as I told you before we can go into the
+1:35:281 hour, 35 minutes, 28 secondsautocorrelation session and we can see that our result are using cluster wins follow win losses follow losses. The memory strength is 7.9 and is 100% sure.
+1:35:411 hour, 35 minutes, 41 secondsSo, as I told you before, after a win, we have a 52.5% that next trade is a win.
+1:35:491 hour, 35 minutes, 49 secondsThis is beautiful, but I have a couple questions. Yeah, no worries. Someone who is new.
+1:35:541 hour, 35 minutes, 54 secondsYeah, just forget that. They can't do this if they're brand new. So, Oh, yes, you can. But um for someone who's never looked at this stuff before, Yeah.
+1:36:041 hour, 36 minutes, 4 secondstake everything you you talked about on the whiteboard and look for that inside of this kind of software. Yeah.
+1:36:111 hour, 36 minutes, 11 secondsRight. All of that is inside of this kind of software.
+1:36:151 hour, 36 minutes, 15 secondsBut did you upload your back test data to this manually?
+1:36:201 hour, 36 minutes, 20 secondsYeah, you have to upload this manually or you can just simply uh take your Metatrader account, download all and put
+1:36:281 hour, 36 minutes, 28 secondsit here or uh take one broker statement, put it here and it will analyze it. It'll do it all.
+1:36:341 hour, 36 minutes, 34 secondsYeah, completely free. Uh no.
+1:36:371 hour, 36 minutes, 37 secondsOh, come on. We love free stuff around here. How do we do the free one?
+1:36:421 hour, 36 minutes, 42 secondsOkay. Um Okay. So, just Yeah. I just wanted to make sure it was clear for anyone who was potentially interested in this how they could actually do it, you know.
+1:36:501 hour, 36 minutes, 50 secondsYeah, this is just the calculator. You can also build your own journal. We can
+1:36:581 hour, 36 minutes, 58 secondscall journal, but I prefer terminal because it's a lot of more complicated than a journal. You can build your own terminal. You can calculate your own
+1:37:061 hour, 37 minutes, 6 secondsdata, your old metrics with your own data. And you can actually have something like this. At least you need
+1:37:131 hour, 37 minutes, 13 secondsthe memories. You need to calculate the autocorrelation. The regime is not too complicated. This is just reorganized. That's the the accurate part.
+1:37:221 hour, 37 minutes, 22 secondsDoes it actually require this deep of a look to be successful? No. Really? No. No. No. No.
+1:37:311 hour, 37 minutes, 31 secondsYou can be profitable with less than that. But if you want to gain percentage in every high percentage in every
+1:37:391 hour, 37 minutes, 39 secondsquarter, you have to know how much you can squeeze it.
+1:37:431 hour, 37 minutes, 43 secondsOkay? You have to know for example the Monte Carlo analysis. We didn't talk here but it's amazing how we can
+1:37:511 hour, 37 minutes, 51 secondsactually see in 10,000 shuffle in how many of them we lose money. We lose money. What is the average scenario?
+1:37:581 hour, 37 minutes, 58 secondsWhat is the best scenario worst scenario? Okay, we need to understand that because even in that we have 41 on 10,000 shuffle order that lose money.
+1:38:081 hour, 38 minutes, 8 secondsOkay, so in the worst case here we can make 15 are in negative but it's 41 out of 10 10,000.
+1:38:181 hour, 38 minutes, 18 secondsYeah, it's very yeah but you have to know that we didn't talk about that but it's fundamental.
+1:38:241 hour, 38 minutes, 24 secondsSo the minimum reproducible version for someone who watches this and goes I this is what I need to do. Yeah, everything you talked about on the whiteboard you would say.
+1:38:321 hour, 38 minutes, 32 secondsYeah, I agree.
+1:38:331 hour, 38 minutes, 33 secondsIt's the minimum repetition is the minimum. But you can that you that you are watching this right now, you can copy this and you can apply it
+1:38:411 hour, 38 minutes, 41 secondstomorrow. You just need to do the back test. You just need to analyze it, see the result and then you can trade.
+1:38:471 hour, 38 minutes, 47 secondsOkay. And what if I took your strategy and started trading in the world championship with it?
+1:38:531 hour, 38 minutes, 53 secondsLet me know. [laughter] Let me know. I hope that you don't do it.
+1:38:571 hour, 38 minutes, 57 secondsAh, nobody else do it either. I don't think so. But um yeah, you basically can. Okay. Excellent.
+1:39:041 hour, 39 minutes, 4 secondsYou basically can. Awesome. Is there anything else?
+1:39:081 hour, 39 minutes, 8 secondsNo, that's all. I think that we did lots of things and in this episode and um one more question. Yeah.
+1:39:161 hour, 39 minutes, 16 secondsFor someone who wanted to get more oriented with what all of this even means. I don't know if the software actually describes what is actually
+1:39:241 hour, 39 minutes, 24 secondsgoing on with all of this and how to interpret it. But where can someone start to get and with no programming, no
+1:39:321 hour, 39 minutes, 32 secondstech experience, where can they start to even begin understanding what this kind of information is telling them?
+1:39:391 hour, 39 minutes, 39 secondsYou have two way. First, I do free education on YouTube explaining all of this. Okay?
+1:39:441 hour, 39 minutes, 44 secondsSo, you can search my channel. I This is my model. I need to explain why does it work and do I education. Either
+1:39:521 hour, 39 minutes, 52 secondsway you can read books of statistical analysis. There are few there are really a lot. Mhm. Okay. Any recommended books? I forgot the name. Wait.
+1:40:001 hour, 40 minutesIs it in Italian or is it in English? No. Is it in English? Okay. Great.
+1:40:031 hour, 40 minutes, 3 secondsH I think that is called the Eden Mark of model. Ah okay.
+1:40:081 hour, 40 minutes, 8 secondsYou you know it this is I I don't remember the exact name but it talk about that. Okay. This is really important.
+1:40:141 hour, 40 minutes, 14 secondsMhm. So you can either search for books of statistical analysis. You can either watch some of my videos. It's up to you.
+1:40:221 hour, 40 minutes, 22 secondsOkay. Well, Gian Luca, I mean, we went through the validation process, how to squeeze as much as possible with a risk
+1:40:301 hour, 40 minutes, 30 secondsmodel, the exact strategy you use in the championship, and then backed it up with real chart examples and software that
+1:40:391 hour, 40 minutes, 39 secondscan actually help someone know whether they potentially have an edge in the first place, right? And know
+1:40:471 hour, 40 minutes, 47 secondsif what variance will look like and what things of this nature, right? Okay. Nothing else.
+1:40:551 hour, 40 minutes, 55 secondsI won't say nothing else. I won't I won't say Yeah, I say nothing else. It's the complete framework that I use in the championship is the complete framework
+1:41:041 hour, 41 minutes, 4 secondsthat not made me profitable but made me a champion. Okay.
+1:41:081 hour, 41 minutes, 8 secondsOkay. So, as you can see the strategy was mechanical. The statistical analysis behind it made me champion. Okay. So, I
+1:41:161 hour, 41 minutes, 16 secondswould say that mechanical trading made me profitable. But the statistical analysis gave me the shift that exploit my result.
+1:41:241 hour, 41 minutes, 24 secondsGot it. For struggling traders out there, what's the final piece of advice that you would leave them with?
+1:41:331 hour, 41 minutes, 33 secondsWait. Okay.
+1:41:411 hour, 41 minutes, 41 secondsDon't trust anyone.
+1:41:431 hour, 41 minutes, 43 secondsOkay. It's really important that you never trust someone else word. If I'm telling you that this
+1:41:511 hour, 41 minutes, 51 secondsis the strategy that made me profitable and I'm telling you this is the data, you shouldn't trust me. You should test,
+1:41:581 hour, 41 minutes, 58 secondsyou should exploit and see if this actual make a result.
+1:42:041 hour, 42 minutes, 4 secondsOkay? So it's really important that you don't put money at risk based on
+1:42:131 hour, 42 minutes, 13 secondsconfidence, confidence and the trust. So you that you are watching right now probably you lost money before maybe you
+1:42:221 hour, 42 minutes, 22 secondsare not profitable yet. You just need to find one objective way to make money in trading and repeat it constantly. You
+1:42:301 hour, 42 minutes, 30 secondsdon't need to study thousand of concept, thousand of way to analyze the market.
+1:42:351 hour, 42 minutes, 35 secondsYou just need one model that is repeatable and you need to know how to optimize it over time. That's all. The more you add, the less results you have.
+1:42:491 hour, 42 minutes, 49 secondsGian Luca, thank you so much. I really appreciate it.
+1:42:511 hour, 42 minutes, 51 secondsIt was really a pleasure for me to be here. Absolutely. We will do something again. Most certainly.
+1:42:571 hour, 42 minutes, 57 secondsOkay. IQ Capital. You can start your first challenge for as little as $9.
+1:43:021 hour, 43 minutes, 2 secondsTerms and conditions apply. Check the link in the description below for more detail. Built by traders for traders.
+
+Sync to video time
