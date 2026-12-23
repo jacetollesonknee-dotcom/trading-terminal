@@ -100,3 +100,41 @@ Net R per trade, after 0.225 pt commission and 1 tick of slippage.
 | Pyramiding (M-9) | Not tested |
 | Three-valid-candle "actual/peripheral" zones | Structure was proxied by the main engine's BOS trend |
 | Prop-firm payout economics | Not modelled. Challenge rules, trailing drawdowns and payout caps convert a ~0.05–0.1R edge into P&L very differently from a personal account. He says this himself (43:45) |
+
+## Short side deep dive (2026-12-23, exploratory, post-hoc)
+
+These are slices of results that were already computed. **They are hypotheses, not findings.**
+
+**Configuration:** 15m, body, no filter. Shorts: n = 2,101, −0.022R per trade. Longs: n = 2,086, +0.056R per trade.
+
+**1. The long/short gap comes from trades still open at the session close, not from the trigger itself.**
+
+| | Long | Short |
+|---|---|---|
+| Hit target / hit stop | 577 / 894 | 578 / 952 |
+| Expectancy on trades that hit target or stop only | −0.026R | −0.061R |
+| Trades still open at session end | 615, average **+0.252R** | 571, average +0.085R |
+
+- Among trades that resolved at the stop or the 1.5R target, both sides are slightly negative and similar.
+- The whole positive long result comes from positions still open at the 17:00 ET close. Those positions drift up, which is consistent with NQ's upward drift.
+
+**2. London-session shorts are the drag.**
+
+| Short trades by session | n | Expectancy | IS | OOS |
+|---|---|---|---|---|
+| London (03:00–09:30 ET) | 463 | −0.134R (SE 0.055) | −0.114 | −0.150 |
+| New York | 1,237 | +0.003R | | |
+| Asia | 303 | +0.055R | | |
+
+- London shorts are negative in both periods. Without London, shorts are about +0.01R.
+
+**3. New York-session shorts with the prior close below its 50-day SMA:** n = 531, +0.047R (IS +0.064, OOS +0.030).
+
+- This is positive and has the same sign in both periods.
+- It was chosen after looking at the data, so it needs a pre-registered test on new data.
+
+**Not yet implemented, and the most likely missing piece for shorts:**
+- his "actual + peripheral" structure, built from consolidation zones of three valid opposite-colour candles (41:13–42:23);
+- breakout validation by the candle's own value area.
+
+The structure filter used so far is a proxy.
