@@ -94,3 +94,26 @@ That is the classic trend-following payoff, and it is where the larger numbers c
 ## Next step that would settle it
 
 Name **one** cell in advance and test it on NQ data after 2025-07-25, which the free dataset does not cover. The candidate is the long, 15-minute, body, structure-filter cell, both with his combined target and with the fixed target.
+
+## 5-minute bars with pyramiding
+
+These results come from the same pre-registered run: the 128-configuration grid already included 5-minute bars as a variant. No new run, and no rule change. Source: `results/pyramid_nq_fut_hf/summary.csv`, rows with `tf=5min`.
+
+**Result: worse than 15-minute bars, with no edge anywhere.**
+- Of the 64 five-minute pyramiding configurations, 0 have an OOS CI above 0, and 19 have one below 0.
+- None passes more than 5 of the 7 pre-registered checks, and none comes close on multiple testing (best |t| ≈ 1.1, versus 3.55 required).
+
+| Median expectancy, full period (5-minute bars) | Long | Short |
+|---|---|---|
+| No pyramiding | +0.032R | −0.012R |
+| Pyramiding, his combined target | −0.048R | −0.060R |
+| Pyramiding, original target (my sensitivity variant) | +0.030R | −0.060R |
+
+**Best-looking 5-minute cell:** long, body, session-VA filter (a), original target.
+- Full period: +0.200R, n = 398 trades.
+- OOS: +0.165R, 95% CI −0.145 to +0.474.
+- Its 10 best trades make up **107% of the total**. Without them it loses money.
+
+**His rule on 5-minute bars, structure filter:** −0.036R over 1,732 trades, with a maximum drawdown of 83R.
+
+**Takeaway.** Dropping to 5-minute bars adds trades but not edge. More small candles clear 60 ticks only in fast markets, so each add has a tighter stop and carries more contracts. 95th-percentile position size is about 6–11× the first unit.
