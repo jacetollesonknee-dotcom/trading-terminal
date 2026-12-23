@@ -276,3 +276,9 @@ python breadth.py && python stage1.py && python stage2.py && python replicate_A.
 | `outputs/replicationA_*` | Confirmatory replication (event-level, gzipped) |
 | `outputs/options_context_atm_put.csv` | Put context |
 | `outputs/signal_comparison_table.csv`, `REPORT_TABLES_phase2.md` | Summary tables |
+
+---
+## Stage 3 (longer horizons, 3–12 months): see `REPORT_stage3.md`
+0 of 120 pre-registered tests pass (min BH q 0.48). The walk-forward defensive rule out-of-sample from 2003
+has a Sharpe of 0.565 vs SPY 0.572 (p = 0.58). The states forecast volatility and drawdown depth (fwd 20d
+vol ≈ 2x), not returns.
