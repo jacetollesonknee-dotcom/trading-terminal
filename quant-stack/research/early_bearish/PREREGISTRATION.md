@@ -85,3 +85,42 @@ treated as a NEW hypothesis and tested once on data not used to generate it:
 * Test: month-clustered bootstrap, one-sided. PASS = excess < 0 with p < 0.05 at h = 20 for N = 20 in
   BOTH 2015–2020 and 2021–2026, plus same sign in 2007–2014. Holm correction over the 3 N values.
 * Also reported: raw mean forward return (a short needs it negative after costs, not just excess).
+
+---
+## Addendum B — longer horizons for breadth and credit (written 2026-12-23, BEFORE running)
+Question: do breadth and credit deterioration predict lower SPY / QQQ returns over 3, 6 and 12 months?
+Stage 1–2 (1–20 sessions) found nothing; this tests the slower horizon those indicators are usually
+cited for. Single stocks are not used (market-level signals carry no cross-sectional information, and
+the 8 names are hindsight-selected).
+
+Targets: SPY (primary, Yahoo daily from 1993-01-29), QQQ (secondary, from 1999-03-10).
+Horizons: h = 63, 126, 252 sessions (20 kept for continuity). fwd_h = C[t+h]/O[t+1] - 1.
+Also: forward max drawdown over the h sessions (from the t+1 open).
+
+Signals (states; each evaluated over its own available history):
+  Breadth, constituent-based (2005+, survivorship-biased): B1 % above 200d < 50; B2 % above 50d < 50;
+    B3 A/D line < its 200-day SMA; B4 divergence = SPY within 2% of its 252-day high AND % above 50d < 50.
+  Breadth, point-in-time clean: B5 % of 9 sector ETFs above 200d < 50%; B6 same for 50d (1999+);
+    B7 RSP/SPY ratio < its 200-day SMA (2003+).
+  Credit: C1 BAA10Y 63-session change >= +0.50 pp; C2 BAA10Y > its 252-day SMA; C3 BAA10Y 20-session
+    change >= +0.15 pp (Phase-2 definition); C4 HYG/IEF < its 200-day SMA; C5 HYG/IEF < its 50-day SMA
+    (HYG from 2007). BAA10Y lagged 1 day for publication.
+  Reference: R1 SPY < 200-day SMA; R2 VIX/VIX3M >= 1; R3 SPY < 50-day SMA.
+
+Methods
+  Primary (STATE): mean fwd_h on state-ON days minus state-OFF days, over each signal's history.
+    Inference: circular block bootstrap of the daily (fwd_h, state) series with block length h
+    (2000 draws), one-sided p = P(diff >= 0). Overlapping windows make naive t-stats invalid.
+  Secondary (ONSET): first ON day after >= 20 OFF sessions; events whose windows overlap (< h apart) are
+    one EPISODE; bootstrap over episodes. n_episodes reported (n < 30 = anecdote).
+Pass criteria (all required)
+  1. STATE diff < 0 with BH q < 0.10 across all signal x horizon x target tests.
+  2. Same sign in both halves of the signal's own history (split at its midpoint date).
+  3. Walk-forward (expanding window, first OOS year after >= 10 years of signal history, yearly
+     re-selection by criterion 1 on prior data only): defensive rule "T-bills while any selected state
+     is ON, else SPY" beats SPY buy & hold on OOS Sharpe with block-bootstrap one-sided p < 0.10.
+  A short or put strategy additionally needs the RAW conditional mean fwd_h < 0.
+Power, stated in advance: SPY 12-month return SD ≈ 17%; with ~33 non-overlapping years and a state ON
+~30% of the time, SE(diff) ≈ 17% x sqrt(1/(0.3x33) + 1/(0.7x33)) ≈ 6.5 pp, so the minimum effect
+detectable with 80% power at one-sided 5% is ≈ 2.5 x 6.5 ≈ 16 pp of annual return. For 2005+ signals
+(~21 years) it is ≈ 20 pp. Smaller true effects will likely read as null.
