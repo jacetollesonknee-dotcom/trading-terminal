@@ -290,7 +290,7 @@ def test_run_names_the_restored_session_and_the_unread_earnings(monkeypatch, tmp
 
     y = _use(monkeypatch, FakeYahoo(daily, {BLANK}, hourly=hourly))
     monkeypatch.setattr(run, "EdgarClient", _Edgar)
-    monkeypatch.setattr(run, "AdjustedEPS", lambda max_fetch: type("A", (), {"budget": max_fetch, "close": lambda _s: None})())
+    monkeypatch.setattr(run, "AdjustedEPS", lambda max_fetch: type("A", (), {"budget": max_fetch, "save": lambda self, every_s=0: None, "close": lambda _s: None})())
     monkeypatch.setattr(run, "build_profile", lambda _a, _c: None)
     monkeypatch.setattr(run, "build_macro", lambda _d: None)
     monkeypatch.setattr(run, "update_sic", lambda _e, t, limit: {s: [s, "Software", "7372"] for s in t})

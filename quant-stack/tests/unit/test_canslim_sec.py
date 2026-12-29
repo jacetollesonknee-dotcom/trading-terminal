@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+import threading
+import time
 from datetime import UTC, date, datetime, timedelta
 from email.utils import format_datetime
 from pathlib import Path
@@ -195,3 +197,35 @@ def test_failed_industry_lookup_is_not_stored(tmp_path: Path, monkeypatch) -> No
 def test_the_scan_reads_up_to_3000_filings() -> None:
     assert "AdjustedEPS(max_fetch=3000)" in Path(run.__file__).read_text()
     assert adjusted_eps.CACHE_FILE.name == "adj_eps.json"
+
+
+def test_earnings_are_read_a_few_at_a_time_in_order_and_saved_as_they_come(tmp_path, monkeypatch):
+    monkeypatch.setattr(adjusted_eps, "CACHE_FILE", tmp_path / "adj.json")
+    adj = adjusted_eps.AdjustedEPS()
+    adj.cache, adj.dirty, adj._saved_at = {"1:a": {"eps": 1.0}}, True, time.monotonic() - 100
+    busy, top, lock = {"GOOG": 0, "all": 0}, {"GOOG": 0, "all": 0}, threading.Lock()
+
+    def slow(s, *_):
+        k = "GOOG" if s.startswith("GOOG") else None
+        with lock:
+            for x in filter(None, (k, "all")):
+                busy[x] += 1
+                top[x] = max(top[x], busy[x])
+        time.sleep(0.02)
+        with lock:
+            for x in filter(None, (k, "all")):
+                busy[x] -= 1
+        return Fundamentals(s)
+
+    class Edgar:
+        def cik(self, s):
+            return 1652044 if s.startswith("GOOG") else None
+
+    monkeypatch.setattr(run, "read_earnings", slow)
+    syms = ["GOOG", "A", "B", "GOOGL", "C", "D", "E"]
+    got = run.read_all_earnings(syms, Edgar(), adj, None)
+    assert list(got) == syms
+    assert all(got[s].symbol == s for s in syms)
+    assert 1 < top["all"] <= 4
+    assert top["GOOG"] == 1  # share classes of one company never read the same files at once
+    assert (tmp_path / "adj.json").exists()  # saved during the scan, not only at its end

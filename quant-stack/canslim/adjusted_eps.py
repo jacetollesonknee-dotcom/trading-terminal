@@ -27,6 +27,8 @@ from __future__ import annotations
 import html
 import json
 import re
+import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -146,12 +148,23 @@ class AdjustedEPS:
         self.cache: dict[str, dict[str, Any]] = json.loads(CACHE_FILE.read_text()) if CACHE_FILE.exists() else {}
         self.budget = max_fetch
         self.dirty = False
+        self._save_lock, self._saved_at = threading.Lock(), time.monotonic()
 
     def close(self) -> None:
-        if self.dirty:
-            CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
-            CACHE_FILE.write_text(json.dumps(self.cache, separators=(",", ":"), sort_keys=True))
+        self.save()
         self.http.close()
+
+    def save(self, every_s: float = 0.0) -> None:
+        """Keep what was read so far, at most once per ``every_s``: a scan that is cut off does not start over."""
+        with self._save_lock:
+            if not self.dirty or time.monotonic() - self._saved_at < every_s:
+                return
+            self.dirty = False
+            CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+            tmp = CACHE_FILE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(dict(self.cache), separators=(",", ":"), sort_keys=True))
+            tmp.replace(CACHE_FILE)
+            self._saved_at = time.monotonic()
 
     def _get(self, url: str) -> httpx.Response:
         return sec.get(self.http, url)

@@ -1,7 +1,8 @@
 """CAN SLIM for the research desk: run the engine, then hand its results to the desk.
 
-    python scripts/canslim_desk.py post              full scan after the close (the main run)
+    python scripts/canslim_desk.py post              full scan after the close, then grade the paper trades (the main run)
     python scripts/canslim_desk.py morning           reuse last night's scan; rescan only if it is out of date
+    python scripts/canslim_desk.py morning --full    pre-market scan with futures and gaps, then log the day's paper plans
     python scripts/canslim_desk.py tab               rebuild the tab from the last scan, no rescan
     python scripts/canslim_desk.py verdict NVDA      what CAN SLIM says about one stock, as JSON
     python scripts/canslim_desk.py gaps              IBD shows not reviewed yet
@@ -98,12 +99,17 @@ def main() -> int:
         return engine("ibd-add", *a.rest)
     if a.cmd == "engine":
         return engine(*a.rest)
+    full = "--full" in a.rest
     code = 0
     if a.cmd == "post":
         code = engine("run", "--session", "post")
-    elif a.cmd == "morning" and scan_date() < last_session().isoformat():
-        print(f"last scan is {scan_date() or 'missing'}; rescanning")
+        if not code and engine("paper-grade"):
+            print("[warn] the paper trades were not graded; the scan itself is fine")
+    elif a.cmd == "morning" and (full or scan_date() < last_session().isoformat()):
+        print(f"last scan is {scan_date() or 'missing'}; scanning")
         code = engine("run", "--session", "pre")
+        if not code and full and engine("paper-open"):
+            print("[warn] the day's paper plans were not logged; the scan itself is fine")
     return deliver(f"the scan stopped with code {code}" if code else None)
 
 

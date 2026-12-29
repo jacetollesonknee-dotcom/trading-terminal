@@ -12,7 +12,9 @@ import json
 import os
 import statistics
 import sys
+import threading
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, is_dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -159,12 +161,38 @@ def read_earnings(s: str, edgar: EdgarClient, adj: AdjustedEPS, av: AlphaVantage
         return Fundamentals(s, error=str(e), unread=sec.why_unread(e))
     apply_release_eps(f, adj, cik)
     if not f.adj_q_eps_yoy:
-        av.enrich(f)
+        with _AV_TURN:  # Alpha Vantage allows one call at a time
+            av.enrich(f)
         if f.adj_q_eps_yoy and len(f.adj_annual_growth) >= 3 and not f.error:
             f.unread = ""  # both rules can be judged on Alpha Vantage's adjusted EPS
     if f.error and f.adj_q_eps_yoy and not f.unread:
         f.error = None  # foreign filer rescued by adjusted EPS
     return f
+
+
+_AV_TURN = threading.Lock()
+
+
+def read_all_earnings(syms: list[str], edgar: EdgarClient, adj: AdjustedEPS, av: AlphaVantageEPS,
+                      workers: int = 4) -> dict[str, Fundamentals]:
+    """``read_earnings`` for every stock, a few at a time. ``sec`` still spaces the requests for all of them
+    together. Share classes of one company stay in one worker, since they share cache files."""
+    companies: dict[Any, list[str]] = {}
+    for s in syms:
+        try:
+            cik = edgar.cik(s)
+        except Exception:
+            cik = None
+        companies.setdefault(cik or s, []).append(s)
+
+    def one(group: list[str]) -> list[tuple[str, Fundamentals]]:
+        got = [(s, read_earnings(s, edgar, adj, av)) for s in group]
+        adj.save(every_s=60)
+        return got
+
+    with ThreadPoolExecutor(workers) as ex:
+        done = dict(x for g in ex.map(one, companies.values()) for x in g)
+    return {s: done[s] for s in syms}
 
 
 def data_alerts(idx: list[IndexStatus], idx_bars: dict[str, Bars], bars: dict[str, Bars],
@@ -360,11 +388,9 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         ibd_in = [t for t in ibd_tickers if t in techs]
         short_pool = sorted(shorts_raw, key=lambda s: rs[s])[: 20 if regime in SHORT_OK else 8]
         need_f = list(dict.fromkeys(ibd_in + ranked_syms + long_c[:max_fund] + short_pool))
-        funds: dict[str, Fundamentals] = {}
         av = AlphaVantageEPS(CACHE, os.environ.get("ALPHAVANTAGE_API_KEY"), budget=10)
         adj = AdjustedEPS(max_fetch=3000)
-        for s in need_f:
-            funds[s] = read_earnings(s, edgar, adj, av)
+        funds = read_all_earnings(need_f, edgar, adj, av)
     finally:
         edgar.close()
         with contextlib.suppress(Exception):
