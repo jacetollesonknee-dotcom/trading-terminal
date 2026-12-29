@@ -16,7 +16,7 @@ The whole CAN SLIM system as one more subagent on the desk, with its own **CAN S
 6. **Tab**: `python canslim_engine/patch_page.py "<Desk Command html>"`, and add `data/command/canslim.json` to the files the publish step sends. If the page's source is not in this folder, download the live page, patch that copy, and show the operator before publishing.
 7. **Schedule**: in the post-close job, `python scripts/canslim_desk.py post`; then the IBD check from the subagent file; then `python scripts/canslim_desk.py tab`. In the morning job, `python scripts/canslim_desk.py morning`, which reuses last night's scan and is quick. Do this step before the board is published. Optional: a separate job before the open with `morning --full`, which rescans with futures and pre-market gaps and logs the day's paper plans.
 8. **Tests**: `python -m pytest canslim_engine/tests -q`, then the desk's own tests.
-9. **Prove it**: run `post` once by hand, open the tab, and check that its date matches the last close. The first scan reads thousands of company filings from the SEC at a polite pace and can take 15 minutes or more; later scans reuse them. Give the scheduled job enough time.
+9. **Prove it**: run `post` once by hand, open the tab, and check that its date matches the last close. A full scan took 5 to 6 minutes in testing. The first one on a new computer reads more from the SEC, so give the scheduled job 20 minutes.
 
 If the scan fails, the tab keeps the last good numbers with a red "Engine failed" line, and the script exits with code 1. The desk's other jobs should carry on.
 
