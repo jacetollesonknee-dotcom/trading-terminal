@@ -44,7 +44,8 @@ def plan(desk: Path) -> list[tuple[Path | str, Path, bool]]:
         if f.is_file() and "__pycache__" not in f.parts:
             out.append((f, eng / f.relative_to(SRC), False))
     out += [(SRC / "ingestion" / n, eng / "ingestion" / n, False) for n in ("__init__.py", "_http.py", "schema.py", "yahoo_client.py")]
-    out += [(f, eng / "tests" / f.name, False) for f in sorted((SRC / "tests" / "unit").glob("test_canslim*.py"))]
+    tests = SRC / "tests" / "unit"
+    out += [(f, eng / "tests" / f.name, False) for f in (*sorted(tests.glob("test_canslim*.py")), *sorted(tests.glob("data_*.json")))]
     out += [(SRC / "reports" / "canslim" / n, eng / "reports" / "canslim" / n, False) for n in RESULTS]
     out += [(SRC / "reports" / "canslim" / n, eng / "reports" / "canslim" / n, True) for n in RECORDS]
     out += [(PKG / "patch_page.py", eng / "patch_page.py", False), (PKG / "tab" / "canslim_tab.js", eng / "tab" / "canslim_tab.js", False),

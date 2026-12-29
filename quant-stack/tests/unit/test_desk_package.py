@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 from datetime import date, datetime
 from pathlib import Path
 
@@ -80,3 +81,16 @@ def test_plan_stays_inside_the_desk_and_out_of_protected(tmp_path):
 )
 def test_last_session(now, want):
     assert load("canslim_desk", PKG / "scripts" / "canslim_desk.py").last_session(now) == want
+
+
+def test_plan_ships_the_files_its_tests_read(tmp_path):
+    ins = load("install", PKG / "install.py")
+    names = {dst.name for _, dst, _ in ins.plan(tmp_path)}
+    here = Path(__file__).parent
+    wanted = {
+        n
+        for f in here.glob("test_canslim*.py")
+        for n in re.findall(r"data_[\w.-]+\.json", f.read_text(encoding="utf-8"))
+    }
+    assert wanted
+    assert wanted <= names
