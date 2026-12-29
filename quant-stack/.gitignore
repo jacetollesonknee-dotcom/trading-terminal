@@ -54,3 +54,4 @@ memory/semantic/
 # Logs + audit
 logs/
 audit/*.jsonl
+reports/canslim/scan_all.json

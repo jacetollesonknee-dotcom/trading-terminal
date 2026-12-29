@@ -6,6 +6,7 @@ kept in the repo (public SEC data, tiny) and only missing tickers are fetched.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import re
 from pathlib import Path
@@ -20,12 +21,15 @@ def load_sic() -> dict[str, list[str]]:
 
 
 def update_sic(edgar: EdgarClient, tickers: list[str], limit: int = 4000) -> dict[str, list[str]]:
+    """The map with up to ``limit`` missing tickers looked up. A lookup SEC did not answer is not
+    stored (an empty industry would stick for good), so the next run asks again."""
     m = load_sic()
-    todo = [t for t in tickers if t not in m][:limit]
-    for t in todo:
-        name, ind, sic = edgar.profile(t)
-        m[t] = [name, ind, sic]
-    if todo:
+    new = {}
+    for t in [t for t in tickers if t not in m][:limit]:
+        with contextlib.suppress(Exception):
+            new[t] = list(edgar.lookup(t))
+    m |= new
+    if new:
         SIC_FILE.parent.mkdir(parents=True, exist_ok=True)
         SIC_FILE.write_text(json.dumps(m, separators=(",", ":"), sort_keys=True))
     return m

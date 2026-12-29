@@ -44,7 +44,7 @@ def _long_block(i: int, s: Scored, live: bool) -> list[str]:
             f"pivot **{b.pivot:,.2f}**; {'; '.join(b.notes) or 'no flags'}"
         )
     L.append(
-        f"- **Today:** close {t.close:,.2f} ({_f(t.change_pct, 2, True)}), vol {t.vol_ratio:.2f}x 50-day avg"
+        f"- **Today:** close {t.close:,.2f} ({_f(t.change_pct, 2, True)}), {f'vol {t.vol_ratio:.2f}x 50-day avg' if t.vol_ratio == t.vol_ratio else 'volume unknown'}"
         f"{f', breakout {t.breakout_date} on {t.breakout_vol_ratio:.2f}x' if t.breakout_date and t.breakout_vol_ratio else ''} | "
         f"21EMA {t.ema21:,.2f} / 50SMA {t.sma50:,.2f} / 200SMA {t.sma200:,.2f} "
         f"({'ideal stack, all rising' if t.ma_alignment else 'stack NOT ideal'}) | RSI {t.rsi14:.0f} | "
@@ -109,6 +109,10 @@ def render_markdown(r: dict[str, Any]) -> str:
         bits = [f"**{s.name}** - {s.state.value}"]
         if s.distribution_dates:
             bits.append("distribution: " + ", ".join(d.strftime("%m/%d") for d in s.distribution_dates))
+        if s.unsettled_dates:
+            bits.append("undecided, volume unknown: " + ", ".join(d.strftime("%m/%d") for d in s.unsettled_dates))
+        if s.unsettled_ftd:
+            bits.append(f"possible follow-through day {s.unsettled_ftd:%m/%d}, volume unknown")
         if s.rally_day:
             bits.append(f"rally attempt day {s.rally_day} off {s.rally_low:,.2f} low ({s.rally_low_date}); "
                         f"FTD needs >= +1.25% on higher volume, low must hold")

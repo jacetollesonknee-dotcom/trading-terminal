@@ -23,13 +23,27 @@ import numpy as np
 
 from canslim import ibd_log as ibdlog_mod
 from canslim import ledger as ledger_mod
+from canslim import sec
 from canslim.adjusted_eps import AdjustedEPS, build_profile
 from canslim.bars import Bars
 from canslim.dashboard import write as write_dashboard
-from canslim.data import drop_open_session, fetch_extended_quote, fetch_many
+from canslim.data import (
+    align,
+    drop_open_session,
+    fetch_extended_quote,
+    fetch_many,
+    gap_alerts,
+    sessions,
+)
 from canslim.features import setup_features
 from canslim.fundamentals import AlphaVantageEPS, EdgarClient, Fundamentals
-from canslim.indicators import ibd_style_rs_raw, percentile_ranks, ud_grade, up_down_volume_ratio
+from canslim.indicators import (
+    ibd_style_rs_raw,
+    percentile_ranks,
+    ud_grade,
+    up_down_volume_ratio,
+    vol_mean,
+)
 from canslim.macro import build as build_macro
 from canslim.market import (
     LONG_OK,
@@ -121,6 +135,9 @@ def apply_release_eps(f: Fundamentals, adj: AdjustedEPS, cik: int | None) -> Non
     if cik is None:
         return
     p = build_profile(adj, cik)
+    if p is not None and p.unread:
+        f.unread = f.unread or p.unread  # no verdict: GAAP stands in only when the company reports no adjusted EPS
+        return
     if p is None or not p.current or not p.q_yoy or p.q_yoy[-1] is None:
         if p is not None and not p.current:
             f.adj_source = "stale"  # newest release not parsed: keep GAAP rather than an old quarter
@@ -130,8 +147,44 @@ def apply_release_eps(f: Fundamentals, adj: AdjustedEPS, cik: int | None) -> Non
     if len(p.annual) == 3 and all(x is not None for x in p.annual):
         f.adj_annual_growth = [None, *p.annual]
     f.adj_source = f"company releases, {p.method}"
-    if f.error:
+    if f.error and not f.unread:
         f.error = None  # foreign filer rescued by its own releases
+
+
+def read_earnings(s: str, edgar: EdgarClient, adj: AdjustedEPS, av: AlphaVantageEPS) -> Fundamentals:
+    """C and A for one stock: the company's adjusted EPS, GAAP when it reports none, ``unread`` when SEC did not answer."""
+    try:
+        f, cik = edgar.fundamentals(s), edgar.cik(s)
+    except Exception as e:
+        return Fundamentals(s, error=str(e), unread=sec.why_unread(e))
+    apply_release_eps(f, adj, cik)
+    if not f.adj_q_eps_yoy:
+        av.enrich(f)
+        if f.adj_q_eps_yoy and len(f.adj_annual_growth) >= 3 and not f.error:
+            f.unread = ""  # both rules can be judged on Alpha Vantage's adjusted EPS
+    if f.error and f.adj_q_eps_yoy and not f.unread:
+        f.error = None  # foreign filer rescued by adjusted EPS
+    return f
+
+
+def data_alerts(idx: list[IndexStatus], idx_bars: dict[str, Bars], bars: dict[str, Bars],
+                funds: dict[str, Fundamentals]) -> list[str]:
+    """What this scan could not know: blank price sessions, and earnings SEC did not hand over."""
+    out = gap_alerts({n: idx_bars[s] for s, n in INDEXES.items()}, bars)
+    for x in idx:
+        if x.unsettled_dates:
+            n = len(x.unsettled_dates)
+            out.append(f"DATA: {x.name} fell on {', '.join(f'{d:%m/%d}' for d in x.unsettled_dates)} on unknown volume: "
+                       f"undecided, not cleared. Distribution days: {x.dd_count}, or up to {x.dd_count + n}.")
+        if x.unsettled_ftd:
+            out.append(f"DATA: {x.name} may have had a follow-through day on {x.unsettled_ftd:%m/%d}; its volume is unknown.")
+    unread = {s: f.unread for s, f in funds.items() if f.unread}
+    if unread:
+        why = ", ".join(f"{k} ({n})" for k, n in Counter(unread.values()).most_common(3))
+        names = ", ".join(list(unread)[:12]) + (f" and {len(unread) - 12} more" if len(unread) > 12 else "")
+        out.append(f"DATA: SEC filings could not be read for {len(unread)} of {len(funds)} stocks checked - {why}. They are "
+                   f"'earnings unverified', not judged on GAAP EPS: {names}")
+    return out
 
 
 def _load_backtest(out_dir: Path) -> dict[str, Any] | None:
@@ -190,6 +243,11 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
     edgar = EdgarClient(CACHE)
     universe = load_universe(universe_file) if universe_file else sec_listed(CACHE)
     ibd = ibd_focus(edgar) if use_ibd else []
+    if use_ibd:  # stocks added from IBD's website or other IBD videos, checked like the shows' stocks
+        from canslim import ibd_sources  # noqa: PLC0415
+
+        have = {x["ticker"] for x in ibd}
+        ibd += [x for x in ibd_sources.recent(out_dir, started.date()) if x["ticker"] not in have]
     ibd_tickers = list(dict.fromkeys(x["ticker"] for x in ibd))
     universe = list(dict.fromkeys(universe + ibd_tickers))
     idx_bars = fetch_many(list(INDEXES))
@@ -197,7 +255,8 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
     if missing:
         msg = f"index data unavailable: {missing}"
         raise RuntimeError(msg)
-    allbars = fetch_many(universe)
+    # a session both indexes have but a stock lacks is a gap in Yahoo's history, and the other way round below
+    allbars = fetch_many(universe, known=set.intersection(*(set(b.dates) for b in idx_bars.values())))
     # Intraday run: today's bar is incomplete. Keep it aside for live trigger checks
     # and run every rule on completed sessions only.
     live_today: dict[str, tuple[float, float, float]] = {}  # sym -> (last, volume so far, day high)
@@ -218,6 +277,7 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
     # indexes up to the stocks instead of dropping the stocks.
     last_dates = Counter(b.dates[-1] for b in allbars.values() if len(b))
     asof = last_dates.most_common(1)[0][0] if last_dates else idx_bars["^GSPC"].dates[-1]
+    idx_bars = align(idx_bars, [d for d in sessions(allbars.values()) if d <= asof])
     for s, b in list(idx_bars.items()):
         k = sum(1 for d in b.dates if d <= asof)
         idx_bars[s] = b.upto(k)
@@ -302,17 +362,9 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         need_f = list(dict.fromkeys(ibd_in + ranked_syms + long_c[:max_fund] + short_pool))
         funds: dict[str, Fundamentals] = {}
         av = AlphaVantageEPS(CACHE, os.environ.get("ALPHAVANTAGE_API_KEY"), budget=10)
-        adj = AdjustedEPS(max_fetch=900)
+        adj = AdjustedEPS(max_fetch=3000)
         for s in need_f:
-            try:
-                funds[s] = edgar.fundamentals(s)
-            except Exception as e:
-                funds[s] = Fundamentals(s, error=str(e))
-            apply_release_eps(funds[s], adj, edgar.cik(s))
-            if not funds[s].adj_q_eps_yoy:
-                av.enrich(funds[s])
-            if funds[s].error and funds[s].adj_q_eps_yoy:
-                funds[s].error = None  # foreign filer rescued by adjusted EPS
+            funds[s] = read_earnings(s, edgar, adj, av)
     finally:
         edgar.close()
         with contextlib.suppress(Exception):
@@ -412,10 +464,12 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
     alerts: list[str] = []
     if prev.get("regime") and prev["regime"] != regime.value:
         alerts.append(f"REGIME CHANGE: {prev['regime']} -> {regime.value}")
+    alerts += data_alerts(idx, idx_bars, bars, funds)
     if prev.get("last_bar") != asof.isoformat():
         for s in idx:
             for ev in s.events_today:
-                alerts.append(f"{s.name}: {ev.replace('_', ' ')} ({s.change_pct:+.2f}%, vol {s.volume_vs_prior_pct:+.0f}% vs prior)")
+                alerts.append(f"{s.name}: {ev.replace('_', ' ')} ({s.change_pct:+.2f}%, "
+                              + ("volume unknown)" if np.isnan(s.volume_vs_prior_pct) else f"vol {s.volume_vs_prior_pct:+.0f}% vs prior)"))
     prev_watch = set(prev.get("watch", []))
     for x in buyable:
         if x.tech and x.tech.status == "BREAKOUT":
@@ -447,6 +501,8 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
                 action = "consider profits (20-25% rule; hold 8 wks if +20% came within 3 wks of breakout)"
             elif t.close < t.sma50 and t.volume > 1.4 * t.avg_vol50:
                 action = "SELL signal - heavy-volume break of 50-day"
+            elif t.close < t.sma50 and np.isnan(t.volume):
+                action = "hold - below the 50-day on unknown volume: check whether it was a heavy-volume break"
             positions_report.append({"symbol": sym, "entry": entry, "close": t.close, "gain_pct": gain, "action": action})
             if action != "hold":
                 alerts.append(f"POSITION {sym}: {action} ({gain:+.1f}%)")
@@ -477,7 +533,7 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         for sym, b in bars.items():
             if len(b) < 60 or sym in listed_now:
                 continue
-            avg = float(np.mean(b.volume[-51:-1]))
+            avg = vol_mean(b.volume[-51:-1])
             vr = float(b.volume[-1] / avg) if avg else 0.0
             if not (b.close[-1] > b.close[-2] and vr >= 1.4 and b.close[-1] > float(np.max(b.close[-26:-1]))):
                 continue
@@ -549,6 +605,8 @@ def run(session: str, universe_file: Path | None, out_dir: Path, portfolio: floa
         "premarket": premarket, "positions": positions_report,
         "universe_size": len(universe), "scanned": len(techs), "portfolio": portfolio,
     }
+    (out_dir / "scan_all.json").write_text(json.dumps(
+        {s: {"status": str(t.status), "rs": rs.get(s)} for s, t in sorted(techs.items())}, separators=(",", ":")))
     stem = f"{asof.isoformat()}-{session}"
     (out_dir / f"{stem}.json").write_text(json.dumps(_jsonable(result), indent=1))
     md = render_markdown(result)
@@ -685,6 +743,40 @@ def write_handoff(out: Path, dash: dict[str, Any], plog: dict[str, Any]) -> Path
     return out / "HANDOFF.md"
 
 
+def _desk_cmd(a: argparse.Namespace) -> int:
+    """Commands the research desk uses (see desk_package/INSTALL.md)."""
+    from canslim import desk, evidence, ibd_sources  # noqa: PLC0415
+
+    out = DEFAULT_OUT
+    if a.cmd == "desk":
+        (out / "order_check.json").write_text(json.dumps(evidence.check(evidence.load_trades(out)), indent=1))
+        print(desk.write(out, live=not a.no_live))
+        print((out / "desk_note.md").read_text(encoding="utf-8"))
+    elif a.cmd == "verdict":
+        print(json.dumps(desk.lookup(out, a.ticker), indent=1, ensure_ascii=False))
+    elif a.cmd == "ibd-gaps":
+        dash = desk.load(out)
+        print(json.dumps(ibd_sources.coverage(out, ibdlog_mod.load(out / "ibd_log.json"),
+                                              weekly_through=desk.weekly_through(dash)), indent=1, ensure_ascii=False))
+    elif a.cmd == "ibd-add":
+        names = {t: call for t, _, call in (x.partition("=") for x in a.stock)}
+        d = ibd_sources.add(out, a.date, a.source, a.where, names)
+        print(f"{len(names)} stocks added from {a.where}; {len(d['names'])} on file. The next scan checks them.")
+    else:
+        from canslim import shorts  # noqa: PLC0415
+        from canslim.backtest import rs_by_date  # noqa: PLC0415
+
+        known = load_sic()
+        bars = {s: b for s, b in drop_open_session(fetch_many(sec_listed(CACHE), period="10y")).items() if len(b) >= 120}
+        ib = drop_open_session(fetch_many(list(INDEXES), period="10y"))
+        liquid = [s for s, b in bars.items() if len(b) > 301 and not is_fund(s, known)]
+        idx = [ib[s] for s in INDEXES]
+        d = shorts.run(bars, liquid, idx, rs_by_date(bars, idx[0].dates), workers=a.workers)
+        (out / "shorts.json").write_text(json.dumps({k: d[k] for k in ("rows", "meta")}, indent=1))
+        print(json.dumps(d["rows"][:3], indent=1))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m canslim")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -728,10 +820,24 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("paper-grade", help="grade today's predictions and paper trades (run after the post-market scan)")
     sub.add_parser("scan-review", help="print the scan funnel and today's missed volume breakouts")
     sub.add_parser("strategy-stats", help="recompute the per-rule return statistics from backtest_trades.json")
+    dk = sub.add_parser("desk", help="write desk.json, the research desk's top-5 feed (after a scan)")
+    dk.add_argument("--no-live", action="store_true", help="skip the FRED and show-feed checks")
+    vd = sub.add_parser("verdict", help="what CAN SLIM says about one stock in the last scan, as JSON")
+    vd.add_argument("ticker")
+    sub.add_parser("ibd-gaps", help="IBD shows not reviewed yet, and when the site and YouTube were last checked")
+    ia = sub.add_parser("ibd-add", help="add stocks seen on IBD's website or in an IBD video, so the next scan checks them")
+    ia.add_argument("--date", required=True, help="YYYY-MM-DD")
+    ia.add_argument("--source", required=True, choices=["site", "youtube"])
+    ia.add_argument("--where", required=True, help="page or video title")
+    ia.add_argument("--stock", action="append", default=[], help="TICKER=a few words, e.g. 'VIK=near a buy point'")
+    st = sub.add_parser("short-test", help="replay the short screen on past years (reports/canslim/shorts.json)")
+    st.add_argument("--workers", type=int, default=4)
     sub.add_parser("handoff", help="write HANDOFF.md (and handoffs/<date>.md) for tomorrow's morning run")
     a = ap.parse_args(argv)
     if a.cmd in ("paper-open", "paper-grade", "scan-review", "handoff"):
         return _tracking_cmd(a.cmd)
+    if a.cmd in ("desk", "verdict", "ibd-gaps", "ibd-add", "short-test"):
+        return _desk_cmd(a)
     if a.cmd == "restore-tracking":
         from canslim.dashboard import restore_tracking  # noqa: PLC0415
 

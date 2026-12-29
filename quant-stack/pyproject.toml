@@ -103,6 +103,8 @@ ignore = [
 # CAN SLIM engine: rule thresholds ARE the method (magic numbers are O'Neil's
 # published rules, documented in module docstrings); report code builds long
 # markdown lines; the CLI prints the report.
+# The research-desk package: standalone command-line scripts that print.
+"desk_package/**" = ["T201", "E501", "INP001", "PLR0911", "PLR0912", "PLR2004", "S603", "E402"]
 "canslim/**" = ["PLR2004", "E501", "N806", "RUF001", "RUF002", "RUF003", "PLR0911", "PLR0912", "PLR0915", "PLR0124"]
 "canslim/run.py" = ["PLR2004", "E501", "N806", "RUF001", "RUF002", "PLR0911", "PLR0912", "PLR0915", "T201"]
 

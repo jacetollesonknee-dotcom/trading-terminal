@@ -29,9 +29,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-import numpy as np
-
 from canslim.bars import Bars
+from canslim.indicators import vol_mean
 
 START_CASH = 100_000.0
 STOP, STOP_MAX, TARGET, HOLD = 0.07, 0.08, 0.20, 60
@@ -111,7 +110,8 @@ def open_day(log: dict[str, Any], dash: dict[str, Any], pre: dict[str, Any] | No
 
 
 def _trigger_today(b: Bars, pivot: float, top: float) -> tuple[bool, float]:
-    avg = float(np.mean(b.volume[-51:-1])) if len(b) > 51 else float(np.mean(b.volume[:-1]))
+    """(triggered, volume against the 50-day average); the ratio is NaN when today's volume is unknown."""
+    avg = vol_mean(b.volume[-51:-1]) if len(b) > 51 else vol_mean(b.volume[:-1])
     vr = float(b.volume[-1] / avg) if avg else 0.0
     return bool(pivot <= b.close[-1] <= top and vr >= 1.4), vr
 
@@ -148,9 +148,12 @@ def grade_day(log: dict[str, Any], day: str, regime_close: str, long_ok: bool,
             b = bars.get(sym)
             if b is not None and b.dates[-1].isoformat() == day:
                 hit, vr = _trigger_today(b, i["pivot"], i["zone_top"])
-                p["actual"] = "trigger" if hit else "no trigger"
-                p["vol_ratio"] = round(vr, 2)
                 p["close"] = round(float(b.close[-1]), 2)
+                if math.isnan(vr) and i["pivot"] <= b.close[-1] <= i["zone_top"]:
+                    p["actual"], p["correct"] = "unknown (no volume published for the session)", None
+                    continue
+                p["actual"] = "trigger" if hit else "no trigger"
+                p["vol_ratio"] = None if math.isnan(vr) else round(vr, 2)
                 p["correct"] = p["actual"] == p["predicted"]
     for pl in e["plans"]:
         b = bars.get(pl["symbol"])
@@ -159,7 +162,8 @@ def grade_day(log: dict[str, Any], day: str, regime_close: str, long_ok: bool,
             continue
         hit, vr = _trigger_today(b, pl["pivot"], pl["zone_top"])
         if not hit:
-            pl["status"] = f"not filled: trigger not met (close {b.close[-1]:.2f}, {vr:.2f}x volume)"
+            vol = "volume unknown" if math.isnan(vr) else f"{vr:.2f}x volume"
+            pl["status"] = f"not filled: trigger not met (close {b.close[-1]:.2f}, {vol})"
         elif not long_ok:
             pl["status"] = "not filled: market no longer in a confirmed uptrend at the close"
         else:
@@ -208,6 +212,8 @@ def settle_pending_dd(log: dict[str, Any], index_bars: dict[str, Bars], now: dat
             if b is None or k is None or index_volume_provisional(b.dates[k], now):
                 continue
             st = analyze_index(b.upto(k + 1), p["id"][3:])
+            if "DISTRIBUTION_DAY_PENDING" in st.events_today:
+                continue  # Yahoo has not published this session's volume, or the one before it
             p["actual"] = "yes" if "DISTRIBUTION_DAY" in st.events_today else "no"
             p["correct"] = p["actual"] == p["predicted"]
             p["settled_later"] = True

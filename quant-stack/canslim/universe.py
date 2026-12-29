@@ -13,9 +13,10 @@ import time
 from pathlib import Path
 
 import httpx
-import numpy as np
 
+from canslim import sec
 from canslim.bars import Bars
+from canslim.indicators import vol_mean
 
 _URL = "https://www.sec.gov/files/company_tickers_exchange.json"
 _UA = "quant-stack-canslim research bot (contact: operator@example.invalid)"
@@ -31,7 +32,8 @@ def sec_listed(cache: Path, ttl_s: float = 7 * 86400) -> list[str]:
         d = json.loads(f.read_text())
     else:
         cache.mkdir(parents=True, exist_ok=True)
-        d = httpx.get(_URL, headers={"User-Agent": _UA}, timeout=30).json()
+        with httpx.Client(headers={"User-Agent": _UA}, timeout=30) as http:
+            d = sec.get(http, _URL).json()
         f.write_text(json.dumps(d))
     out = []
     for _cik, _name, tic, exch in d["data"]:
@@ -48,7 +50,7 @@ def is_liquid(b: Bars) -> bool:
     if len(b) < 60:
         return False
     px = float(b.close[-1])
-    dv = float(np.mean(b.close[-50:] * b.volume[-50:]))
+    dv = vol_mean(b.close[-50:] * b.volume[-50:])
     return px >= MIN_PRICE and dv >= MIN_DOLLAR_VOL
 
 

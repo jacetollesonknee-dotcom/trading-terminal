@@ -138,11 +138,12 @@ def score_long(
 ) -> Scored:
     eps = f.latest_eps_yoy if f else None
     rev = f.latest_rev_yoy if f else None
-    c_ok: bool | None = None if f is None or f.error else bool(
+    unread = f.unread if f else ""  # SEC did not let us read the company's earnings: no verdict on C or A
+    c_ok: bool | None = None if f is None or f.error or unread else bool(
         eps is not None and eps >= 25 and (rev is None or rev >= 20 or f.accelerating)
     )
     a_ok: bool | None = None
-    if f is not None and not f.error:
+    if f is not None and not f.error and not unread:
         g3 = f.three_year_growth
         a_ok = len(g3) == 3 and all(x is not None and x >= 25 for x in g3)
     b = t.base
@@ -173,7 +174,9 @@ def score_long(
         entry = t.close
     reason = ""
     actionable = False
-    if c_ok is None:
+    if unread:
+        reason = f"earnings unverified (SEC filings could not be read: {unread}) - verify C/A before buying"
+    elif c_ok is None:
         reason = "earnings unverified (no SEC quarterly EPS - foreign filer?) - verify C/A before buying"
     elif c_ok is False:
         reason = f"fails C (current-quarter EPS, {f.eps_basis if f else 'n/a'})"

@@ -169,9 +169,18 @@ class YahooClient:
         period: YahooPeriod,
         interval: YahooInterval,
         events: str | None,
+        start: date | None = None,
     ) -> dict[str, Any]:
-        """One GET against /v8/finance/chart/{symbol}."""
+        """One GET against /v8/finance/chart/{symbol}.
+
+        ``start`` asks for everything from that day on instead of ``period``; Yahoo then
+        reports the close of the session before it as ``meta.chartPreviousClose``.
+        """
         params: dict[str, Any] = {"range": period, "interval": interval}
+        if start is not None:
+            first = datetime(start.year, start.month, start.day, tzinfo=UTC)
+            params = {"period1": int(first.timestamp()), "interval": interval,
+                      "period2": int(max(datetime.now(UTC), first + timedelta(days=1)).timestamp())}
         if events:
             params["events"] = events
         path = _CHART_PATH.format(symbol=symbol)
@@ -261,6 +270,21 @@ def _parse_bars(
             continue
         bars.append(bar)
     return bars
+
+
+def _days_without(result: dict[str, Any], field: str) -> set[date]:
+    """Days Yahoo lists (they have a timestamp) but gives no ``field`` value for.
+
+    ``_parse_bars`` skips a row without a close and reads a null volume as 0; callers that
+    must tell a blank session from a real one ask here.
+    """
+    quote = (result.get("indicators", {}).get("quote") or [{}])[0]
+    values = quote.get(field) or []
+    has: dict[date, bool] = {}
+    for i, ts in enumerate(result.get("timestamp") or []):
+        d = datetime.fromtimestamp(ts, tz=UTC).date()
+        has[d] = has.get(d, False) or _idx(values, i) is not None
+    return {d for d, ok in has.items() if not ok}
 
 
 def _parse_corp_actions(

@@ -12,6 +12,9 @@ Rules (documented so the operator can audit them):
   down day is ``DISTRIBUTION_DAY_PENDING`` (and a qualifying up day on day 4+ is
   ``FOLLOW_THROUGH_DAY_PENDING``): undecided, settled by the next run's final volume.
   Expires after 25 sessions, or once the index closes 5% above that day's close.
+  A session Yahoo left blank has no volume at all (NaN): a down day on it, or on the day
+  after it, is neither counted nor cleared but listed in ``unsettled_dates``, and a gain that
+  would need its volume to confirm a rally in ``unsettled_ftd``.
 * **Uptrend -> Under Pressure**: >= 5 active distribution days.
 * **Uptrend/Under Pressure -> Correction**: close >= 10% below the uptrend's peak
   close, OR >= 6 distribution days with the close below the 50-day SMA, OR a
@@ -43,7 +46,7 @@ from enum import StrEnum
 import numpy as np
 
 from canslim.bars import Bars
-from canslim.indicators import ema, sma
+from canslim.indicators import ema, sma, vol_sma
 
 DD_THRESHOLD = -0.002
 DD_EXPIRY_SESSIONS = 25
@@ -109,6 +112,8 @@ class IndexStatus:
     events_today: list[str] = field(default_factory=list)
     line_in_sand: float | None = None
     volume_provisional: bool = False
+    unsettled_dates: list[date] = field(default_factory=list)  # down days that may be distribution days: volume unknown
+    unsettled_ftd: date | None = None                          # a gain that may be a follow-through day: volume unknown
 
     @property
     def dd_count(self) -> int:
@@ -130,12 +135,17 @@ def analyze_index(bars: Bars, name: str, volume_provisional: bool = False) -> In
         msg = f"{bars.symbol}: need >= 230 daily bars, got {n}"
         raise ValueError(msg)
     e21, s50, s200 = ema(c, 21), sma(c, 50), sma(c, 200)
-    v50 = sma(v, 50)
+    v50 = vol_sma(v, 50)
+    blank = ~np.isfinite(v)              # days whose volume Yahoo never published
+    unknown = blank.copy()               # ... and days whose volume is compared with such a day's
+    unknown[1:] |= blank[:-1]
 
     start = 200
     uptrend = bool(c[start] > s50[start] > s200[start])
     state = "UP" if uptrend else "CORR"
     dds: list[int] = []
+    unsettled: list[int] = []
+    maybe_ftd: int | None = None
     peak_i = int(np.argmax(c[: start + 1]))
     rally_low_i = int(start - 20 + np.argmin(lo[start - 20 : start + 1]))
     day1: int | None = None
@@ -149,10 +159,14 @@ def analyze_index(bars: Bars, name: str, volume_provisional: bool = False) -> In
         events = []
         chg = c[i] / c[i - 1] - 1.0
         # expire distribution days
-        dds = [j for j in dds if i - j < DD_EXPIRY_SESSIONS and c[i] < c[j] * (1 + DD_EXPIRY_RALLY)]
-        vol_unknown = volume_provisional and i == n - 1
+        dds, unsettled = ([j for j in x if i - j < DD_EXPIRY_SESSIONS and c[i] < c[j] * (1 + DD_EXPIRY_RALLY)]
+                          for x in (dds, unsettled))
+        own_unknown = bool(blank[i]) or (volume_provisional and i == n - 1)
+        vol_unknown = own_unknown or bool(unknown[i])
         if chg <= DD_THRESHOLD and vol_unknown:
             events.append("DISTRIBUTION_DAY_PENDING")
+            if unknown[i]:
+                unsettled.append(i)
         elif chg <= DD_THRESHOLD and v[i] > v[i - 1]:
             dds.append(i)
             events.append("DISTRIBUTION_DAY")
@@ -191,6 +205,7 @@ def analyze_index(bars: Bars, name: str, volume_provisional: bool = False) -> In
                 if day1 is not None:
                     events.append("RALLY_ATTEMPT_FAILED")
                 rally_low_i = i
+                maybe_ftd = None
                 day1 = i if c[i] > c[i - 1] else None
             elif day1 is None and c[i] > c[i - 1]:
                 day1 = i
@@ -198,18 +213,20 @@ def analyze_index(bars: Bars, name: str, volume_provisional: bool = False) -> In
             if day1 is not None:
                 day_num = i - day1 + 1
                 half_day = bool(np.isfinite(v50[i - 1]) and v[i] < HALF_DAY_VOL * v50[i - 1])
-                # Partial volume can neither confirm a classic FTD nor pass for a half-day.
-                if vol_unknown and day_num >= FTD_MIN_DAY and chg >= min(FTD_MIN_GAIN, SPIRIT_MIN_GAIN):
-                    events.append("FOLLOW_THROUGH_DAY_PENDING")
                 classic = chg >= FTD_MIN_GAIN and v[i] > v[i - 1] and not vol_unknown
                 # IBD "follow-through in spirit": a holiday-shortened session can't
                 # match a full session's volume; IBD has accepted a strong gain there.
-                spirit = half_day and chg >= SPIRIT_MIN_GAIN and not vol_unknown
+                spirit = half_day and chg >= SPIRIT_MIN_GAIN and not own_unknown
+                # Partial volume can neither confirm a classic FTD nor pass for a half-day.
+                if vol_unknown and not spirit and day_num >= FTD_MIN_DAY and chg >= min(FTD_MIN_GAIN, SPIRIT_MIN_GAIN):
+                    events.append("FOLLOW_THROUGH_DAY_PENDING")
+                    if unknown[i]:
+                        maybe_ftd = i
                 if day_num >= FTD_MIN_DAY and (classic or spirit):
                     events.append("FOLLOW_THROUGH_DAY" if classic else "FOLLOW_THROUGH_DAY_IN_SPIRIT")
                     state = "UP"
                     ftd_origin = (rally_low_i, day1)
-                    dds = []
+                    dds, unsettled, maybe_ftd = [], [], None
                     peak_i = i
                     ftd_i = i
                     ftd_anchor_low = float(lo[rally_low_i])
@@ -282,7 +299,9 @@ def analyze_index(bars: Bars, name: str, volume_provisional: bool = False) -> In
         power_trend=power,
         events_today=events,
         line_in_sand=ftd_line if state in ("UP", "PRESS") else None,
-        volume_provisional=volume_provisional,
+        volume_provisional=volume_provisional or bool(unknown[last]),
+        unsettled_dates=[bars.dates[j] for j in unsettled],
+        unsettled_ftd=bars.dates[maybe_ftd] if in_corr and maybe_ftd is not None else None,
     )
 
 
@@ -305,7 +324,9 @@ def ftd_quality(
     if e21 is not None and np.isfinite(e21[i]):
         notes.append("closed above 21-day EMA" if c[i] > e21[i] else "closed BELOW 21-day EMA")
     gain = c[i] / c[i - 1] - 1
-    if v[i] <= v[i - 1]:
+    if not np.isfinite(v[i - 1]):
+        notes.append("prior session's volume unknown (blank at Yahoo)")
+    elif v[i] <= v[i - 1]:
         notes.append("FTD 'in spirit' - holiday-shortened session, volume below prior day")
     notes.append(
         "strong gain (>=1.7%)" if gain >= 0.017 else "modest gain (<1.7%) - lower-odds FTD"

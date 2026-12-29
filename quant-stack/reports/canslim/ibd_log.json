@@ -54,20 +54,20 @@
    {
     "ticker": "ETON",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column))",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "TENB",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "XBI",
@@ -228,11 +228,11 @@
    {
     "ticker": "PANW",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "HAS",
@@ -301,20 +301,20 @@
    {
     "ticker": "ELF",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column))",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "APH",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, stated in release))",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "PLTR",
@@ -338,29 +338,29 @@
    {
     "ticker": "EXEL",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago release))",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "HEI",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "GAAP vs adjusted EPS",
     "engine_verdict": "no",
     "engine_reason": "fails L (RS proxy 76 / RS line)",
     "suggested_reason": "GAAP vs adjusted EPS",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "TMO",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "AMGN",
@@ -374,11 +374,11 @@
    {
     "ticker": "XLV",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "ETF",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "SNOW",
@@ -429,29 +429,29 @@
    {
     "ticker": "CRWD",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column (split 1:4)))",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "ANT",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "no data / too new",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "CHYM",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "GAAP vs adjusted EPS",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, GAAP)",
     "suggested_reason": "GAAP vs adjusted EPS",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "S",
@@ -483,20 +483,20 @@
    {
     "ticker": "BUG",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "ETF",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "CIBR",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "ETF",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "SMH",
@@ -529,11 +529,11 @@
    {
     "ticker": "TPC",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, stated in release))",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "FROG",
@@ -584,29 +584,29 @@
    {
     "ticker": "ABNB",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "earnings unverified (no SEC quarterly EPS - foreign filer?) - verify C/A before buying",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "CBOE",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "HST",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "GAAP vs adjusted EPS",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, GAAP)",
     "suggested_reason": "GAAP vs adjusted EPS",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "TMO",
@@ -638,29 +638,29 @@
    {
     "ticker": "ANT",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "no data / too new",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "OKTA",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column))",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "MAR",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago release))",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "IGV",
@@ -720,11 +720,11 @@
    {
     "ticker": "QSR",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "CMG",
@@ -942,47 +942,47 @@
    {
     "ticker": "FFIV",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "other",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
     "suggested_reason": "other",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "A",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago release))",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "EXEL",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago release))",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "IBB",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "ETF",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "XBI",
     "ibd_call": "buyable now",
-    "reason": null,
+    "reason": "base read",
     "engine_verdict": "no",
     "engine_reason": "ETF",
     "suggested_reason": "base read",
-    "agree": true
+    "agree": false
    },
    {
     "ticker": "SMH",
@@ -1118,6 +1118,149 @@
     "engine_reason": "fails A (3-yr annual EPS growth, GAAP)",
     "suggested_reason": "GAAP vs adjusted EPS",
     "agree": false
+   }
+  ],
+  "engine_status": "Confirmed Uptrend",
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-22",
+  "ibd_status": "Confirmed uptrend (show: normal pullback after four up days, index between its 21- and 50-day lines; label not stated on air)",
+  "market_reason": null,
+  "stocks": [
+   {
+    "ticker": "GH",
+    "ibd_call": "watch (handle forming on trendline)",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": true
+   },
+   {
+    "ticker": "V",
+    "ibd_call": "early entry (handle downtrend break / 50-day rebound; formal buy point 449)",
+    "reason": "early entry",
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago release))",
+    "suggested_reason": null,
+    "agree": false
+   },
+   {
+    "ticker": "SPCX",
+    "engine_verdict": null,
+    "engine_reason": null,
+    "suggested_reason": null,
+    "ibd_call": "watch (handle forming)",
+    "agree": null
+   }
+  ],
+  "engine_status": "Confirmed Uptrend",
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-23",
+  "ibd_status": "Confirmed uptrend (show: encouraging bounce, but add exposure only once the indexes clear their 50- and 200-day lines; label not stated on air)",
+  "market_reason": null,
+  "stocks": [
+   {
+    "ticker": "CDNA",
+    "ibd_call": "not actionable (sell rules apply; undercut 50-day intraday)",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "CRWD",
+    "ibd_call": "watch (messy handle, entry 278.37 or a downtrend break)",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, adjusted (company releases, vs year-ago column (split 1:4)))",
+    "suggested_reason": null,
+    "agree": true
+   },
+   {
+    "ticker": "MCK",
+    "ibd_call": "early entry (trendline break inside a flat base)",
+    "reason": "early entry",
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, stated in release))",
+    "suggested_reason": null,
+    "agree": false
+   }
+  ],
+  "engine_status": "Confirmed Uptrend",
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-24",
+  "ibd_status": "Confirmed uptrend (show: S&P 500 back above its 50-day line, encouraging but not yet decisive; Nasdaq still under its 200-day; label not stated on air)",
+  "market_reason": null,
+  "stocks": [
+   {
+    "ticker": "AMZN",
+    "ibd_call": "watch (wants a move past about 275)",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": true
+   },
+   {
+    "ticker": "BIIB",
+    "ibd_call": "early entry (trendline of a three-weeks-tight)",
+    "reason": "early entry",
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": null,
+    "agree": false
+   },
+   {
+    "ticker": "GNRC",
+    "ibd_call": "early entry (short-term high in a bottoming base)",
+    "reason": "early entry",
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": null,
+    "agree": false
+   }
+  ],
+  "engine_status": "Confirmed Uptrend",
+  "market_agree": true
+ },
+ {
+  "date": "2026-12-28",
+  "ibd_status": "Confirmed uptrend (show: modest dip on a light holiday session, S&P 500 closed just above its 200-day line, Nasdaq still under its own; cautiously optimistic; label not stated on air)",
+  "market_reason": null,
+  "stocks": [
+   {
+    "ticker": "TRMD",
+    "ibd_call": "early entry (cleared an early entry inside a base, volume 8% above average)",
+    "reason": "early entry",
+    "engine_verdict": "no",
+    "engine_reason": "earnings unverified (no SEC quarterly EPS - foreign filer?) - verify C/A before buying",
+    "suggested_reason": "base read",
+    "agree": false
+   },
+   {
+    "ticker": "ANF",
+    "ibd_call": "watch (SwingTrader holding, testing its 2024 high)",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails A (3-yr annual EPS growth, GAAP)",
+    "suggested_reason": "GAAP vs adjusted EPS",
+    "agree": true
+   },
+   {
+    "ticker": "TMO",
+    "ibd_call": "watch (SwingTrader name at long-term resistance, has to break through)",
+    "reason": null,
+    "engine_verdict": "no",
+    "engine_reason": "fails C (current-quarter EPS, adjusted (company releases, vs year-ago column))",
+    "suggested_reason": null,
+    "agree": true
    }
   ],
   "engine_status": "Confirmed Uptrend",

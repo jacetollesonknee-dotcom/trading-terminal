@@ -28,6 +28,7 @@ from typing import Any
 import numpy as np
 
 from canslim.bars import Bars
+from canslim.indicators import vol_mean
 
 TRIGGER_VOL = 1.4
 ZONE = 0.05
@@ -97,9 +98,12 @@ def grade_row(r: dict[str, Any], b: Bars) -> None:
     piv, top = r["pivot"], r["buy_zone_top"]
     j = i0 + 1
     if r["status"] == "pending":
+        unknown = ""  # a close in the buy zone that may have been the trigger: its volume was never published
         while j < len(c):
             age = j - i0
-            avg = float(np.mean(v[max(0, j - 50): j])) if j > 0 else 0.0
+            avg = vol_mean(v[max(0, j - 50): j]) if j > 0 else 0.0
+            if piv <= c[j] <= top and not np.isfinite(v[j]):
+                unknown = f" (in the buy zone on {b.dates[j]}, volume unknown)"
             if piv <= c[j] <= top and avg > 0 and v[j] >= TRIGGER_VOL * avg:
                 r.update(status="open", triggered=True, trigger_date=b.dates[j].isoformat(), entry=round(float(c[j]), 2))
                 r["stop"], r["stop_max"] = round(c[j] * (1 - STOP), 2), round(c[j] * (1 - STOP_MAX), 2)
@@ -107,15 +111,15 @@ def grade_row(r: dict[str, Any], b: Bars) -> None:
                 j += 1
                 break
             if c[j] > top:
-                r.update(status="not_triggered", outcome="extended past buy zone without a 1.4x-volume trigger",
+                r.update(status="not_triggered", outcome="extended past buy zone without a 1.4x-volume trigger" + unknown,
                          exit_date=b.dates[j].isoformat())
                 return
             if c[j] < piv * (1 - BASE_FAIL):
-                r.update(status="not_triggered", outcome="base failed (closed >8% below pivot)",
+                r.update(status="not_triggered", outcome="base failed (closed >8% below pivot)" + unknown,
                          exit_date=b.dates[j].isoformat())
                 return
             if age >= EXPIRE_SESSIONS:
-                r.update(status="not_triggered", outcome="expired after 20 sessions", exit_date=b.dates[j].isoformat())
+                r.update(status="not_triggered", outcome="expired after 20 sessions" + unknown, exit_date=b.dates[j].isoformat())
                 return
             j += 1
         else:

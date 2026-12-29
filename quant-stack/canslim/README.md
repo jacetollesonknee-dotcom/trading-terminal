@@ -155,6 +155,21 @@ Create `reports/canslim/positions.json`:
 Each run then applies the 7-8% loss rule, the 20-25% profit-taking rule, and the
 heavy-volume break of the 50-day.
 
+## In the research desk
+
+`desk_package/` installs this whole engine into another project as one subagent with its own tab
+(see `desk_package/INSTALL.md`). The commands behind it:
+
+| Command | What it does |
+|---|---|
+| `python -m canslim desk` | writes `desk.json`: at most five trades, ranked half on today's setup and half on how past setups like it did |
+| `python -m canslim verdict TICKER` | what the last scan says about one stock, as JSON |
+| `python -m canslim ibd-gaps` | IBD shows not reviewed yet |
+| `python -m canslim ibd-add ...` | adds stocks seen on IBD's website or in a video, so the next scan checks them |
+| `python -m canslim short-test` | replays the short screen on past years (`shorts.json`) |
+
+The order never changes a rule, a verdict or a size: a stock that fails a rule is listed as "Not a buy" with conviction 0.
+
 ## Proxies and limits (read these)
 
 IBD's Composite, RS, Acc/Dist and Group ratings are proprietary. This engine

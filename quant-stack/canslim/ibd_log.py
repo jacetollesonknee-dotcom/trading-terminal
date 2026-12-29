@@ -14,6 +14,7 @@ Reason codes: ``GAAP vs adjusted EPS``, ``early entry``, ``base read``,
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -21,7 +22,12 @@ REASONS = ("GAAP vs adjusted EPS", "early entry", "base read", "FTD/distribution
 
 
 def load(path: Path) -> list[dict[str, Any]]:
-    return json.loads(path.read_text()) if path.exists() else []
+    """The stored rows, scored again: agreement depends only on what the row records, so a row
+    scored under an older reading of IBD's words corrects itself."""
+    rows: list[dict[str, Any]] = json.loads(path.read_text()) if path.exists() else []
+    for r in rows:
+        _score(r)
+    return rows
 
 
 def save(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -47,6 +53,8 @@ def suggest_reason(sc: Any) -> str | None:
     """Reason visible in the engine's own data for a strict-rule 'no' on an IBD name."""
     if sc is None:
         return "data error"
+    if sc.fund is not None and sc.fund.unread:
+        return "data error"  # SEC did not let the scan read the company's earnings
     if "fails C" in sc.reason or "fails A" in sc.reason:
         basis = sc.fund.eps_basis if sc.fund else ""
         return "GAAP vs adjusted EPS" if basis.startswith("GAAP") else None
@@ -100,13 +108,25 @@ def set_ibd_side(rows: list[dict[str, Any]], day: str, market: str | None, marke
     return rec
 
 
+_BUY = r"(?:buy(?:s|able|ing)?|bought|actionable|add(?:s|ed|ing)?|entry|entries)\b"
+_YES = re.compile(r"\b" + _BUY)
+# "not", "don't" and the like only turn a buy word around ("not yet buyable"); "buyable now, not extended" is a buy.
+_NO = re.compile(r"\b(?:avoid(?:s|ed|ing)?|sell(?:s|ing)?|sold|watch(?:es|ed|ing|list)?|no)\b"
+                 r"|\b(?:not|non|never|nothing|don['’]?t|isn['’]?t|can['’]?t)\b[^,;.]*?\b" + _BUY)
+
+
 def _ibd_says_buy(call: str | None) -> bool | None:
-    if not call:
+    """Whole words only: "no" is not in "buyable now". The call itself decides, and the detail in
+    brackets ("actionable (cup base, no handle)") is read only when the call has neither kind of word."""
+    if not call or not call.strip():
         return None
     c = call.lower()
-    if any(w in c for w in ("not actionable", "avoid", "sell", "watch", "no")):
-        return False
-    return any(w in c for w in ("buy", "actionable", "add", "entry"))
+    for text in (c.split("(", 1)[0], c):
+        if _NO.search(text):
+            return False
+        if _YES.search(text):
+            return True
+    return False
 
 
 def _score(rec: dict[str, Any]) -> None:

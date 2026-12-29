@@ -37,7 +37,19 @@ def _idea(s: Scored, lst: str) -> dict[str, Any]:
         "eps_basis": f.eps_basis if f else "", "next_earnings": (f.next_earnings_est or "") if f else "",
         "factors": " ".join(f"{k}{'✓' if v else ('✗' if v is False else '?')}" for k, v in s.factors.items()),
         "reason": s.reason, "notes": "; ".join(s.notes[:4]),
+        "rs_line_high": t.rs_line_new_high if t else None, "breakout_vol": _r(t.breakout_vol_ratio) if t else None,
     }
+
+
+def desk_pool(r: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every scored setup with 5 or more signals, for the research desk's ranking (``canslim.desk``)."""
+    out: dict[str, dict[str, Any]] = {}
+    groups = (("buy", r["buyable"]), ("watch", r["watchlist"]), ("screened", r.get("rejected", [])), ("screened", r.get("ranking", [])))
+    for lst, xs in groups:
+        for s in xs:
+            if lst != "screened" or s.score >= 5:
+                out.setdefault(s.symbol, _idea(s, lst))
+    return list(out.values())
 
 
 def _tracking(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
@@ -95,6 +107,7 @@ def build(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
     ideas = [_idea(s, "buy") for s in r["buyable"]] + [_idea(s, "watch") for s in r["watchlist"][:15]]
     ideas += [_idea(s, "screened") for s in r.get("rejected", [])[:15]]
     out["ideas"] = ideas
+    out["desk_pool"] = desk_pool(r)
     out["ranking"] = []
     for i, x in enumerate(r.get("ranking", []), 1):
         t, o, pl, z = x.tech, x.odds, x.plan, x.sizing
@@ -126,7 +139,8 @@ def build(r: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
     out["ibd"] = []
     for x in r.get("ibd_check", []):
         sc = x.get("scored")
-        row = {"symbol": x["ticker"], "show_date": str(x["date"]), "episode": x["episode"]}
+        row = {"symbol": x["ticker"], "show_date": str(x["date"]), "episode": x["episode"],
+               "source": x.get("source", "show"), "ibd_call": x.get("call")}
         if sc is not None:
             row |= {k: v for k, v in _idea(sc, "ibd").items() if k in (
                 "status", "pivot", "score", "rs", "factors", "reason", "close", "pct_from_pivot")}

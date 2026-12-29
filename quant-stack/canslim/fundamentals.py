@@ -22,6 +22,8 @@ from typing import Any
 
 import httpx
 
+from canslim import sec
+
 # SEC asks automated clients for a descriptive User-Agent. Generic on purpose.
 _UA = "quant-stack-canslim research bot (contact: operator@example.invalid)"
 _TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
@@ -61,6 +63,9 @@ class Fundamentals:
 
     adj_source: str = ""
     eps_derived: bool = False
+    # Why SEC's record of this company could not be read (rate limit, network error, filing budget);
+    # "" when it was. Earnings are then unverified: no pass or fail, on adjusted or GAAP EPS.
+    unread: str = ""
 
     @property
     def eps_basis(self) -> str:
@@ -113,10 +118,7 @@ class EdgarClient:
         f = self.cache / f"{key}.json"
         if f.exists() and time.time() - f.stat().st_mtime < ttl:
             return json.loads(f.read_text())
-        time.sleep(0.12)  # stay well under SEC's 10 req/s
-        r = self.http.get(url)
-        r.raise_for_status()
-        data = r.json()
+        data = sec.get(self.http, url).json()
         if slim is not None:
             data = slim(data)
         f.write_text(json.dumps(data))
@@ -128,21 +130,28 @@ class EdgarClient:
             self._tickers = {v["ticker"].upper(): int(v["cik_str"]) for v in raw.values()}
         return self._tickers.get(symbol.upper().replace(".", "-"))
 
-    def profile(self, symbol: str) -> tuple[str, str, str]:
+    def lookup(self, symbol: str) -> tuple[str, str, str]:
+        """(name, industry, SIC code); empty when SEC has no such company. Raises when SEC did not answer."""
         cik = self.cik(symbol)
         if cik is None:
             return "", "", ""
-        try:
-            d = self._cached_json(
-                f"subm_{cik}", _SUBM_URL.format(cik=cik), self.subm_ttl,
-                slim=lambda x: {k: x.get(k) for k in ("name", "sic", "sicDescription")},
-            )
-        except Exception:
-            return "", "", ""
+        d = self._cached_json(
+            f"subm_{cik}", _SUBM_URL.format(cik=cik), self.subm_ttl,
+            slim=lambda x: {k: x.get(k) for k in ("name", "sic", "sicDescription")},
+        )
         return d.get("name", ""), d.get("sicDescription", ""), str(d.get("sic", ""))
 
+    def profile(self, symbol: str) -> tuple[str, str, str]:
+        """``lookup``, or empty when it failed: for display only, never to be stored."""
+        try:
+            return self.lookup(symbol)
+        except Exception:
+            return "", "", ""
+
     def earnings_release_dates(self, symbol: str) -> list[str]:
-        """Filing dates of 8-K Item 2.02 (Results of Operations) - i.e. earnings releases."""
+        """Filing dates of 8-K Item 2.02 (Results of Operations) - i.e. earnings releases.
+
+        Raises when SEC did not answer, so an earnings date is never silently absent."""
         cik = self.cik(symbol)
         if cik is None:
             return []
@@ -154,7 +163,9 @@ class EdgarClient:
 
         try:
             return list(self._cached_json(f"er_{cik}", _SUBM_URL.format(cik=cik), 86400, slim=slim))
-        except Exception:
+        except Exception as e:
+            if sec.why_unread(e):
+                raise
             return []
 
     def next_earnings_estimate(self, symbol: str) -> tuple[str | None, str | None]:
@@ -182,6 +193,7 @@ class EdgarClient:
             )
         except Exception as e:
             f.error = f"EDGAR facts unavailable: {e}"
+            f.unread = sec.why_unread(e)
             return f
         gaap = raw.get("facts", {}).get("us-gaap", {})
         eps_q, eps_y = _series(gaap, EPS_TAGS, "USD/shares")
@@ -204,7 +216,10 @@ class EdgarClient:
             _growth(eps_y[years[i]], eps_y[years[i - 1]]) for i in range(1, len(years))
         ]
         f.roe_pct = _roe(gaap)
-        f.last_earnings, f.next_earnings_est = self.next_earnings_estimate(symbol)
+        try:
+            f.last_earnings, f.next_earnings_est = self.next_earnings_estimate(symbol)
+        except Exception as e:
+            f.unread = sec.why_unread(e)
         return f
 
 

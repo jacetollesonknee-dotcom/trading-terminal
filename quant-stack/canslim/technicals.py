@@ -26,7 +26,7 @@ from datetime import date
 import numpy as np
 
 from canslim.bars import Bars
-from canslim.indicators import Arr, ema, rsi, sma
+from canslim.indicators import Arr, ema, rsi, sma, vol_mean, vol_sma
 
 PIVOT_TICK = 0.10
 BUY_ZONE = 0.05
@@ -64,9 +64,9 @@ def find_base(b: Bars, e: int | None = None, bpw: int = 5) -> Base | None:
         e = len(c) - 1
     if e < wk(12):
         return None
-    v50 = sma(v[: e + 1], wk(10))
-    avg50 = float(v50[e]) if np.isfinite(v50[e]) else float(np.mean(v[max(0, e - wk(10) + 1) : e + 1]))
-    dry = bool(np.mean(v[e - wk(2) + 1 : e + 1]) < 0.85 * avg50)
+    v50 = vol_sma(v[: e + 1], wk(10))
+    avg50 = float(v50[e]) if np.isfinite(v50[e]) else vol_mean(v[max(0, e - wk(10) + 1) : e + 1])
+    dry = bool(vol_mean(v[e - wk(2) + 1 : e + 1]) < 0.85 * avg50)
 
     # ── High tight flag (checked first) ────────────────────────────────────
     w0 = max(0, e - wk(13))
@@ -137,7 +137,7 @@ def find_base(b: Bars, e: int | None = None, bpw: int = 5) -> Base | None:
             mid_close = (float(np.max(c[p : p + max(1, wk(0.6))])) + float(np.min(c[p : e + 1]))) / 2
             hlow_close = float(np.min(c[r : e + 1]))
             if rpk >= 0.85 * left_high and hdepth <= 0.15 and hlow_close > mid_close:
-                hv = float(np.mean(v[r : e + 1]))
+                hv = vol_mean(v[r : e + 1])
                 ex = [f"handle {(e - r) / bpw:.1f} wks, {hdepth * 100:.1f}% deep"]
                 if hv < avg50:
                     ex.append("volume dried up in handle")
@@ -206,8 +206,8 @@ def analyze_stock(b: Bars, bench: Bars, rs_raw: float, *, session: str) -> Stock
     n = len(c)
     t = n - 1
     e21, s50, s200 = ema(c, 21), sma(c, 50), sma(c, 200)
-    v50 = sma(v, 50)
-    avg50 = float(v50[t - 1]) if n > 51 else float(np.mean(v))
+    v50 = vol_sma(v, 50)
+    avg50 = float(v50[t - 1]) if n > 51 else vol_mean(v)
     r = rsi(c, 14)
     rl = rs_line(b, bench)
     w = min(252, n)
@@ -247,10 +247,13 @@ def analyze_stock(b: Bars, bench: Bars, rs_raw: float, *, session: str) -> Stock
                 status = "EXTENDED"
             elif vr >= BREAKOUT_VOL:
                 status = "BREAKOUT" if k == 0 else "IN_BUY_ZONE"
+            elif not np.isfinite(vr):  # volume unknown: neither a breakout nor a weak one
+                status = "ABOVE_PIVOT_NO_TRIGGER"
+                notes.append(f"closed above the pivot {b.dates[i]} on unknown volume (blank at Yahoo): breakout unconfirmed")
             else:
                 status = "WEAK_VOLUME_BREAKOUT"
                 notes.append(f"breakout volume only {vr:.2f}x avg (need >= {BREAKOUT_VOL}x)")
-            base, bo_date, bo_vol = bk, b.dates[i], vr
+            base, bo_date, bo_vol = bk, b.dates[i], vr if np.isfinite(vr) else None
             break
     if base is None:
         # A recent volume breakout that pulled back and is now back in the buy zone.
@@ -356,7 +359,7 @@ def analyze_short(b: Bars, bench: Bars) -> ShortSetup | None:
     if n < 300:
         return None
     s50, e21 = sma(c, 50), ema(c, 21)
-    v50 = sma(v, 50)
+    v50 = vol_sma(v, 50)
     pk = int(np.argmax(c[-252:])) + n - 252
     base_lo = float(np.min(lo[max(0, pk - 252) : pk])) if pk > 0 else float(lo[0])
     run = c[pk] / base_lo - 1
@@ -374,7 +377,7 @@ def analyze_short(b: Bars, bench: Bars) -> ShortSetup | None:
     # pattern heuristics
     rr = rsi(c, 14)
     pre = slice(max(0, pk - 15), pk + 1)
-    climax = bool(np.nanmax(rr[pre]) > 80 and np.max(v[pre]) >= 2.0 * v50[pk - 16])
+    climax = bool(np.nanmax(rr[pre]) > 80 and np.nanmax(v[pre]) >= 2.0 * v50[pk - 16])
     rs_hi = float(np.max(h[-15:]))
     pattern = "climax top" if climax else (
         "head-and-shoulders / late-stage base breakdown" if rs_hi < c[pk] * 0.95 else "breakdown from highs"

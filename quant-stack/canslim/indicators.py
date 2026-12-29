@@ -18,6 +18,22 @@ def sma(x: Arr, n: int) -> Arr:
     return out
 
 
+def vol_mean(v: Arr) -> float:
+    """Average volume over the days whose volume is known (NaN = unknown); NaN if none is."""
+    k = v[np.isfinite(v)]
+    return float(np.mean(k)) if len(k) else float("nan")
+
+
+def vol_sma(v: Arr, n: int) -> Arr:
+    """``sma`` for volume: each average uses the days in its window whose volume is known."""
+    known = np.isfinite(v)
+    if known.all():
+        return sma(v, n)
+    total, share = sma(np.where(known, v, 0.0), n), sma(known.astype(float), n)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(share > 0, total / share, np.nan)
+
+
 def ema(x: Arr, n: int) -> Arr:
     """Exponential moving average seeded with the first ``n``-period SMA."""
     out = np.full(len(x), np.nan)
@@ -69,14 +85,14 @@ def up_down_volume_ratio(close: Arr, volume: Arr, n: int = 50) -> float:
     """Sum of volume on up days / sum on down days over the last ``n`` sessions.
 
     IBD's classic Up/Down Volume ratio — used here as the *proxy* for the
-    Accumulation/Distribution Rating (which is proprietary).
+    Accumulation/Distribution Rating (which is proprietary). A day of unknown volume counts for neither.
     """
     if len(close) < n + 1:
         return float("nan")
     ch = np.diff(close[-(n + 1) :])
     v = volume[-n:]
-    up = float(np.sum(v[ch > 0]))
-    dn = float(np.sum(v[ch < 0]))
+    up = float(np.nansum(v[ch > 0]))
+    dn = float(np.nansum(v[ch < 0]))
     return up / dn if dn > 0 else float("inf")
 
 

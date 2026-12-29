@@ -29,7 +29,7 @@ import numpy as np
 
 from canslim.bars import Bars
 from canslim.features import setup_features
-from canslim.indicators import sma
+from canslim.indicators import sma, vol_sma
 from canslim.market import LONG_OK, analyze_index, combine
 from canslim.portfolio import COST
 from canslim.technicals import BREAKOUT_VOL, BUY_ZONE, find_base
@@ -153,8 +153,8 @@ def run_backtest(bars: dict[str, Bars], liquid: list[str], idx_bars: list[Bars],
     bench_pos = {d: k for k, d in enumerate(bench.dates)}
     for s in liquid:
         b = bars[s]
-        v50 = sma(b.volume, 50)
-        dv50 = sma(b.close * b.volume, 50)
+        v50 = vol_sma(b.volume, 50)
+        dv50 = vol_sma(b.close * b.volume, 50)
         last_exit = -1
         for i in range(260, len(b) - 1):
             d = b.dates[i]

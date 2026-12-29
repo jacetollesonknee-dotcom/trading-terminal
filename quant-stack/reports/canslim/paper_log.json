@@ -648,8 +648,9 @@
      "text": "Nasdaq Composite distribution day today",
      "predicted": "no",
      "basis": "futures +0.42% pre-market",
-     "actual": "pending (index volume not final)",
-     "correct": null
+     "actual": "no",
+     "correct": true,
+     "settled_later": true
     },
     {
      "id": "line:S&P 500",
@@ -666,8 +667,9 @@
      "text": "S&P 500 distribution day today",
      "predicted": "no",
      "basis": "futures +0.55% pre-market",
-     "actual": "pending (index volume not final)",
-     "correct": null
+     "actual": "no",
+     "correct": true,
+     "settled_later": true
     },
     {
      "id": "trig:HEI",
@@ -958,8 +960,8 @@
    ],
    "graded": true,
    "score": {
-    "correct": 15,
-    "graded": 15,
+    "correct": 17,
+    "graded": 17,
     "pct": 100.0
    },
    "regime_close": "Confirmed Uptrend"
@@ -981,8 +983,8 @@
      "kind": "market",
      "text": "Market status at the close: Confirmed Uptrend",
      "predicted": "Confirmed Uptrend",
-     "actual": null,
-     "correct": null
+     "actual": "Confirmed Uptrend",
+     "correct": true
     },
     {
      "id": "line:Nasdaq Composite",
@@ -990,8 +992,8 @@
      "text": "Nasdaq Composite closes above its line in the sand 23,585.80",
      "predicted": "yes",
      "level": 23585.8,
-     "actual": null,
-     "correct": null
+     "actual": "yes",
+     "correct": true
     },
     {
      "id": "dd:Nasdaq Composite",
@@ -999,8 +1001,9 @@
      "text": "Nasdaq Composite distribution day today",
      "predicted": "yes",
      "basis": "futures -1.38% pre-market",
-     "actual": null,
-     "correct": null
+     "actual": "no",
+     "correct": false,
+     "settled_later": true
     },
     {
      "id": "line:S&P 500",
@@ -1008,8 +1011,8 @@
      "text": "S&P 500 closes above its line in the sand 7,182.78",
      "predicted": "yes",
      "level": 7182.78,
-     "actual": null,
-     "correct": null
+     "actual": "yes",
+     "correct": true
     },
     {
      "id": "dd:S&P 500",
@@ -1017,96 +1020,119 @@
      "text": "S&P 500 distribution day today",
      "predicted": "no",
      "basis": "futures -0.49% pre-market",
-     "actual": null,
-     "correct": null
+     "actual": "no",
+     "correct": true,
+     "settled_later": true
     },
     {
      "id": "trig:PLTR",
      "kind": "trigger",
      "text": "PLTR triggers today (close 213.04-223.69 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.79,
+     "close": 205.75
     },
     {
      "id": "trig:HEI",
      "kind": "trigger",
      "text": "HEI triggers today (close 373.89-392.58 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.86,
+     "close": 346.01
     },
     {
      "id": "trig:REPL",
      "kind": "trigger",
      "text": "REPL triggers today (close 23.64-24.82 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.44,
+     "close": 23.44
     },
     {
      "id": "trig:MAX",
      "kind": "trigger",
      "text": "MAX triggers today (close 14.66-15.39 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.54,
+     "close": 13.81
     },
     {
      "id": "trig:RELY",
      "kind": "trigger",
      "text": "RELY triggers today (close 28.10-29.51 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.82,
+     "close": 26.47
     },
     {
      "id": "trig:ARQT",
      "kind": "trigger",
      "text": "ARQT triggers today (close 34.90-36.65 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.47,
+     "close": 33.76
     },
     {
      "id": "trig:LFST",
      "kind": "trigger",
      "text": "LFST triggers today (close 15.40-16.17 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.4,
+     "close": 14.84
     },
     {
      "id": "trig:BBIO",
      "kind": "trigger",
      "text": "BBIO triggers today (close 93.52-98.20 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.64,
+     "close": 88.78
     },
     {
      "id": "trig:UFPT",
      "kind": "trigger",
      "text": "UFPT triggers today (close 342.21-359.32 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.76,
+     "close": 325.87
     },
     {
      "id": "trig:CRL",
      "kind": "trigger",
      "text": "CRL triggers today (close 379.73-398.72 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.4,
+     "close": 348.38
     },
     {
      "id": "trig:PRVA",
      "kind": "trigger",
      "text": "PRVA triggers today (close 27.81-29.20 on >= 1.4x volume)",
      "predicted": "no trigger",
-     "actual": null,
-     "correct": null
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.8,
+     "close": 26.76
     }
    ],
    "ideas": [
@@ -1251,7 +1277,7 @@
      "tier": "STARTER",
      "size_pct": 4.0,
      "shares": 18,
-     "status": "planned"
+     "status": "not filled: trigger not met (close 205.75, 0.79x volume)"
     },
     {
      "symbol": "HEI",
@@ -1260,6 +1286,1182 @@
      "tier": "STARTER",
      "size_pct": 3.7,
      "shares": 9,
+     "status": "not filled: trigger not met (close 346.01, 0.86x volume)"
+    }
+   ],
+   "graded": true,
+   "score": {
+    "correct": 15,
+    "graded": 16,
+    "pct": 93.8
+   },
+   "regime_close": "Confirmed Uptrend"
+  },
+  {
+   "date": "2026-12-23",
+   "logged_at": "2026-12-23T13:59:41.516317+00:00",
+   "logged_before_open": true,
+   "data_through": "2026-12-22",
+   "regime_am": "Confirmed Uptrend",
+   "long_allowed": true,
+   "futures": {
+    "ES=F": 0.027087424663108095,
+    "NQ=F": -0.2184112603138666
+   },
+   "predictions": [
+    {
+     "id": "regime",
+     "kind": "market",
+     "text": "Market status at the close: Confirmed Uptrend",
+     "predicted": "Confirmed Uptrend",
+     "actual": "Confirmed Uptrend",
+     "correct": true
+    },
+    {
+     "id": "line:Nasdaq Composite",
+     "kind": "market",
+     "text": "Nasdaq Composite closes above its line in the sand 23,585.80",
+     "predicted": "yes",
+     "level": 23585.8,
+     "actual": "yes",
+     "correct": true
+    },
+    {
+     "id": "dd:Nasdaq Composite",
+     "kind": "market",
+     "text": "Nasdaq Composite distribution day today",
+     "predicted": "no",
+     "basis": "futures -0.22% pre-market",
+     "actual": "no",
+     "correct": true,
+     "settled_later": true
+    },
+    {
+     "id": "line:S&P 500",
+     "kind": "market",
+     "text": "S&P 500 closes above its line in the sand 7,182.78",
+     "predicted": "yes",
+     "level": 7182.78,
+     "actual": "yes",
+     "correct": true
+    },
+    {
+     "id": "dd:S&P 500",
+     "kind": "market",
+     "text": "S&P 500 distribution day today",
+     "predicted": "no",
+     "basis": "futures +0.03% pre-market",
+     "actual": "no",
+     "correct": true,
+     "settled_later": true
+    },
+    {
+     "id": "trig:PLTR",
+     "kind": "trigger",
+     "text": "PLTR triggers today (close 213.04-223.69 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.78,
+     "close": 207.83
+    },
+    {
+     "id": "trig:RELY",
+     "kind": "trigger",
+     "text": "RELY triggers today (close 26.82-28.16 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.86,
+     "close": 27.39
+    },
+    {
+     "id": "trig:ARQT",
+     "kind": "trigger",
+     "text": "ARQT triggers today (close 34.90-36.65 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.41,
+     "close": 33.64
+    },
+    {
+     "id": "trig:LFST",
+     "kind": "trigger",
+     "text": "LFST triggers today (close 15.34-16.11 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.54,
+     "close": 14.96
+    },
+    {
+     "id": "trig:NSIT",
+     "kind": "trigger",
+     "text": "NSIT triggers today (close 177.07-185.92 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.61,
+     "close": 172.36
+    },
+    {
+     "id": "trig:BBIO",
+     "kind": "trigger",
+     "text": "BBIO triggers today (close 93.52-98.20 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.39,
+     "close": 88.79
+    },
+    {
+     "id": "trig:CRL",
+     "kind": "trigger",
+     "text": "CRL triggers today (close 379.73-398.72 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.5,
+     "close": 352.73
+    },
+    {
+     "id": "trig:UFPT",
+     "kind": "trigger",
+     "text": "UFPT triggers today (close 342.21-359.32 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.74,
+     "close": 318.57
+    },
+    {
+     "id": "trig:VAC",
+     "kind": "trigger",
+     "text": "VAC triggers today (close 128.57-135.00 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 1.02,
+     "close": 123.33
+    },
+    {
+     "id": "trig:PRVA",
+     "kind": "trigger",
+     "text": "PRVA triggers today (close 27.81-29.20 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.63,
+     "close": 26.47
+    }
+   ],
+   "ideas": [
+    {
+     "symbol": "PLTR",
+     "class": "ready",
+     "pivot": 213.04,
+     "zone_top": 223.69,
+     "tier": "STARTER",
+     "size_pct": 4.0,
+     "shares": 18,
+     "p_target": null,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "RELY",
+     "class": "ranked",
+     "pivot": 26.82,
+     "zone_top": 28.16,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 25.4,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "ARQT",
+     "class": "ranked",
+     "pivot": 34.9,
+     "zone_top": 36.65,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 24.6,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "LFST",
+     "class": "ranked",
+     "pivot": 15.34,
+     "zone_top": 16.11,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 23.4,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "NSIT",
+     "class": "ranked",
+     "pivot": 177.07,
+     "zone_top": 185.92,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.9,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "BBIO",
+     "class": "ranked",
+     "pivot": 93.52,
+     "zone_top": 98.2,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.9,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "CRL",
+     "class": "ranked",
+     "pivot": 379.73,
+     "zone_top": 398.72,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 19.7,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "UFPT",
+     "class": "ranked",
+     "pivot": 342.21,
+     "zone_top": 359.32,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 18.9,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "VAC",
+     "class": "ranked",
+     "pivot": 128.57,
+     "zone_top": 135.0,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 18.4,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "PRVA",
+     "class": "ranked",
+     "pivot": 27.81,
+     "zone_top": 29.2,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 18.4,
+     "premarket": null,
+     "predicted": "no trigger"
+    }
+   ],
+   "plans": [
+    {
+     "symbol": "PLTR",
+     "pivot": 213.04,
+     "zone_top": 223.69,
+     "tier": "STARTER",
+     "size_pct": 4.0,
+     "shares": 18,
+     "status": "not filled: trigger not met (close 207.83, 0.78x volume)"
+    }
+   ],
+   "graded": true,
+   "score": {
+    "correct": 15,
+    "graded": 15,
+    "pct": 100.0
+   },
+   "regime_close": "Confirmed Uptrend"
+  },
+  {
+   "date": "2026-12-24",
+   "logged_at": "2026-12-24T13:51:34.514599+00:00",
+   "logged_before_open": true,
+   "data_through": "2026-12-23",
+   "regime_am": "Confirmed Uptrend",
+   "long_allowed": true,
+   "futures": {
+    "ES=F": 0.17805549956326772,
+    "NQ=F": 0.03375677356312057
+   },
+   "predictions": [
+    {
+     "id": "regime",
+     "kind": "market",
+     "text": "Market status at the close: Confirmed Uptrend",
+     "predicted": "Confirmed Uptrend",
+     "actual": "Confirmed Uptrend",
+     "correct": true
+    },
+    {
+     "id": "line:Nasdaq Composite",
+     "kind": "market",
+     "text": "Nasdaq Composite closes above its line in the sand 23,585.80",
+     "predicted": "yes",
+     "level": 23585.8,
+     "actual": "yes",
+     "correct": true
+    },
+    {
+     "id": "dd:Nasdaq Composite",
+     "kind": "market",
+     "text": "Nasdaq Composite distribution day today",
+     "predicted": "no",
+     "basis": "futures +0.03% pre-market",
+     "actual": "no",
+     "correct": true,
+     "settled_later": true
+    },
+    {
+     "id": "line:S&P 500",
+     "kind": "market",
+     "text": "S&P 500 closes above its line in the sand 7,182.78",
+     "predicted": "yes",
+     "level": 7182.78,
+     "actual": "yes",
+     "correct": true
+    },
+    {
+     "id": "dd:S&P 500",
+     "kind": "market",
+     "text": "S&P 500 distribution day today",
+     "predicted": "no",
+     "basis": "futures +0.18% pre-market",
+     "actual": "no",
+     "correct": true,
+     "settled_later": true
+    },
+    {
+     "id": "trig:PLTR",
+     "kind": "trigger",
+     "text": "PLTR triggers today (close 213.04-223.69 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.34,
+     "close": 208.16
+    },
+    {
+     "id": "trig:RELY",
+     "kind": "trigger",
+     "text": "RELY triggers today (close 28.10-29.51 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.62,
+     "close": 27.39
+    },
+    {
+     "id": "trig:MAX",
+     "kind": "trigger",
+     "text": "MAX triggers today (close 14.66-15.39 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.12,
+     "close": 13.88
+    },
+    {
+     "id": "trig:ARQT",
+     "kind": "trigger",
+     "text": "ARQT triggers today (close 34.90-36.65 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.13,
+     "close": 33.67
+    },
+    {
+     "id": "trig:NSIT",
+     "kind": "trigger",
+     "text": "NSIT triggers today (close 177.07-185.92 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.1,
+     "close": 172.72
+    },
+    {
+     "id": "trig:BBIO",
+     "kind": "trigger",
+     "text": "BBIO triggers today (close 93.52-98.20 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.25,
+     "close": 89.45
+    },
+    {
+     "id": "trig:UFPT",
+     "kind": "trigger",
+     "text": "UFPT triggers today (close 342.21-359.32 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.29,
+     "close": 322.24
+    },
+    {
+     "id": "trig:MOH",
+     "kind": "trigger",
+     "text": "MOH triggers today (close 214.93-225.68 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.28,
+     "close": 228.87
+    },
+    {
+     "id": "trig:ICLR",
+     "kind": "trigger",
+     "text": "ICLR triggers today (close 219.14-230.10 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.13,
+     "close": 215.32
+    },
+    {
+     "id": "trig:CRL",
+     "kind": "trigger",
+     "text": "CRL triggers today (close 379.73-398.72 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.25,
+     "close": 360.28
+    }
+   ],
+   "ideas": [
+    {
+     "symbol": "PLTR",
+     "class": "ready",
+     "pivot": 213.04,
+     "zone_top": 223.69,
+     "tier": "STARTER",
+     "size_pct": 4.0,
+     "shares": 18,
+     "p_target": null,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "RELY",
+     "class": "ranked",
+     "pivot": 28.1,
+     "zone_top": 29.51,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 26.6,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "MAX",
+     "class": "ranked",
+     "pivot": 14.66,
+     "zone_top": 15.39,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 25.9,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "ARQT",
+     "class": "ranked",
+     "pivot": 34.9,
+     "zone_top": 36.65,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 24.4,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "NSIT",
+     "class": "ranked",
+     "pivot": 177.07,
+     "zone_top": 185.92,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.6,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "BBIO",
+     "class": "ranked",
+     "pivot": 93.52,
+     "zone_top": 98.2,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.5,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "UFPT",
+     "class": "ranked",
+     "pivot": 342.21,
+     "zone_top": 359.32,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 21.1,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "MOH",
+     "class": "ranked",
+     "pivot": 214.93,
+     "zone_top": 225.68,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 20.3,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "ICLR",
+     "class": "ranked",
+     "pivot": 219.14,
+     "zone_top": 230.1,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 19.5,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "CRL",
+     "class": "ranked",
+     "pivot": 379.73,
+     "zone_top": 398.72,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 19.3,
+     "premarket": null,
+     "predicted": "no trigger"
+    }
+   ],
+   "plans": [
+    {
+     "symbol": "PLTR",
+     "pivot": 213.04,
+     "zone_top": 223.69,
+     "tier": "STARTER",
+     "size_pct": 4.0,
+     "shares": 18,
+     "status": "not filled: trigger not met (close 208.16, 0.34x volume)"
+    }
+   ],
+   "graded": true,
+   "score": {
+    "correct": 15,
+    "graded": 15,
+    "pct": 100.0
+   },
+   "regime_close": "Confirmed Uptrend"
+  },
+  {
+   "date": "2026-12-28",
+   "logged_at": "2026-12-28T13:59:55.259016+00:00",
+   "logged_before_open": true,
+   "data_through": "2026-12-24",
+   "regime_am": "Confirmed Uptrend",
+   "long_allowed": true,
+   "futures": {
+    "ES=F": -0.5304066450945721,
+    "NQ=F": -0.8559554337253528
+   },
+   "predictions": [
+    {
+     "id": "regime",
+     "kind": "market",
+     "text": "Market status at the close: Confirmed Uptrend",
+     "predicted": "Confirmed Uptrend",
+     "actual": "Confirmed Uptrend",
+     "correct": true
+    },
+    {
+     "id": "line:Nasdaq Composite",
+     "kind": "market",
+     "text": "Nasdaq Composite closes above its line in the sand 23,585.80",
+     "predicted": "yes",
+     "level": 23585.8,
+     "actual": "yes",
+     "correct": true
+    },
+    {
+     "id": "dd:Nasdaq Composite",
+     "kind": "market",
+     "text": "Nasdaq Composite distribution day today",
+     "predicted": "yes",
+     "basis": "futures -0.86% pre-market",
+     "actual": "pending (index volume not final)",
+     "correct": null
+    },
+    {
+     "id": "line:S&P 500",
+     "kind": "market",
+     "text": "S&P 500 closes above its line in the sand 7,182.78",
+     "predicted": "yes",
+     "level": 7182.78,
+     "actual": "yes",
+     "correct": true
+    },
+    {
+     "id": "dd:S&P 500",
+     "kind": "market",
+     "text": "S&P 500 distribution day today",
+     "predicted": "yes",
+     "basis": "futures -0.53% pre-market",
+     "actual": "pending (index volume not final)",
+     "correct": null
+    },
+    {
+     "id": "trig:PLTR",
+     "kind": "trigger",
+     "text": "PLTR triggers today (close 213.04-223.69 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.53,
+     "close": 206.82
+    },
+    {
+     "id": "trig:TVTX",
+     "kind": "trigger",
+     "text": "TVTX triggers today (close 61.72-64.81 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.43,
+     "close": 58.16
+    },
+    {
+     "id": "trig:MAX",
+     "kind": "trigger",
+     "text": "MAX triggers today (close 15.16-15.92 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.4,
+     "close": 13.45
+    },
+    {
+     "id": "trig:ARQT",
+     "kind": "trigger",
+     "text": "ARQT triggers today (close 34.90-36.65 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.37,
+     "close": 33.27
+    },
+    {
+     "id": "trig:NSIT",
+     "kind": "trigger",
+     "text": "NSIT triggers today (close 177.07-185.92 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.45,
+     "close": 175.91
+    },
+    {
+     "id": "trig:BBIO",
+     "kind": "trigger",
+     "text": "BBIO triggers today (close 93.52-98.20 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.66,
+     "close": 86.28
+    },
+    {
+     "id": "trig:ICLR",
+     "kind": "trigger",
+     "text": "ICLR triggers today (close 219.14-230.10 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.25,
+     "close": 215.68
+    },
+    {
+     "id": "trig:SLDE",
+     "kind": "trigger",
+     "text": "SLDE triggers today (close 27.64-29.02 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.87,
+     "close": 26.32
+    },
+    {
+     "id": "trig:CRL",
+     "kind": "trigger",
+     "text": "CRL triggers today (close 379.73-398.72 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.52,
+     "close": 361.4
+    },
+    {
+     "id": "trig:PTGX",
+     "kind": "trigger",
+     "text": "PTGX triggers today (close 160.91-168.96 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": "no trigger",
+     "correct": true,
+     "vol_ratio": 0.7,
+     "close": 149.41
+    }
+   ],
+   "ideas": [
+    {
+     "symbol": "PLTR",
+     "class": "ready",
+     "pivot": 213.04,
+     "zone_top": 223.69,
+     "tier": "STARTER",
+     "size_pct": 4.0,
+     "shares": 18,
+     "p_target": null,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "TVTX",
+     "class": "ranked",
+     "pivot": 61.72,
+     "zone_top": 64.81,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 27.4,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "MAX",
+     "class": "ranked",
+     "pivot": 15.16,
+     "zone_top": 15.92,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 25.5,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "ARQT",
+     "class": "ranked",
+     "pivot": 34.9,
+     "zone_top": 36.65,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 24.2,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "NSIT",
+     "class": "ranked",
+     "pivot": 177.07,
+     "zone_top": 185.92,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.4,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "BBIO",
+     "class": "ranked",
+     "pivot": 93.52,
+     "zone_top": 98.2,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.2,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "ICLR",
+     "class": "ranked",
+     "pivot": 219.14,
+     "zone_top": 230.1,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 19.1,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "SLDE",
+     "class": "ranked",
+     "pivot": 27.64,
+     "zone_top": 29.02,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 19.0,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "CRL",
+     "class": "ranked",
+     "pivot": 379.73,
+     "zone_top": 398.72,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 18.9,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "PTGX",
+     "class": "ranked",
+     "pivot": 160.91,
+     "zone_top": 168.96,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 18.3,
+     "premarket": null,
+     "predicted": "no trigger"
+    }
+   ],
+   "plans": [
+    {
+     "symbol": "PLTR",
+     "pivot": 213.04,
+     "zone_top": 223.69,
+     "tier": "STARTER",
+     "size_pct": 4.0,
+     "shares": 18,
+     "status": "not filled: trigger not met (close 206.82, 0.53x volume)"
+    }
+   ],
+   "graded": true,
+   "score": {
+    "correct": 13,
+    "graded": 13,
+    "pct": 100.0
+   },
+   "regime_close": "Confirmed Uptrend"
+  },
+  {
+   "date": "2026-12-29",
+   "logged_at": "2026-12-29T14:04:17.036361+00:00",
+   "logged_before_open": true,
+   "data_through": "2026-12-28",
+   "regime_am": "Confirmed Uptrend",
+   "long_allowed": true,
+   "futures": {
+    "ES=F": -0.033421342869555115,
+    "NQ=F": -0.23594319623200244
+   },
+   "predictions": [
+    {
+     "id": "regime",
+     "kind": "market",
+     "text": "Market status at the close: Confirmed Uptrend",
+     "predicted": "Confirmed Uptrend",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "line:Nasdaq Composite",
+     "kind": "market",
+     "text": "Nasdaq Composite closes above its line in the sand 23,585.80",
+     "predicted": "yes",
+     "level": 23585.8,
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "dd:Nasdaq Composite",
+     "kind": "market",
+     "text": "Nasdaq Composite distribution day today",
+     "predicted": "no",
+     "basis": "futures -0.24% pre-market",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "line:S&P 500",
+     "kind": "market",
+     "text": "S&P 500 closes above its line in the sand 7,182.78",
+     "predicted": "yes",
+     "level": 7182.78,
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "dd:S&P 500",
+     "kind": "market",
+     "text": "S&P 500 distribution day today",
+     "predicted": "no",
+     "basis": "futures -0.03% pre-market",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "trig:PLTR",
+     "kind": "trigger",
+     "text": "PLTR triggers today (close 213.04-223.69 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "trig:NTSK",
+     "kind": "trigger",
+     "text": "NTSK triggers today (close 40.85-42.89 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "trig:ARDT",
+     "kind": "trigger",
+     "text": "ARDT triggers today (close 18.67-19.60 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "trig:EAT",
+     "kind": "trigger",
+     "text": "EAT triggers today (close 212.33-222.95 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "trig:ARQT",
+     "kind": "trigger",
+     "text": "ARQT triggers today (close 34.90-36.65 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "trig:UPBD",
+     "kind": "trigger",
+     "text": "UPBD triggers today (close 34.15-35.86 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "trig:GH",
+     "kind": "trigger",
+     "text": "GH triggers today (close 180.10-189.10 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "trig:MANE",
+     "kind": "trigger",
+     "text": "MANE triggers today (close 155.55-163.33 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "trig:TEN",
+     "kind": "trigger",
+     "text": "TEN triggers today (close 49.10-51.56 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": null,
+     "correct": null
+    },
+    {
+     "id": "trig:CRTO",
+     "kind": "trigger",
+     "text": "CRTO triggers today (close 26.83-28.17 on >= 1.4x volume)",
+     "predicted": "no trigger",
+     "actual": null,
+     "correct": null
+    }
+   ],
+   "ideas": [
+    {
+     "symbol": "PLTR",
+     "class": "ready",
+     "pivot": 213.04,
+     "zone_top": 223.69,
+     "tier": "STARTER",
+     "size_pct": 4.0,
+     "shares": 18,
+     "p_target": null,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "NTSK",
+     "class": "ranked",
+     "pivot": 40.85,
+     "zone_top": 42.89,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 29.8,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "ARDT",
+     "class": "ranked",
+     "pivot": 18.67,
+     "zone_top": 19.6,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 28.0,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "EAT",
+     "class": "ranked",
+     "pivot": 212.33,
+     "zone_top": 222.95,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 24.3,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "ARQT",
+     "class": "ranked",
+     "pivot": 34.9,
+     "zone_top": 36.65,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 23.8,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "UPBD",
+     "class": "ranked",
+     "pivot": 34.15,
+     "zone_top": 35.86,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.9,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "GH",
+     "class": "ranked",
+     "pivot": 180.1,
+     "zone_top": 189.1,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.8,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "MANE",
+     "class": "ranked",
+     "pivot": 155.55,
+     "zone_top": 163.33,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.7,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "TEN",
+     "class": "ranked",
+     "pivot": 49.1,
+     "zone_top": 51.56,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.6,
+     "premarket": null,
+     "predicted": "no trigger"
+    },
+    {
+     "symbol": "CRTO",
+     "class": "ranked",
+     "pivot": 26.83,
+     "zone_top": 28.17,
+     "tier": "STARTER 4%",
+     "size_pct": null,
+     "shares": null,
+     "p_target": 22.5,
+     "premarket": null,
+     "predicted": "no trigger"
+    }
+   ],
+   "plans": [
+    {
+     "symbol": "PLTR",
+     "pivot": 213.04,
+     "zone_top": 223.69,
+     "tier": "STARTER",
+     "size_pct": 4.0,
+     "shares": 18,
      "status": "planned"
     }
    ],

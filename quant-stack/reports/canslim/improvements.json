@@ -141,5 +141,55 @@
   "pr": "IBD 30-day review: show date",
   "status": "live",
   "numbers_changed": false
+ },
+ {
+  "date": "2026-12-22",
+  "item": "IBD log counted IBD calls logged as 'buyable now' as 'no buy' (the 'no' inside 'now'), so 27 disagreements from 11/24 to 12/16 were shown as agreements",
+  "rule": "The IBD log compares the engine's verdict with IBD's actual call (AGENT.md 2c)",
+  "fix": "Whole-word matching; stored rows rescored on load; regression test test_ibd_buyable_now_counts_as_a_buy_call",
+  "pr": "live",
+  "status": "committed locally; push denied (repo not in the routine's authorized sources)",
+  "numbers_changed": "IBD stock agreement 84/101 (83.2%) -> 57/101 (56.4%) before today's calls; no signal change",
+  "backtest": "not needed (no signal code touched; ideas, ledger and paper trades unaffected)"
+ },
+ {
+  "date": "2026-12-23",
+  "item": "Yahoo's daily history left 12/22 blank for every symbol checked and the engine skipped the session without warning: 12/23 read as Nasdaq +0.05% (really +1.14%), the 12/22 down day disappeared, and KODK and MCHPP were listed as false breakout misses",
+  "rule": "Distribution days and breakouts are judged session against the prior session, on real volume",
+  "fix": "Blank sessions are restored from Yahoo's hourly bars (index closes official); their volume counts as unknown, so a down day is shown as unsettled instead of cleared, and an alert says so; 5 regression tests on the real 12/23 payloads",
+  "pr": "live: blank session",
+  "status": "committed locally; push denied (repo not in the routine's authorized sources)",
+  "numbers_changed": true,
+  "backtest": "uptrend & RS>=80, full window: 1222 trades +0.20% PF 1.04 -> 1224 trades +0.21% PF 1.05; 2022 on: 712 trades +0.30% PF 1.07 -> 713 trades +0.30% PF 1.07 (the after run ends two sessions later); market calls identical on all 2,252 past sessions checked for both indexes"
+ },
+ {
+  "date": "2026-12-24",
+  "item": "SEC rate-limited the post-close scan (HTTP 429), and the 900-filing cap ran out in a fresh container; the engine then judged companies on GAAP EPS without saying so. 34 verdict lines changed on the rerun: PLTR, which passes on adjusted EPS, had been reported as 'fails A', and AMZN as a foreign filer",
+  "rule": "C and A use the company's adjusted EPS; GAAP only when the company reports no usable adjusted figure (README, Adjusted EPS)",
+  "fix": "SEC requests wait and retry on 429/503; the cap is 3,000 filings; a release that still cannot be read leaves the stock 'unverified' and raises a DATA alert, never a GAAP verdict; failed industry lookups are no longer cached; 4 regression tests",
+  "pr": "live: SEC rate limit",
+  "status": "live in this run; push status in the handoff",
+  "numbers_changed": true,
+  "backtest": "not run: chart, market and C/A thresholds untouched; only failed downloads are handled differently"
+ },
+ {
+  "date": "2026-12-25",
+  "item": "IBD agreement would have gone back to a wrong 80.7%: git still matched the 'no' inside 'buyable now', because the 12/22 fix was never pushed",
+  "rule": "The IBD log compares the engine's verdict with IBD's actual call (AGENT.md 2c)",
+  "fix": "Re-land: whole-word matching; stored rows rescored on load; regression test test_ibd_buyable_now_counts_as_a_buy_call (failed before, passes after)",
+  "pr": "live",
+  "status": "committed locally; push denied (repo not in the routine's authorized sources)",
+  "numbers_changed": "IBD stock agreement stays at the correct 61/109 (56.0%); no signal change",
+  "backtest": "not needed (no signal code touched)"
+ },
+ {
+  "date": "2026-12-28",
+  "item": "The post-close scan read no adjusted EPS for any of its 161 scored stocks and judged them all on GAAP without a warning; PLTR, which passes, was shown as 'fails A'. The 12/24 fix for this never reached git",
+  "rule": "C and A use the company's adjusted EPS; GAAP only when the company reports no usable adjusted figure (README, Adjusted EPS)",
+  "fix": "Re-land: SEC requests wait and retry on 429/5xx; the filing cap is 3,000; a release that cannot be read leaves the stock unverified and raises a DATA alert; failed industry lookups are not cached. The 12/22 IBD 'buyable now' fix is re-landed with it. 7 new regression test cases",
+  "pr": "live: SEC rate limit (re-land)",
+  "status": "committed locally; push denied (repo not in the routine's authorized sources)",
+  "numbers_changed": true,
+  "backtest": "not run: no chart, market or C/A threshold changed; same-evening rescan: 18 verdicts changed, ready list 0 -> 1 (PLTR)"
  }
 ]

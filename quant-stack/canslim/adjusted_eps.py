@@ -18,6 +18,8 @@ Method (per company, per release):
 Parsed values are cached permanently in ``canslim/meta/adj_eps.json``
 (historical releases never change), so cloud runs re-read only new filings.
 Heuristic text parsing: anything not matched is reported as "not found", never guessed.
+A release SEC would not hand over (rate limit, network error, filing budget used up) is a different
+thing from one without an adjusted figure: it is marked ``unread`` and never cached.
 """
 
 from __future__ import annotations
@@ -25,12 +27,13 @@ from __future__ import annotations
 import html
 import json
 import re
-import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import httpx
+
+from canslim import sec
 
 _UA = "quant-stack-canslim research bot (contact: operator@example.invalid)"
 CACHE_FILE = Path(__file__).with_name("meta") / "adj_eps.json"
@@ -76,6 +79,7 @@ class ReleaseEPS:
     stated_yoy: float | None
     peers: list[float]          # other numbers printed beside it (e.g. year-ago column)
     snippet: str
+    unread: str = ""            # why the release could not be read ("" = it was)
 
 
 def _pct_after(t: str, end: int) -> float | None:
@@ -150,10 +154,7 @@ class AdjustedEPS:
         self.http.close()
 
     def _get(self, url: str) -> httpx.Response:
-        time.sleep(0.12)
-        r = self.http.get(url)
-        r.raise_for_status()
-        return r
+        return sec.get(self.http, url)
 
     def _releases(self, cik: int, n: int) -> list[tuple[str, str]]:
         d = self._get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json").json()["filings"]["recent"]
@@ -170,7 +171,7 @@ class AdjustedEPS:
             c = self.cache[key]
             return ReleaseEPS(filed, c["eps"], c.get("yoy"), c.get("peers", []), c.get("s", ""))
         if self.budget <= 0:
-            return ReleaseEPS(filed, None, None, [], "budget")
+            return ReleaseEPS(filed, None, None, [], "budget", unread="filing budget used up")
         self.budget -= 1
         nod = acc.replace("-", "")
         try:
@@ -193,7 +194,7 @@ class AdjustedEPS:
                 eps, yoy, peers, snip = parse_release(txt)
                 rel = ReleaseEPS(filed, eps, yoy, peers, snip[:160])
         except Exception as e:
-            return ReleaseEPS(filed, None, None, [], f"error: {e}"[:80])
+            return ReleaseEPS(filed, None, None, [], f"error: {e}"[:80], unread=sec.why_unread(e))
         self.cache[key] = {"eps": rel.eps, "yoy": rel.stated_yoy, "peers": rel.peers, "s": rel.snippet, "f": filed}
         self.dirty = True
         return rel
@@ -245,6 +246,7 @@ class AdjProfile:
     latest_eps: float | None
     current: bool                 # newest parsed release == company's newest earnings release
     method: str
+    unread: str = ""              # releases exist that could not be read and the profile needs them: why
 
 
 def build_profile(src: AdjustedEPS, cik: int) -> AdjProfile | None:
@@ -253,18 +255,25 @@ def build_profile(src: AdjustedEPS, cik: int) -> AdjProfile | None:
     Annual growth for each of the last 3 years is approximated as the mean of that
     year's four quarterly YoY rates; each rate comes from its own release (stated %
     or year-ago column), so stock splits don't distort it.
+
+    ``unread`` is set when a release inside those quarters could not be read (the years would slide),
+    or an older one that a missing or unconfirmed growth rate may need. Such a company is unverified:
+    it has not been shown to report no adjusted figure, so GAAP must not stand in.
     """
     try:
         all_rel = src._releases(cik, 16)
-    except Exception:
-        return None
+    except Exception as e:
+        why = sec.why_unread(e)
+        return AdjProfile([], [], [], None, False, "n/a", unread=why) if why else None
     if not all_rel:
         return None
     rels = [src._parse_filing(cik, a, d) for a, d in all_rel]
     newest_filed = all_rel[0][1]
+    lost = [r for r in rels if r.unread]
+    unread = lost[0].unread if lost else ""
     rels = [r for r in rels if r.eps is not None]
     if not rels:
-        return None
+        return AdjProfile([], [], [], None, False, "n/a", unread=unread) if unread else None
     yo = [yoy_growth(rels, i) for i in range(len(rels))]
     q = [(rels[i].filed, yo[i][0]) for i in range(len(rels))][:12]
     annual: list[float | None] = []
@@ -276,7 +285,10 @@ def build_profile(src: AdjustedEPS, cik: int) -> AdjProfile | None:
     from datetime import date  # noqa: PLC0415
 
     current = current or (date.fromisoformat(newest_filed) - date.fromisoformat(rels[0].filed)).days <= 30
+    gap = yo[0][0] is None or "unconfirmed" in yo[0][1] or any(a is None for a in annual)
+    if not (any(r.filed >= q[-1][0] for r in lost) or (current and gap)):
+        unread = ""  # nothing the rules read is affected
     return AdjProfile(
         q_dates=[d for d, _ in q][::-1], q_yoy=[v for _, v in q][::-1], annual=annual[::-1],
-        latest_eps=rels[0].eps, current=current, method=yo[0][1],
+        latest_eps=rels[0].eps, current=current, method=yo[0][1], unread=unread,
     )

@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from canslim import paper
+from canslim import ibd_log, paper
 from canslim.bars import Bars
 from canslim.market import analyze_index, index_volume_provisional
 from canslim.technicals import analyze_stock, find_base
@@ -109,3 +109,27 @@ def test_paper_dd_prediction_waits_for_final_volume_then_is_graded() -> None:
     assert n == 1
     assert p["actual"] == "yes" and p["correct"] is True
     assert log["days"][0]["score"]["graded"] == 1
+
+
+# --- 2026-12-28: "no" was found inside "buyable NOw", so IBD's buy calls counted as "no buy" ---
+
+
+def test_ibd_buyable_now_counts_as_a_buy_call(tmp_path: Path) -> None:
+    f = tmp_path / "ibd_log.json"
+    stored = {"ticker": "X", "ibd_call": "buyable now", "engine_verdict": "no", "agree": True,
+              "reason": None, "suggested_reason": "base read"}
+    f.write_text(json.dumps([{"date": "2026-12-01", "stocks": [stored]}]))
+    (row,) = ibd_log.load(f)[0]["stocks"]
+    assert row["agree"] is False and row["reason"] == "base read"  # old rows correct themselves
+
+
+@pytest.mark.parametrize(("call", "buy"), [
+    ("buyable now", True), ("early entry", True), ("buy (breakout to all-time high)", True),
+    ("actionable (trade only)", True), ("actionable (cup base, no handle)", True),
+    ("added on the 21-day line", True), ("buyable now, not extended", True),
+    ("watch", False), ("watchlist", False), ("watch (could buy a pullback)", False),
+    ("not actionable", False), ("not yet buyable", False), ("don't buy", False), ("no", False),
+    ("avoid", False), ("selling into strength", False), ("extended", False), (None, None),
+])
+def test_ibd_calls_are_read_as_whole_words(call: str | None, buy: bool | None) -> None:
+    assert ibd_log._ibd_says_buy(call) is buy

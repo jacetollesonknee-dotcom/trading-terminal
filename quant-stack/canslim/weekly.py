@@ -14,8 +14,13 @@ from dataclasses import dataclass
 import numpy as np
 
 from canslim.bars import Bars
-from canslim.indicators import sma
+from canslim.indicators import Arr, sma, vol_mean
 from canslim.technicals import Base, find_base
+
+
+def _week_volume(v: Arr) -> float:
+    """The week's total; a day of unknown volume counts as an average day of that week."""
+    return float(np.sum(v)) if np.isfinite(v).all() else vol_mean(v) * len(v)
 
 
 def to_weekly(b: Bars) -> Bars:
@@ -28,7 +33,7 @@ def to_weekly(b: Bars) -> Bars:
         while j + 1 < n and keys[j + 1] == keys[i]:
             j += 1
         rows.append((b.dates[j], float(b.open[i]), float(np.max(b.high[i : j + 1])),
-                     float(np.min(b.low[i : j + 1])), float(b.close[j]), float(np.sum(b.volume[i : j + 1]))))
+                     float(np.min(b.low[i : j + 1])), float(b.close[j]), _week_volume(b.volume[i : j + 1])))
         i = j + 1
     return Bars.from_rows(b.symbol, rows)
 

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "setup",
+  "order": "Setup strength today",
+  "months": 77,
+  "trades": 3020,
+  "top": -0.13,
+  "bottom": -1.29,
+  "gap": 1.16,
+  "t": 1.4,
+  "from": "2020",
+  "verdict": "no clear difference"
+ },
+ {
+  "id": "history",
+  "order": "Backtest history",
+  "months": 77,
+  "trades": 3020,
+  "top": -0.91,
+  "bottom": -1.15,
+  "gap": 0.24,
+  "t": 0.3,
+  "from": "2020",
+  "verdict": "no clear difference"
+ },
+ {
+  "id": "both",
+  "order": "Both, half and half (the desk's order)",
+  "months": 77,
+  "trades": 3020,
+  "top": -0.2,
+  "bottom": -1.52,
+  "gap": 1.32,
+  "t": 1.7,
+  "from": "2020",
+  "verdict": "no clear difference"
+ }
+]
