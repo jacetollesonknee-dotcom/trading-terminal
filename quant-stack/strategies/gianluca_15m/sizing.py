@@ -89,7 +89,7 @@ def analyze(df: pd.DataFrame) -> dict:
     for name, (wf, tagf) in rules.items():
         row = {"rule": name}
         for per, g in (("all", df), ("IS", df[df.session < CUT]), ("OOS", df[df.session >= CUT])):
-            w = wf(g).astype(float)
+            w = np.asarray(wf(g), dtype=float)
             w = w / w.mean()  # equal average risk to flat
             tag = tagf(g).to_numpy()
             a, b = g.alpha.to_numpy()[tag], g.alpha.to_numpy()[~tag]
