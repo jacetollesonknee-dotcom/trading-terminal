@@ -185,6 +185,7 @@ def real_trades(x: XM, cfg: BCfg, czs=None, atr=None):
         rows.append(
             {
                 "session": sess[t],
+                "t": t,
                 "i0": i0,
                 "risk_pts": risk,
                 "entry": entry,
