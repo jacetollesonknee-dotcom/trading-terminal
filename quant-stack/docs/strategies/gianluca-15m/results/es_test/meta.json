@@ -1,0 +1,8 @@
+{
+  "threshold_ticks": 13,
+  "commission_pts": 0.09,
+  "draws": 200,
+  "seed": 20261231,
+  "verdict": "contradicts",
+  "windows": 14
+}
