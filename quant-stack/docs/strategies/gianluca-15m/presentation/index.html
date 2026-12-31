@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gian Luca strategy findings</title>
+<meta name="claude:search" content="A research write-up of a backtested NQ futures momentum strategy reconstructed from trading videos. It shows the equity curve against random entries, the exact trading rules, every variant tested, year-by-year returns against the S&P 500, and an independent ES test. Styled like a precision instrument: aluminium ground, black type, orange pointer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#0b0b0c,#f1f1f2);--mute:light-dark(#55585e,#a4a8ae);--line:light-dark(#cfd1d5,#2e3136);--acc:#ff4f00;--rnd:light-dark(#8a8f96,#7c8188);--good:light-dark(#0f7a3a,#4cc27a);--bad:light-dark(#c4261d,#ff6a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:600;margin:0 0 14px;max-width:24ch}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:600;margin:0 0 12px;max-width:30ch}
+h3{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+.note{font-size:13px;color:var(--mute)}
+.top{border-bottom:1px solid var(--line)}
+.flag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin-bottom:18px;color:var(--mute)}
+nav.scroll{display:flex;gap:8px;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--acc);outline:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.chart{background:var(--card);border-radius:14px;padding:18px 18px 8px}
+#eq{width:100%;height:clamp(260px,38vw,420px);display:block}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border-radius:14px;overflow:hidden}
+.fig{background:var(--card);padding:16px}
+.fig b{display:block;font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.1}
+.fig span{font-size:14px;color:var(--mute)}
+.fig.a b{color:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;align-items:start}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;padding:12px 0 12px 46px;position:relative;border-top:1px solid var(--line)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:600}
+ol.steps li b{display:block}
+img{max-width:100%;border-radius:12px;display:block;background:#fff}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center}
+.bar .lab{font-size:14px}
+.bar .lab small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:28px;background:var(--card);border-radius:6px}
+.track .zero{position:absolute;top:0;bottom:0;width:1px;background:var(--mute)}
+.track .fill{position:absolute;top:4px;bottom:4px;border-radius:4px}
+.track .val{position:absolute;top:4px;font-size:13px;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:15px}
+th{font-weight:500;color:var(--mute);font-size:14px}
+th:first-child,td:first-child{text-align:left}
+td.w{color:var(--good);font-weight:500}td.l{color:var(--bad)}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.call{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px}
+.call h3{color:var(--acc)}
+.call p,.call li{color:inherit}
+.call ul{margin:0;padding-left:20px}
+.alt{background:var(--card)}
+.alt .track{background:var(--bg)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px;font-size:13px}.bar{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+<span class="flag">Internal research · backtest only · not advice · data to July 2025</span>
+<h1>Gian Luca’s NQ long setup beats random entry by about +0.10R a trade, but it isn’t proven</h1>
+<p class="lede">The strategy was rebuilt from his two videos and tested on 10.5 years of NQ futures with 1-minute fills, after costs. One version, Strategy A, makes money and beats a random-entry control. It still misses the multiple-testing bar, and it fails on ES. Confidence is low to moderate. The next step is a live forward test at minimum size.</p>
+<div class="hero">
+<div class="chart">
+<svg id="eq" role="img" aria-label="Cumulative profit in R: Strategy A rises to about +143R by 2025; random entry with the same timing and stop rises to about +34R"></svg>
+<p class="note">Cumulative profit in R, where 1R is the risk on one trade, by quarter, after costs. The grey line is the same trades entered on a random day at the same clock time with the same stop. Its rise is just NQ drifting upward. The gap between the lines is the edge. The dotted line marks 20 May 2022: rules were set on data before it, and data after it was untouched.</p>
+</div>
+<div class="figs">
+<div class="fig a"><b>+0.13R</b><span>average per trade, 1,084 trades (2015–Jul 2025)</span></div>
+<div class="fig"><b>+0.03R</b><span>random entry, same time and stop</span></div>
+<div class="fig a"><b>≈ +0.10R</b><span>edge over random (p &lt; 0.01, full period)</span></div>
+<div class="fig"><b>+0.11R</b><span>since May 2022 (95% CI −0.003 to +0.215)</span></div>
+<div class="fig"><b>5 of 7</b><span>robustness checks passed</span></div>
+<div class="fig"><b>0.00R</b><span>edge on ES over random: no transfer</span></div>
+</div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#rules">The rules</a><a href="#tested">What was tested</a><a href="#years">Year by year vs S&amp;P</a><a href="#money">$10k and $100k</a><a href="#es">ES test</a><a href="#doubt">Why it isn’t proven</a><a href="#next">What to do</a>
+</nav>
+
+<section class="band" id="rules"><div class="wrap two">
+<div>
+<h2>Strategy A: buy a strong two-candle push above a fresh sell-off zone, target 3R</h2>
+<ol class="steps">
+<li><b>15-minute NQ chart, Globex session</b>Treat each session (18:00–17:00 ET) separately. A valid candle has a body bigger than its longest wick.</li>
+<li><b>Find the consolidation zone</b>3 valid red candles within the last 6 bars. The zone level is their lowest low.</li>
+<li><b>Trend filter: closed above the zone level</b>Price has closed back above that low, so sellers failed. This is his “structure long”.</li>
+<li><b>Trigger: two green candles in a row, each body ≥ 60 ticks (15 points)</b>Both must be valid candles, in the same session.</li>
+<li><b>Enter at the next 1-minute open</b>The backtest adds 1 tick of slippage. One trade at a time.</li>
+<li><b>Stop at the first trigger candle’s low; target 3× risk</b>A typical stop is about 67 NQ points, or $134 on 1 MNQ. If neither is hit, exit at the session close. No trailing, no adding.</li>
+</ol>
+<p class="note">Long only. Shorts were tested with the same mirrored rules and showed no edge over random, on NQ or ES.</p>
+</div>
+<div>
+<img src="example.png" alt="A real Strategy A trade from 8 January 2024: a consolidation zone at 16,497.75, two large green candles, entry at 16,512.25, stop at 16,472.25 and the 3R target at 16,632.25, which was hit for +2.99R">
+<p class="note">A real trade from the data, 8 Jan 2024. Entry 16,512.25, stop 16,472.25 (40 points of risk), target 16,632.25, hit for +2.99R after costs.</p>
+<div class="figs" style="margin-top:14px">
+<div class="fig"><b>44.8%</b><span>win rate; winners average far more than losers</span></div>
+<div class="fig"><b>17.8R</b><span>worst peak-to-trough drawdown</span></div>
+<div class="fig"><b>~178</b><span>trades a year since 2020</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="tested"><div class="wrap">
+<h2>Most ideas made it worse; only the 3R target and the zone filter helped</h2>
+<p>Each variant’s rules were written down before it ran. The figure is the edge over random entry in R per trade, so drift doesn’t count as skill. 86 batch cells plus earlier grids were tested in all, and none cleared the multiple-testing bar.</p>
+<div class="bars" id="bars"></div>
+<p class="note" style="margin-top:12px">Edge = real R minus the average of 100–200 random copies (same contract window, same clock time, same stop, same exit). Pyramiding and sizing show the change in R per trade against flat sizing, since a random control doesn’t apply. “Big candles” is the trades whose trigger bodies were both ≥ 1.5× ATR, since 2022.</p>
+</div></section>
+
+<section class="band" id="years"><div class="wrap">
+<h2>On $100k it roughly matched the S&amp;P over the decade, with half the drawdown, and made money in 2022</h2>
+<p>Strategy A’s figures are hypothetical, after costs, before taxes. The S&amp;P figures are SPY with dividends (Yahoo Finance). “1% risk” risks 1% of the current balance per trade, with profits reinvested. “1 NQ” is one contract per signal, with profits not reinvested.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Year</th><th>Trades</th><th>1 NQ fixed</th><th>1% risk</th><th>S&amp;P 500</th></tr></thead>
+<tbody id="yrs"></tbody>
+</table></div>
+<p class="note" style="margin-top:10px">Before 2020 the fixed 60-tick trigger was a huge move with NQ at 4,000–8,000, so the strategy barely traded. Since 2020 it trades 130–220 times a year. 2020–Jul 2025 at 1% risk: +25.7%/yr against the S&amp;P’s +14.6%/yr. Choosing that start date after seeing results flatters it.</p>
+</div></section>
+
+<section class="band alt" id="money"><div class="wrap two">
+<div>
+<h2>A $10k account trades 1 MNQ, which already risks about 1.4%</h2>
+<div class="scroll"><table>
+<thead><tr><th>$10k, 1 MNQ per signal</th><th>Profit</th><th>Worst drawdown</th></tr></thead>
+<tbody>
+<tr><td>2015 – Jul 2025</td><td class="w">+$19,350</td><td>$3,468</td></tr>
+<tr><td>Since May 2022</td><td class="w">+$8,856</td><td>$3,468</td></tr>
+<tr><td>Best year (2021)</td><td class="w">+$4,725</td><td></td></tr>
+<tr><td>Worst year traded (2015)</td><td class="l">−$258</td><td></td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:10px">$2 per point, $1.50 round-trip fees. A full NQ ($20 per point) on $10k would have taken the balance to −$12,817: it wipes out the account even though the strategy made money.</p>
+</div>
+<div class="call">
+<h3>What would $100k a year take?</h3>
+<p>1 NQ averaged about $34k a year in 2020–2024, ranging from $17.5k to $48.6k. $100k a year needs about 3 NQ (30 MNQ) per signal. The worst backtest drawdown at that size is about $103k, so you’d want a ~$350k account, or prop funding, and a confirmed edge.</p>
+<ul>
+<li>$100k account, 1 NQ: about +$34k in a typical year, about $34k worst drawdown</li>
+<li>$100k account, 5 MNQ: about +$17k a year, about $17k drawdown</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="es"><div class="wrap two">
+<div>
+<h2>The same rules on ES made nothing, even on the days NQ worked</h2>
+<p>ES data was free from Hugging Face (msj-21/es-futures-1m), Nov 2020 – Jul 2024, 502 sessions. The 60-tick trigger was scaled to ES’s bar size (13 ticks) before any result was seen, and the test was committed before it ran.</p>
+<p>A real momentum effect in index futures should show up in ES too, which moves with NQ at about 0.9 correlation. It doesn’t. So the NQ edge is either specific to NQ (more tech, more momentum chasing) or partly luck.</p>
+</div>
+<div class="bars" id="esbars"></div>
+</div></section>
+
+<section class="band alt" id="doubt"><div class="wrap two">
+<div>
+<h2>Why this is a candidate, not a proven edge</h2>
+<ol class="steps">
+<li><b>It fails the multiple-testing bar</b>Since May 2022, t = 1.90. With about 100 variants tried, a real edge would need t ≈ 3.4. Some cell would look this good by chance.</li>
+<li><b>It fails on ES</b>That is the cleanest independent check, and the result was 0.00R.</li>
+<li><b>It is narrowing</b>+0.16R before May 2022, +0.11R after. That isn’t proof of fading, but it is the direction to watch.</li>
+<li><b>Profit is concentrated</b>The top 10 trades are 21% of the profit. It still holds without the top 1%.</li>
+</ol>
+</div>
+<div>
+<h2>Where it agrees with Gian Luca</h2>
+<p>His claimed ~0.12R positive expectancy matches the NQ long backtest: +0.06R to +0.13R depending on version. The difference is that expectancy above zero isn’t an edge on its own, because random NQ longs also made money in a rising market. The edge is the gap over random, about +0.10R, and it exists only on NQ longs.</p>
+<p>His results (prop payouts, competitions) are consistent with a modest edge traded with leverage and discretion. They can’t be checked here, and winners are the ones we hear from.</p>
+</div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+<h2>What to do: trade it small for 100 live signals, with a kill rule</h2>
+<div class="figs">
+<div class="fig a"><b>1 MNQ</b><span>per $10k of account, flat; no conviction sizing, trailing or pyramiding</span></div>
+<div class="fig"><b>100–200</b><span>live or paper signals logged with the exact rules above</span></div>
+<div class="fig"><b>Stop at ≤ 0R</b><span>average after 100 forward trades, or a 20R drawdown</span></div>
+<div class="fig"><b>Scale at ≥ +0.08R</b><span>after 200 trades, then move toward 1% risk</span></div>
+</div>
+<p class="note" style="margin-top:14px">Source code and every report are in the repository at quant-stack/strategies/gianluca_15m and quant-stack/docs/strategies/gianluca-15m (branch claude/magical-knuth-3ailkw). NQ data: Hugging Face mdelcristo/NQ-F_1min_OHLCV_Parquet, 2015-01 to 2025-07-25. Costs: 1 tick of slippage on entries and stops, 0.225 pt commission per round trip, session-end exit. Hypothetical backtest results, not a client communication.</p>
+</div></section>
+
+<script>
+{
+const eq=[["2015Q1",0.1,0],["2015Q2",0.1,0],["2015Q3",-2,0.1],["2015Q4",-1.6,0.2],["2016Q1",-3,0.2],["2016Q2",-3,0.2],["2016Q3",-3,0.2],["2016Q4",-1,0.5],["2017Q1",-1,0.5],["2017Q2",-1,0.5],["2017Q3",-1,0.5],["2017Q4",-1,0.5],["2018Q1",-3.5,0.1],["2018Q2",-5.4,1.1],["2018Q3",-6.3,1.2],["2018Q4",-2.8,-1.4],["2019Q1",-1.4,-1.6],["2019Q2",2.8,-1.2],["2019Q3",6,-2],["2019Q4",7.5,-2],["2020Q1",5.1,2.1],["2020Q2",20,12.4],["2020Q3",36.5,15.5],["2020Q4",39.7,16.5],["2021Q1",46.6,16.7],["2021Q2",59.7,18],["2021Q3",69,21.1],["2021Q4",75.3,22.5],["2022Q1",72.8,14.7],["2022Q2",84.4,10.9],["2022Q3",84.7,17.7],["2022Q4",83.8,16.6],["2023Q1",95.5,23.3],["2023Q2",108.5,30.9],["2023Q3",111.7,32.5],["2023Q4",113.4,32.8],["2024Q1",116.4,35.5],["2024Q2",121.1,37],["2024Q3",121.2,38.2],["2024Q4",132.6,37.5],["2025Q1",136,34],["2025Q2",140.8,33],["2025Q3",143.2,34]];
+const svg=document.getElementById('eq');
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight,small=W<520,L=small?34:44,R=small?78:150,T=14,B=28;
+  const lo=-10,hi=150,n=eq.length;
+  const x=i=>L+(W-L-R)*i/(n-1),y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
+  const path=k=>eq.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(d[k]).toFixed(1)).join('');
+  let g='';
+  for(const v of [0,50,100,150]){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}R</text>`}
+  eq.forEach((d,i)=>{if(d[0].endsWith('Q1')&&(+d[0].slice(0,4))%(small?3:2)===1){g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${d[0].slice(0,4)}</text>`}});
+  const ci=eq.findIndex(d=>d[0]==='2022Q2');
+  g+=`<line x1="${x(ci)}" x2="${x(ci)}" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${x(ci)+6}" y="${T+12}" font-size="12" fill="var(--mute)">untouched data →</text>`;
+  g+=`<path d="${path(2)}" fill="none" stroke="var(--rnd)" stroke-width="2"/><path d="${path(1)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;
+  const e=eq[n-1];
+  g+=`<circle cx="${x(n-1)}" cy="${y(e[1])}" r="4" fill="var(--acc)"/><text x="${x(n-1)+8}" y="${y(e[1])+4}" font-size="13" fill="var(--ink)" font-weight="600">Strategy A +143R</text>`;
+  g+=`<text x="${x(n-1)+8}" y="${y(e[2])+4}" font-size="13" fill="var(--mute)">Random +34R</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+const bars=(el,rows,lo,hi)=>{
+  const p=v=>100*(v-lo)/(hi-lo),z=p(0);
+  document.getElementById(el).innerHTML=rows.map(([t,s,v,txt])=>{
+    const a=Math.min(p(v),z),w=Math.abs(p(v)-z),c=v>0.02?'var(--good)':v<-0.02?'var(--bad)':'var(--rnd)';
+    const pos=v>=0?`left:calc(${p(v)}% + 6px)`:`right:calc(${100-p(v)}% + 6px)`;
+    return `<div class="bar"><div class="lab">${t}<small>${s}</small></div><div class="track"><div class="zero" style="left:${z}%"></div><div class="fill" style="left:${a}%;width:${w}%;background:${c}"></div><span class="val" style="${pos}">${txt}</span></div></div>`}).join('');
+};
+bars('bars',[
+ ['Strategy A: zone filter, 3R','1,084 trades; the pick',0.098,'+0.10R'],
+ ['Value-area filter, 1.5R (B)','his session value-area shift',0.086,'+0.09R'],
+ ['Structure filter, 1.5R','actual vs peripheral structure',0.052,'+0.05R'],
+ ['His momentum rule as shown','two 60-tick candles, 1.5R',0.040,'+0.04R'],
+ ['Earlier entry (first candle)','killed: below the base trigger',0,'worse than base'],
+ ['Trail after every candle','normal pullbacks stop it out',0,'edge ≈ 0'],
+ ['Pyramiding, his reset rule','add on each 60-tick candle',-0.09,'−0.09R vs flat'],
+ ['Short side, mirrored rules','NQ and ES',0.0,'≈ 0'],
+ ['Big-candle trades (≥1.5× ATR)','since 2022, so no extra size',-0.243,'−0.24R'],
+],-0.3,0.15);
+bars('esbars',[
+ ['NQ, Strategy A','same 278 days as the ES data',0.185,'+0.19R'],
+ ['ES, Strategy A','347 trades',-0.002,'0.00R'],
+ ['ES, value-area version','280 trades',0.002,'0.00R'],
+ ['ES, basic trigger','712 trades, p = 0.095',0.05,'+0.05R'],
+ ['ES, short side','411 trades',0.01,'+0.01R'],
+],-0.05,0.25);
+
+const yr=[[2015,4,-2.5,-1.6,1.2],[2016,9,0.7,0.5,12],[2017,0,0,0,21.7],[2018,57,2.3,-2,-4.6],[2019,26,12.6,10.6,31.2],[2020,165,30.4,35.8,18.3],[2021,132,48.6,41.2,28.7],[2022,216,31.9,6.6,-18.2],[2023,141,43.6,32.8,26.2],[2024,186,17.5,19.2,24.9],['2025 to Jul 25',148,19.8,9.6,8.9]];
+const f=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
+document.getElementById('yrs').innerHTML=yr.map(([y,n,a,b,s])=>`<tr><td>${y}</td><td>${n}</td><td class="${a>s?'w':''}">${f(a)}</td><td class="${b>s?'w':''}">${f(b)}</td><td>${f(s)}</td></tr>`).join('')+
+ '<tr class="tot"><td>$100k became</td><td>1,084</td><td>$304,882</td><td>$380,257</td><td>$369,457</td></tr><tr><td>Worst drawdown</td><td></td><td>22%</td><td>17%</td><td>34%</td></tr>';
+}
+</script>
+</body>
+</html>
