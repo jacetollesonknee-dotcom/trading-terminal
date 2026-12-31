@@ -95,9 +95,9 @@ tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
 <h2>Strategy A: buy a strong two-candle push above a fresh sell-off zone, target 3R</h2>
 <ol class="steps">
 <li><b>15-minute NQ chart, Globex session</b>Treat each session (18:00–17:00 ET) separately. A valid candle has a body bigger than its longest wick.</li>
-<li><b>Find the consolidation zone</b>3 valid red candles within the last 6 bars. The zone level is their lowest low.</li>
-<li><b>Trend filter: closed above the zone level</b>Price has closed back above that low, so sellers failed. This is his “structure long”.</li>
-<li><b>Trigger: two green candles in a row, each body ≥ 60 ticks (15 points)</b>Both must be valid candles, in the same session.</li>
+<li><b>Find the consolidation zone</b>3 valid red candles within the last 6 bars. The zone level is the highest high of that cluster.</li>
+<li><b>Trend filter: closed above the zone level</b>Price has closed back above the top of the sell-off zone, so the whole sell-off was reclaimed (and price isn’t below a newer green zone). This is his “structure long”.</li>
+<li><b>Trigger: two green candles in a row, each body ≥ 60 ticks (15 points)</b>Same session. The trigger candles only need the 60-tick body; they don’t have to pass the valid-candle test.</li>
 <li><b>Enter at the next 1-minute open</b>The backtest adds 1 tick of slippage. One trade at a time.</li>
 <li><b>Stop at the first trigger candle’s low; target 3× risk</b>A typical stop is about 67 NQ points, or $134 on 1 MNQ. If neither is hit, exit at the session close. No trailing, no adding.</li>
 </ol>

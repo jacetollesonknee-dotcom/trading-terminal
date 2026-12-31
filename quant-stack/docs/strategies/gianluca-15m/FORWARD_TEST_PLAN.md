@@ -48,3 +48,22 @@ At about 178 trades a year, 100 trades takes about 7 months and 200 about 14 mon
 - Run at least every 4–6 weeks, because Yahoo keeps about 60 days.
 - Weekly is recommended.
 - Each run must commit the ledger, since the container is temporary.
+
+## Amendment 1 (2026-12-31, after the first run): disclosed in full
+
+The first run on the backfill showed two data-handling bugs. Both were fixed, and **no strategy rule changed**.
+
+1. **A trade whose session ended at a segment break stayed "open" forever.** It now closes at the session end.
+2. **Ordinary weekend gaps over 0.5% were treated as contract rolls.** That reset the zones and skipped the whole next session, five sessions in all. A roll now needs the gap to fall in a roll week (the 5th to 16th of March, June, September or December). Only the first session of the downloaded data is skipped.
+
+The historical check is unchanged: +0.134R over 1,039 trades.
+
+**Backfill results by version**, all shown because the result moved:
+
+| Version | Trades | Avg R | Total R |
+|---|---|---|---|
+| As first committed | 73 | −0.031 | −2.3 |
+| Fix 1 only | 74 | −0.010 | −0.8 |
+| Fixes 1 + 2 (current) | 78 | **+0.091** | +7.1 |
+
+**Consequence:** the backfill was seen while the code was being fixed, so it is no longer clean evidence. **The decision rules now apply to live trades only** (sessions from 2026-12-31). The backfill is reported for information.
